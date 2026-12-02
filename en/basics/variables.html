@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Variables and mutability — Rust Language Reference</title>
+<meta name="description" content="let and mut, shadowing, const and static constants, type inference and scopes in Rust.">
+<link rel="alternate" hreflang="ru" href="../../basics/variables.html">
+<link rel="alternate" hreflang="en" href="../basics/variables.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html" aria-current="page">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../basics/index.html">Language basics</a><span>/</span>Variables and mutability</nav>
+<h1>Variables and mutability</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">In Rust, variables are <strong>immutable</strong> by default. This is not a restriction for its own sake: if a value does not change, both people and the compiler find it easier to reason about the program, especially once the code becomes multithreaded.</p>
+<h2 id="let-and-mut">let and mut<a class="anchor" href="#let-and-mut" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let x = 5;
+    println!(&quot;x = {x}&quot;);
+
+    let mut y = 10;
+    y += 1;
+    println!(&quot;y = {y}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">x = 5
+y = 11</code></pre></figure>
+<p>Trying to change an immutable variable does not compile (we already saw that error in the <a href="../getting-started/hello-cargo.html">first chapter</a>). To allow changes, put <code>mut</code> before the name. The compiler warns you if <code>mut</code> is unnecessary.</p>
+<p>In format strings, variables can be inserted directly by name: <code>{x}</code>, <code>{y:?}</code>, <code>{pi:.2}</code>.</p>
+<h2 id="shadowing">Shadowing<a class="anchor" href="#shadowing" aria-label="Link to section">#</a></h2>
+<p>A new <code>let</code> with the same name creates a <strong>new</strong> variable, and the old one becomes inaccessible. Unlike <code>mut</code>, shadowing lets you change the type.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let spaces = &quot;   &quot;;
+    let spaces = spaces.len(); // the same name, but a different type
+
+    let x = 5;
+    let x = x * 2;
+    {
+        let x = x + 100;
+        println!(&quot;in the inner scope: {x}&quot;);
+    }
+    println!(&quot;outside: {x}, spaces: {spaces}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">in the inner scope: 110
+outside: 10, spaces: 3</code></pre></figure>
+<p><code>mut</code>, on the other hand, cannot change the type:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut spaces = &quot;   &quot;;
+    spaces = spaces.len();
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0308]: mismatched types
+ --&gt; src/main.rs:3:14
+  |
+2 |     let mut spaces = &quot;   &quot;;
+  |                      ----- expected due to this value
+3 |     spaces = spaces.len();
+  |              ^^^^^^^^^^^^ expected `&amp;str`, found `usize`
+
+For more information about this error, try `rustc --explain E0308`.</code></pre></figure>
+<h2 id="constants-and-static">Constants and static<a class="anchor" href="#constants-and-static" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">const SECONDS_PER_HOUR: u32 = 60 * 60;
+static GREETING: &amp;str = &quot;hello&quot;;
+
+fn main() {
+    println!(&quot;{SECONDS_PER_HOUR} seconds in an hour, {GREETING}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">3600 seconds in an hour, hello</code></pre></figure>
+<ul>
+<li><code>const</code> is always immutable, its type must be written out, and its value is computed at compile time and inlined wherever it is used. Names are written in <code>SCREAMING_SNAKE_CASE</code>.</li>
+<li><code>static</code> is a single value with a fixed address for the whole run of the program. A mutable <code>static mut</code> is only possible with <code>unsafe</code> and is discouraged in new code (in the 2024 edition, references to it are denied by default).</li>
+</ul>
+<aside class="callout embedded"><p class="callout-title">const and static on a microcontroller</p><p>Data that never changes (tables, strings) declared as <code>const</code> or a non-<code>mut</code> <code>static</code> usually ends up in flash. Mutable global state in Rust is wrapped in safe abstractions (<code>Mutex</code>, <code>RefCell</code>, atomics) rather than <code>static mut</code>. See the <a href="../memory/unsafe.html">chapter on <code>unsafe</code></a>.</p></aside>
+<h2 id="type-inference">Type inference<a class="anchor" href="#type-inference" aria-label="Link to section">#</a></h2>
+<p>The compiler infers types from how values are used, but sometimes it needs a hint:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let guess: u32 = &quot;42&quot;.parse().unwrap();
+    let doubled = guess * 2;
+    println!(&quot;{doubled}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">84</code></pre></figure>
+<p>Without the annotation, the compiler does not know what to parse the string into and asks for the type:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let guess = &quot;42&quot;.parse().unwrap();
+    println!(&quot;{}&quot;, guess * 2);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0284]: type annotations needed
+ --&gt; src/main.rs:2:9
+  |
+2 |     let guess = &quot;42&quot;.parse().unwrap();
+  |         ^^^^^        ----- type must be known at this point
+  |
+  = note: cannot satisfy `&lt;_ as FromStr&gt;::Err == _`
+  = note: the type must also implement `FromStr`
+note: required by a bound in `core::str::&lt;impl str&gt;::parse`
+ --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/str/mod.rs:2776:4
+help: consider giving `guess` an explicit type
+  |
+2 |     let guess: /* Type */ = &quot;42&quot;.parse().unwrap();
+  |              ++++++++++++
+
+For more information about this error, try `rustc --explain E0284`.</code></pre></figure>
+<h2 id="unused-variables">Unused variables<a class="anchor" href="#unused-variables" aria-label="Link to section">#</a></h2>
+<p>A name starting with an underscore (<code>_unused</code>) tells the compiler that the value is intentionally unused. A lone <code>_</code> does not bind the value to a name at all.</p>
+<aside class="callout c-compare"><p class="callout-title">Differences from C</p><p>In C, <code>const</code> means "read-only" for a particular variable, and variables are mutable by default. Rust is the other way round: mutability has to be declared. Shadowing resembles redeclaring a variable in a nested block, but it also works within a single block.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../basics/index.html"><small>← Previous</small>Chapter 2. Language basics</a><a class="next" href="../basics/types.html"><small>Next →</small>Data types</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#let-and-mut">let and mut</a></li><li><a href="#shadowing">Shadowing</a></li><li><a href="#constants-and-static">Constants and static</a></li><li><a href="#type-inference">Type inference</a></li><li><a href="#unused-variables">Unused variables</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../basics/variables.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

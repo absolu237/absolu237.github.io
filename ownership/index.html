@@ -6,7 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#131211">
 <title>Глава 3. Владение и заимствование — Справочник по языку Rust</title>
-<meta name="description" content="Главная идея Rust: владение, перемещение, ссылки, срезы и времена жизни.">
+<meta name="description" content="Главная идея Rust: владение, перемещение, ссылки, срезы и время жизни.">
+<link rel="alternate" hreflang="ru" href="../ownership/index.html">
+<link rel="alternate" hreflang="en" href="../en/ownership/index.html">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +47,7 @@
 <li><a href="../ownership/ownership.html">Владение</a></li>
 <li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
 <li><a href="../ownership/slices.html">Срезы</a></li>
-<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+<li><a href="../ownership/lifetimes.html">Время жизни</a></li>
 </ul></details>
 <details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
 <li><a href="../data/index.html">Обзор главы</a></li>
@@ -116,7 +118,7 @@
 <main id="content"><article>
 <nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../ownership/index.html">Владение и заимствование</a></nav>
 <h1><span style="color:var(--accent)">03</span> Владение и заимствование</h1>
-<p class="lead">Модель владения заменяет и ручное управление памятью, и сборщик мусора. Эта глава — самая важная: после неё сообщения компилятора становятся понятными.</p><h2>Темы главы</h2><ul class="page-list"><li><a class="row" href="ownership.html"><b>Владение</b><span>Три правила владения в Rust, перемещение и копирование значений, Clone и Copy, передача владения в функции и автоматический вызов Drop.</span></a></li><li><a class="row" href="borrowing.html"><b>Ссылки и заимствование</b><span>Неизменяемые и изменяемые ссылки, правила заимствования, NLL и типичные ошибки E0499, E0502 и висячие ссылки.</span></a></li><li><a class="row" href="slices.html"><b>Срезы</b><span>Срезы &amp;str и &amp;[T], диапазоны индексов, толстые указатели, границы символов UTF-8 и изменяемые срезы.</span></a></li><li><a class="row" href="lifetimes.html"><b>Времена жизни</b><span>Что такое времена жизни ссылок, аннотации &#x27;a, правила пропуска (elision), структуры со ссылками и &#x27;static.</span></a></li></ul>
+<p class="lead">Модель владения заменяет и ручное управление памятью, и сборщик мусора. Эта глава — самая важная: после неё сообщения компилятора становятся понятными.</p><h2>Темы главы</h2><ul class="page-list"><li><a class="row" href="ownership.html"><b>Владение</b><span>Три правила владения в Rust, перемещение и копирование значений, Clone и Copy, передача владения в функции и автоматический вызов Drop.</span></a></li><li><a class="row" href="borrowing.html"><b>Ссылки и заимствование</b><span>Неизменяемые и изменяемые ссылки, правила заимствования, NLL и типичные ошибки E0499, E0502 и висячие ссылки.</span></a></li><li><a class="row" href="slices.html"><b>Срезы</b><span>Срезы &amp;str и &amp;[T], диапазоны индексов, толстые указатели, границы символов UTF-8 и изменяемые срезы.</span></a></li><li><a class="row" href="lifetimes.html"><b>Время жизни</b><span>Что такое время жизни ссылок, аннотации &#x27;a, правила пропуска (elision), структуры со ссылками и &#x27;static.</span></a></li></ul>
 <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../basics/control-flow.html"><small>← Назад</small>Управление потоком</a><a class="next" href="../ownership/ownership.html"><small>Дальше →</small>Владение</a></nav></article></main>
 <aside class="toc" aria-hidden="true"></aside>
 </div>
@@ -124,5 +126,6 @@
 <p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
 <p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
 </footer>
+<a class="lang-switch" href="../en/ownership/index.html" hreflang="en" lang="en" aria-label="Switch to English" title="English version" data-lang="en"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">RU</span><span class="ls-face ls-back">EN</span></span></a>
 </body>
 </html>

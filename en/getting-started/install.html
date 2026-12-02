@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Installing with rustup — Rust Language Reference</title>
+<meta name="description" content="How to install Rust with rustup on Windows, Linux and macOS, check the installation, update the toolchain and set up an editor.">
+<link rel="alternate" hreflang="ru" href="../../getting-started/install.html">
+<link rel="alternate" hreflang="en" href="../getting-started/install.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter" open><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html" aria-current="page">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../getting-started/index.html">Getting started</a><span>/</span>Installing with rustup</nav>
+<h1>Installing with rustup</h1>
+<p class="post-meta">≈ 2 min read</p><p class="lead">The official way to install Rust is <strong>rustup</strong>, the version manager. It installs the <code>rustc</code> compiler, the <code>cargo</code> build tool and local documentation, lets you switch between the <code>stable</code>, <code>beta</code> and <code>nightly</code> channels, and adds targets for cross-compilation.</p>
+<figure class="diagram"><img src="../images/toolchain.svg" alt="Diagram: rustup installs a toolchain with rustc and cargo; cargo reads Cargo.toml and builds the project into target" loading="lazy"><figcaption>rustup installs the toolchain, cargo manages the project and calls rustc</figcaption></figure>
+<h2 id="linux-and-macos">Linux and macOS<a class="anchor" href="#linux-and-macos" aria-label="Link to section">#</a></h2>
+<p>The install script from the official site <a href="https://rustup.rs/">rustup.rs</a>:</p>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">curl --proto &#x27;=https&#x27; --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></pre></figure>
+<p>Choose the default option (<code>1</code>). You need a linker: on Linux the <code>build-essential</code> package (or <code>gcc</code>) is usually enough, on macOS run <code>xcode-select --install</code>. After installation, open a new terminal or run <code>source "$HOME/.cargo/env"</code>: the binaries live in <code>~/.cargo/bin</code>.</p>
+<h2 id="windows">Windows<a class="anchor" href="#windows" aria-label="Link to section">#</a></h2>
+<p>Download <code>rustup-init.exe</code> from <a href="https://rustup.rs/">rustup.rs</a> and run it. The default <code>x86_64-pc-windows-msvc</code> target needs the <strong>Visual Studio C++ Build Tools</strong> (the "Desktop development with C++" workload); the installer offers to install them for you. The alternative is the <code>-gnu</code> target with MinGW.</p>
+<h2 id="checking-the-installation">Checking the installation<a class="anchor" href="#checking-the-installation" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">rustc --version
+cargo --version
+rustup --version</code></pre></figure>
+<p>The output should contain version numbers like <code>rustc 1.100.1 (…)</code>. If the commands are not found, check that <code>~/.cargo/bin</code> (on Windows <code>%USERPROFILE%\.cargo\bin</code>) is in your <code>PATH</code>.</p>
+<h2 id="channels-and-updates">Channels and updates<a class="anchor" href="#channels-and-updates" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">rustup update                 # update all installed toolchains
+rustup toolchain install nightly
+rustup default stable         # the default toolchain
+rustup override set nightly   # nightly for the current directory only
+rustup show                   # what is installed</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stable</code></td>
+<td>released every six weeks, for everyday work</td>
+</tr>
+<tr>
+<td><code>beta</code></td>
+<td>the candidate for the next stable</td>
+</tr>
+<tr>
+<td><code>nightly</code></td>
+<td>a daily build with unstable features (<code>#![feature]</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="components-and-targets">Components and targets<a class="anchor" href="#components-and-targets" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">rustup component add clippy rustfmt rust-analyzer
+rustup target add thumbv7em-none-eabihf   # target for Cortex-M4F/M7F
+rustup doc --book                         # &quot;The Rust Programming Language&quot; offline</code></pre></figure>
+<p>The <code>default</code> profile already includes <code>rustc</code>, <code>cargo</code>, <code>clippy</code>, <code>rustfmt</code> and the documentation.</p>
+<aside class="callout embedded"><p class="callout-title">Targets for microcontrollers</p><p>For firmware, you add the target for your MCU's core: <code>thumbv6m-none-eabi</code> (Cortex-M0/M0+), <code>thumbv7m-none-eabi</code> (M3), <code>thumbv7em-none-eabi</code> and <code>thumbv7em-none-eabihf</code> (M4/M7 without and with an FPU), <code>thumbv8m.main-none-eabihf</code> (M33). More in the chapter <a href="../embedded/tooling.html">Rust for embedded</a>.</p></aside>
+<h2 id="editor">Editor<a class="anchor" href="#editor" aria-label="Link to section">#</a></h2>
+<p>The best experience comes from <strong>rust-analyzer</strong>, a language server with type hints, go-to-definition and completion. For Visual Studio Code, install the <em>rust-analyzer</em> extension; the inline type hints help a lot while learning, because they show the inferred types of variables. The same features are available in other editors through LSP and in JetBrains RustRover.</p>
+<h2 id="uninstalling">Uninstalling<a class="anchor" href="#uninstalling" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">rustup self uninstall</code></pre></figure>
+<p>Next step: <a href="../getting-started/hello-cargo.html">your first cargo project</a>.</p>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../getting-started/what-is-rust.html"><small>← Previous</small>What is Rust</a><a class="next" href="../getting-started/hello-cargo.html"><small>Next →</small>A first project with cargo</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#linux-and-macos">Linux and macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#checking-the-installation">Checking the installation</a></li><li><a href="#channels-and-updates">Channels and updates</a></li><li><a href="#components-and-targets">Components and targets</a></li><li><a href="#editor">Editor</a></li><li><a href="#uninstalling">Uninstalling</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../getting-started/install.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

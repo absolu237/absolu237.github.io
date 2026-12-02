@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#131211">
 <title>Mutex, Arc, Send и Sync — Справочник по языку Rust</title>
 <meta name="description" content="Разделяемое состояние между потоками: Mutex и RwLock, Arc, атомики, отравление мьютекса и трейты-маркеры Send и Sync.">
+<link rel="alternate" hreflang="ru" href="../concurrency/mutex-arc.html">
+<link rel="alternate" hreflang="en" href="../en/concurrency/mutex-arc.html">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +47,7 @@
 <li><a href="../ownership/ownership.html">Владение</a></li>
 <li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
 <li><a href="../ownership/slices.html">Срезы</a></li>
-<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+<li><a href="../ownership/lifetimes.html">Время жизни</a></li>
 </ul></details>
 <details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
 <li><a href="../data/index.html">Обзор главы</a></li>
@@ -220,7 +222,7 @@ note: required by a bound in `spawn`
  --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/functions.rs:125:0
 
 For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
-<p>Компилятор сообщает: <code>`Rc&lt;i32&gt;</code> cannot be sent between threads safely<code>. Счётчик в</code>Rc` не атомарный, и одновременное изменение из двух потоков испортило бы его.</p>
+<p>Компилятор сообщает: <code>`Rc&lt;i32&gt;` cannot be sent between threads safely</code>. Счётчик в <code>Rc</code> не атомарный, и одновременное изменение из двух потоков испортило бы его.</p>
 <h2 id="rwlock-i-atomiki">RwLock и атомики<a class="anchor" href="#rwlock-i-atomiki" aria-label="Ссылка на раздел">#</a></h2>
 <p><code>RwLock&lt;T&gt;</code> разрешает <strong>много читателей или одного писателя</strong> — подходит для редко меняющихся данных. Для простых счётчиков и флагов достаточно <strong>атомиков</strong>: операции над ними выполняются без блокировок.</p>
 <figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::sync::atomic::{AtomicUsize, Ordering};
@@ -285,5 +287,6 @@ fn main() {
 <p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
 <p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
 </footer>
+<a class="lang-switch" href="../en/concurrency/mutex-arc.html" hreflang="en" lang="en" aria-label="Switch to English" title="English version" data-lang="en"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">RU</span><span class="ls-face ls-back">EN</span></span></a>
 </body>
 </html>

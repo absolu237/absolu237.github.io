@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>embedded-hal and drivers — Rust Language Reference</title>
+<meta name="description" content="The layers of the embedded Rust ecosystem (PAC, HAL, BSP), the embedded-hal 1.0 traits, type-state for pins, and a driver that is tested on a PC without hardware.">
+<link rel="alternate" hreflang="ru" href="../../embedded/embedded-hal.html">
+<link rel="alternate" hreflang="en" href="../embedded/embedded-hal.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html" aria-current="page">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../embedded/index.html">Rust for embedded</a><span>/</span>embedded-hal and drivers</nav>
+<h1>embedded-hal and drivers</h1>
+<p class="post-meta">≈ 7 min read</p><p class="lead">In C, a sensor driver is usually tied to a particular vendor library (<code>HAL_I2C_Mem_Read(&amp;hi2c1, ...)</code>). Porting it to another MCU means rewriting it. Rust solves this with <strong>traits</strong>: the driver is written for an abstract "any I²C", and the concrete MCU provides the implementation.</p>
+<h2 id="the-layers-of-the-ecosystem">The layers of the ecosystem<a class="anchor" href="#the-layers-of-the-ecosystem" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PAC</strong> (Peripheral Access Crate)</td>
+<td>type-safe registers; generated from an SVD file by <code>svd2rust</code></td>
+<td><code>stm32f4</code>, <code>rp2040-pac</code></td>
+</tr>
+<tr>
+<td><strong>HAL</strong></td>
+<td>a convenient peripheral API; implements the <code>embedded-hal</code> traits</td>
+<td><code>stm32f4xx-hal</code>, <code>rp2040-hal</code>, <code>embassy-stm32</code></td>
+</tr>
+<tr>
+<td><strong><code>embedded-hal</code></strong></td>
+<td>a shared set of traits: <code>OutputPin</code>, <code>I2c</code>, <code>SpiDevice</code>, <code>DelayNs</code> and others</td>
+<td><code>embedded-hal</code> 1.0</td>
+</tr>
+<tr>
+<td><strong>Device driver</strong></td>
+<td>board-independent sensor/display logic, generic over the traits</td>
+<td><code>bme280</code>, <code>ssd1306</code></td>
+</tr>
+<tr>
+<td><strong>Runtime</strong></td>
+<td>startup and the interrupt vector table</td>
+<td><code>cortex-m-rt</code></td>
+</tr>
+<tr>
+<td><strong>Framework</strong></td>
+<td>task scheduling</td>
+<td><code>RTIC</code>, <code>Embassy</code></td>
+</tr>
+<tr>
+<td><strong>BSP</strong></td>
+<td>support for a specific board</td>
+<td>board crates</td>
+</tr>
+</tbody>
+</table>
+<p>Version <strong>1.0</strong> of the <code>embedded-hal</code> traits was released in early 2024 and is stable. Related crates: <code>embedded-hal-async</code> (async versions), <code>embedded-hal-nb</code> (non-blocking serial I/O), <code>embedded-io</code> (byte streams), <code>embedded-hal-bus</code> (sharing one bus between several devices).</p>
+<h2 id="the-main-traits">The main traits<a class="anchor" href="#the-main-traits" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Traits</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>digital</code></td>
+<td><code>OutputPin</code>, <code>InputPin</code>, <code>StatefulOutputPin</code></td>
+<td>GPIO</td>
+</tr>
+<tr>
+<td><code>delay</code></td>
+<td><code>DelayNs</code></td>
+<td><code>delay_ms</code> and <code>delay_us</code> pauses</td>
+</tr>
+<tr>
+<td><code>i2c</code></td>
+<td><code>I2c</code></td>
+<td>the I²C bus</td>
+</tr>
+<tr>
+<td><code>spi</code></td>
+<td><code>SpiBus</code>, <code>SpiDevice</code></td>
+<td>the SPI bus; <code>SpiDevice</code> includes CS handling</td>
+</tr>
+<tr>
+<td><code>pwm</code></td>
+<td><code>SetDutyCycle</code></td>
+<td>PWM</td>
+</tr>
+</tbody>
+</table>
+<p>All errors are given by the associated type <code>Error</code> (the <code>ErrorType</code> trait): the driver itself does not know what a bus error consists of and simply propagates it with the <code>?</code> operator.</p>
+<h2 id="type-state-the-pin-mode-in-the-type">Type-state: the pin mode in the type<a class="anchor" href="#type-state-the-pin-mode-in-the-type" aria-label="Link to section">#</a></h2>
+<p>Many HALs encode the pin mode (input, output, alternate function) in the pin's <strong>type</strong>. Then calling <code>set_high()</code> on a pin configured as an input is impossible: such code does not compile. The principle can be shown without hardware:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::marker::PhantomData;
+
+struct Input;
+struct Output;
+
+struct Pin&lt;MODE&gt; {
+    n: u8,
+    _mode: PhantomData&lt;MODE&gt;,
+}
+
+impl Pin&lt;Input&gt; {
+    fn new(n: u8) -&gt; Self {
+        Pin { n, _mode: PhantomData }
+    }
+    fn is_high(&amp;self) -&gt; bool {
+        self.n % 2 == 0 // pretend to read the level
+    }
+    fn into_output(self) -&gt; Pin&lt;Output&gt; {
+        println!(&quot;pin {} -&gt; output&quot;, self.n);
+        Pin { n: self.n, _mode: PhantomData }
+    }
+}
+
+impl Pin&lt;Output&gt; {
+    fn set_high(&amp;mut self) {
+        println!(&quot;pin {} = 1&quot;, self.n);
+    }
+    fn into_input(self) -&gt; Pin&lt;Input&gt; {
+        Pin { n: self.n, _mode: PhantomData }
+    }
+}
+
+fn main() {
+    let p = Pin::&lt;Input&gt;::new(5);
+    println!(&quot;{}&quot;, p.is_high());
+    let mut out = p.into_output();   // p is moved: the old &quot;input&quot; no longer exists
+    out.set_high();
+    let _back = out.into_input();
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">false
+pin 5 -&gt; output
+pin 5 = 1</code></pre></figure>
+<p><code>PhantomData&lt;MODE&gt;</code> takes no memory: the mode exists only at compile time. And here is what happens on a mistake:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::marker::PhantomData;
+
+struct Input;
+struct Output;
+struct Pin&lt;MODE&gt; { _mode: PhantomData&lt;MODE&gt; }
+
+impl Pin&lt;Output&gt; {
+    fn set_high(&amp;mut self) {}
+}
+
+fn main() {
+    let mut p: Pin&lt;Input&gt; = Pin { _mode: PhantomData };
+    p.set_high();
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0599]: no method named `set_high` found for struct `Pin&lt;Input&gt;` in the current scope
+  --&gt; src/main.rs:13:7
+   |
+ 5 | struct Pin&lt;MODE&gt; { _mode: PhantomData&lt;MODE&gt; }
+   | ---------------- method `set_high` not found for this struct
+...
+13 |     p.set_high();
+   |       ^^^^^^^^ method not found in `Pin&lt;Input&gt;`
+   |
+   = note: the method was found for `Pin&lt;Output&gt;`
+
+For more information about this error, try `rustc --explain E0599`.</code></pre></figure>
+<p>In a real HAL it looks like this: <code>let mut led = gpioa.pa5.into_push_pull_output();</code>. Method names depend on the crate and its version; check your HAL's documentation.</p>
+<h2 id="a-board-independent-driver">A board-independent driver<a class="anchor" href="#a-board-independent-driver" aria-label="Link to section">#</a></h2>
+<p>An LED on any output pin. The struct is generic over <code>P: OutputPin</code>, and the polarity (active-low) is handled in the driver. To test without a board, we write a <strong>mock pin</strong> and run the tests on a PC:</p>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="cargo test with the embedded-hal 1.0 crate; the test runs on the PC">✓ cargo test</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use embedded_hal::digital::OutputPin;
+
+/// An LED on an arbitrary output pin.
+pub struct Led&lt;P: OutputPin&gt; {
+    pin: P,
+    active_low: bool,
+}
+
+impl&lt;P: OutputPin&gt; Led&lt;P&gt; {
+    pub fn new(pin: P, active_low: bool) -&gt; Self {
+        Led { pin, active_low }
+    }
+
+    pub fn set(&amp;mut self, on: bool) -&gt; Result&lt;(), P::Error&gt; {
+        if on ^ self.active_low {
+            self.pin.set_high()
+        } else {
+            self.pin.set_low()
+        }
+    }
+
+    pub fn release(self) -&gt; P {
+        self.pin
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use core::convert::Infallible;
+    use embedded_hal::digital::ErrorType;
+
+    struct MockPin {
+        high: bool,
+        writes: u32,
+    }
+
+    impl ErrorType for MockPin {
+        type Error = Infallible;
+    }
+
+    impl OutputPin for MockPin {
+        fn set_low(&amp;mut self) -&gt; Result&lt;(), Infallible&gt; {
+            self.high = false;
+            self.writes += 1;
+            Ok(())
+        }
+        fn set_high(&amp;mut self) -&gt; Result&lt;(), Infallible&gt; {
+            self.high = true;
+            self.writes += 1;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn active_high() {
+        let mut led = Led::new(MockPin { high: false, writes: 0 }, false);
+        led.set(true).unwrap();
+        assert!(led.release().high);
+    }
+
+    #[test]
+    fn active_low_inverts_level() {
+        let mut led = Led::new(MockPin { high: false, writes: 0 }, true);
+        led.set(true).unwrap();    // switching on drives the pin low
+        let pin = led.release();
+        assert!(!pin.high);
+        assert_eq!(pin.writes, 1);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Test output</span></figcaption><pre><code class="language-none">running 2 tests
+test tests::active_high ... ok
+test tests::active_low_inverts_level ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<p>The same <code>Led</code> works on STM32, RP2040 and nRF: just pass in any HAL pin that implements <code>OutputPin</code>.</p>
+<h2 id="an-i-c-driver-a-temperature-sensor">An I²C driver: a temperature sensor<a class="anchor" href="#an-i-c-driver-a-temperature-sensor" aria-label="Link to section">#</a></h2>
+<p>A typical sensor (the example uses the TMP102-family register format: signed 12 bits, 0.0625 °C per step, high byte first, the value left-aligned in a 16-bit word). The driver is generic over the <code>I2c</code> trait; for the test we substitute the bus:</p>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="cargo test with the embedded-hal 1.0 crate; the test runs on the PC">✓ cargo test</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use embedded_hal::i2c::I2c;
+
+const ADDR: u8 = 0x48;
+const REG_TEMP: u8 = 0x00;
+
+pub struct Tmp102&lt;I2C&gt; {
+    i2c: I2C,
+}
+
+impl&lt;I2C: I2c&gt; Tmp102&lt;I2C&gt; {
+    pub fn new(i2c: I2C) -&gt; Self {
+        Tmp102 { i2c }
+    }
+
+    /// The temperature in hundredths of a degree Celsius.
+    pub fn read_centi_celsius(&amp;mut self) -&gt; Result&lt;i32, I2C::Error&gt; {
+        let mut buf = [0u8; 2];
+        self.i2c.write_read(ADDR, &amp;[REG_TEMP], &amp;mut buf)?;
+        let raw = (i16::from_be_bytes(buf) &gt;&gt; 4) as i32; // an arithmetic shift keeps the sign
+        Ok(raw * 100 / 16)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use core::convert::Infallible;
+    use embedded_hal::i2c::{ErrorType, Operation};
+
+    struct FakeI2c {
+        reply: [u8; 2],
+    }
+
+    impl ErrorType for FakeI2c {
+        type Error = Infallible;
+    }
+
+    impl I2c for FakeI2c {
+        fn transaction(
+            &amp;mut self,
+            _address: u8,
+            operations: &amp;mut [Operation&lt;&#x27;_&gt;],
+        ) -&gt; Result&lt;(), Self::Error&gt; {
+            for op in operations {
+                if let Operation::Read(buf) = op {
+                    buf.copy_from_slice(&amp;self.reply);
+                }
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn positive_25_degrees() {
+        let mut t = Tmp102::new(FakeI2c { reply: [0x19, 0x00] });
+        assert_eq!(t.read_centi_celsius().unwrap(), 2500);
+    }
+
+    #[test]
+    fn negative_25_degrees() {
+        let mut t = Tmp102::new(FakeI2c { reply: [0xE7, 0x00] });
+        assert_eq!(t.read_centi_celsius().unwrap(), -2500);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Test output</span></figcaption><pre><code class="language-none">running 2 tests
+test tests::negative_25_degrees ... ok
+test tests::positive_25_degrees ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<aside class="callout c-compare"><p class="callout-title">Compared with C</p><p>In C, this kind of substitution is usually done with function pointers or <code>#ifdef</code>. Here it is just a different type parameter: no overhead (monomorphization, as with C++ templates) and no macros.</p></aside>
+<aside class="callout tip"><p class="callout-title">Your own device, your own driver</p><p>Before writing a driver, search crates.io: most popular sensors and displays already have one (search for the <code>embedded-hal-driver</code> keyword).</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../embedded/no-std.html"><small>← Previous</small>no_std and firmware without an OS</a><a class="next" href="../embedded/tooling.html"><small>Next →</small>Tooling: flashing and debugging</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-layers-of-the-ecosystem">The layers of the ecosystem</a></li><li><a href="#the-main-traits">The main traits</a></li><li><a href="#type-state-the-pin-mode-in-the-type">Type-state: the pin mode in the type</a></li><li><a href="#a-board-independent-driver">A board-independent driver</a></li><li><a href="#an-i-c-driver-a-temperature-sensor">An I²C driver: a temperature sensor</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../embedded/embedded-hal.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

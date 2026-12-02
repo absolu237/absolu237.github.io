@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Box, Deref and Drop — Rust Language Reference</title>
+<meta name="description" content="Box&lt;T&gt; for heap data and recursive types, the Deref and Drop traits, and deref coercion.">
+<link rel="alternate" hreflang="ru" href="../../memory/box.html">
+<link rel="alternate" hreflang="en" href="../memory/box.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html" aria-current="page">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../memory/index.html">Smart pointers and unsafe</a><span>/</span>Box, Deref and Drop</nav>
+<h1>Box, Deref and Drop</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">A <strong>smart pointer</strong> is a struct that behaves like a pointer but owns its data and adds behaviour. The simplest one is <code>Box&lt;T&gt;</code>: the value lives on the <strong>heap</strong>, and the variable holds a pointer. For a type of known size, a <code>Box&lt;T&gt;</code> is one word, like an ordinary pointer (<code>Box&lt;dyn Trait&gt;</code> and <code>Box&lt;[T]&gt;</code> take two).</p>
+<p>When you need it:</p>
+<ol>
+<li>the type is recursive and its size cannot be computed;</li>
+<li>large data must be passed around without copying;</li>
+<li>you need a trait object <code>Box&lt;dyn Trait&gt;</code> (see <a href="../generics/trait-objects.html">trait objects</a>).</li>
+</ol>
+<h2 id="recursive-types">Recursive types<a class="anchor" href="#recursive-types" aria-label="Link to section">#</a></h2>
+<p>A list whose element contains another such list would have infinite size:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">enum List {
+    Cons(i32, List),
+    Nil,
+}
+
+fn main() {}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0072]: recursive type `List` has infinite size
+ --&gt; src/main.rs:1:1
+  |
+1 | enum List {
+  | ^^^^^^^^^
+2 |     Cons(i32, List),
+  |               ---- recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&amp;`) to break the cycle
+  |
+2 |     Cons(i32, Box&lt;List&gt;),
+  |               ++++    +
+
+For more information about this error, try `rustc --explain E0072`.</code></pre></figure>
+<p><code>Box</code> adds indirection: the element holds a pointer of known size.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use List::{Cons, Nil};
+
+#[derive(Debug)]
+enum List {
+    Cons(i32, Box&lt;List&gt;),
+    Nil,
+}
+
+impl List {
+    fn sum(&amp;self) -&gt; i32 {
+        match self {
+            Cons(v, rest) =&gt; v + rest.sum(),
+            Nil =&gt; 0,
+        }
+    }
+}
+
+fn main() {
+    let list = Cons(1, Box::new(Cons(2, Box::new(Cons(3, Box::new(Nil))))));
+    println!(&quot;{list:?}&quot;);
+    println!(&quot;{}&quot;, list.sum());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Cons(1, Cons(2, Cons(3, Nil)))
+6</code></pre></figure>
+<p>Trees are built the same way: a node holds <code>Option&lt;Box&lt;Node&gt;&gt;</code> for its children.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Node {
+    val: i32,
+    left: Option&lt;Box&lt;Node&gt;&gt;,
+    right: Option&lt;Box&lt;Node&gt;&gt;,
+}
+
+impl Node {
+    fn new(val: i32) -&gt; Self {
+        Node { val, left: None, right: None }
+    }
+
+    fn insert(&amp;mut self, v: i32) {
+        let slot = if v &lt; self.val { &amp;mut self.left } else { &amp;mut self.right };
+        match slot {
+            Some(n) =&gt; n.insert(v),
+            None =&gt; *slot = Some(Box::new(Node::new(v))),
+        }
+    }
+
+    fn walk(&amp;self, out: &amp;mut Vec&lt;i32&gt;) {
+        if let Some(l) = &amp;self.left {
+            l.walk(out);
+        }
+        out.push(self.val);
+        if let Some(r) = &amp;self.right {
+            r.walk(out);
+        }
+    }
+}
+
+fn main() {
+    let mut root = Node::new(5);
+    for v in [3, 8, 1, 4, 9, 7] {
+        root.insert(v);
+    }
+    let mut out = Vec::new();
+    root.walk(&amp;mut out);
+    println!(&quot;{out:?}&quot;);                  // an in-order walk yields ascending order
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[1, 3, 4, 5, 7, 8, 9]</code></pre></figure>
+<h2 id="the-deref-trait">The Deref trait<a class="anchor" href="#the-deref-trait" aria-label="Link to section">#</a></h2>
+<p>The <code>*</code> operator and method calls work "through" a smart pointer thanks to the <code>Deref</code> trait. Let us implement it for our own wrapper:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::ops::Deref;
+
+struct MyBox&lt;T&gt;(T);
+
+impl&lt;T&gt; MyBox&lt;T&gt; {
+    fn new(x: T) -&gt; MyBox&lt;T&gt; {
+        MyBox(x)
+    }
+}
+
+impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
+    type Target = T;
+    fn deref(&amp;self) -&gt; &amp;T {
+        &amp;self.0
+    }
+}
+
+fn hello(name: &amp;str) {
+    println!(&quot;hello, {name}!&quot;);
+}
+
+fn main() {
+    let y = MyBox::new(5);
+    assert_eq!(5, *y);                      // *y becomes *(y.deref())
+
+    let m = MyBox::new(String::from(&quot;Rust&quot;));
+    hello(&amp;m);                              // &amp;MyBox&lt;String&gt; → &amp;String → &amp;str
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">hello, Rust!</code></pre></figure>
+<p>The last line is <strong>deref coercion</strong>: the compiler converts <code>&amp;MyBox&lt;String&gt;</code> to <code>&amp;str</code> through a chain of <code>deref()</code> calls. That is why an API can take <code>&amp;str</code> and you can pass <code>&amp;String</code>, <code>&amp;Box&lt;String&gt;</code> and so on.</p>
+<h2 id="the-drop-trait">The Drop trait<a class="anchor" href="#the-drop-trait" aria-label="Link to section">#</a></h2>
+<p><code>Drop</code> defines cleanup code that runs when a value goes out of scope. You cannot call <code>x.drop()</code> by hand (that would be a double free), but you can destroy a value early with the <code>drop(x)</code> function, which simply takes ownership:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Guard(&amp;&#x27;static str);
+
+impl Drop for Guard {
+    fn drop(&amp;mut self) {
+        println!(&quot;releasing {}&quot;, self.0);
+    }
+}
+
+fn main() {
+    let a = Guard(&quot;A&quot;);
+    let b = Guard(&quot;B&quot;);
+    drop(a);
+    println!(&quot;after drop(a)&quot;);
+    let _keep = b;
+    println!(&quot;end&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">releasing A
+after drop(a)
+end
+releasing B</code></pre></figure>
+<p>Resource management is built on this: <code>Box</code> frees memory, <code>File</code> closes the descriptor, <code>MutexGuard</code> unlocks the mutex, all automatically, without <code>finally</code> or <code>goto cleanup</code>.</p>
+<aside class="callout embedded"><p class="callout-title">A heap on an MCU</p><p><code>Box</code> needs an allocator. Many firmwares deliberately have none: memory is allocated statically and execution time stays predictable. If a heap is needed, add <code>embedded-alloc</code> and the <code>alloc</code> crate. The RAII idiom (<code>Drop</code>) is used even without a heap: for example, a guard for a critical section or an SPI chip-select pin that is asserted on creation and released on drop.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../memory/index.html"><small>← Previous</small>Chapter 10. Smart pointers and unsafe</a><a class="next" href="../memory/rc-refcell.html"><small>Next →</small>Rc, Weak and RefCell</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#recursive-types">Recursive types</a></li><li><a href="#the-deref-trait">The Deref trait</a></li><li><a href="#the-drop-trait">The Drop trait</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../memory/box.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

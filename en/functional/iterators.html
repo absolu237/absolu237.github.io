@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Iterators — Rust Language Reference</title>
+<meta name="description" content="The Iterator trait, laziness, the map, filter, zip and take adapters, the sum, collect and fold consumers, and writing your own iterator.">
+<link rel="alternate" hreflang="ru" href="../../functional/iterators.html">
+<link rel="alternate" hreflang="en" href="../functional/iterators.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html" aria-current="page">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../functional/index.html">Closures and iterators</a><span>/</span>Iterators</nav>
+<h1>Iterators</h1>
+<p class="post-meta">≈ 5 min read</p><p class="lead">An <strong>iterator</strong> is any type that implements the <code>Iterator</code> trait: it has one required method, <code>next()</code>, which returns <code>Option&lt;Item&gt;</code>. A <code>for</code> loop simply calls <code>next()</code> until it gets <code>None</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge frag">fragment</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">trait Iterator {
+    type Item;
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;
+    // … dozens of methods with default implementations
+}</code></pre></figure>
+<h2 id="three-ways-to-get-an-iterator-from-a-collection">Three ways to get an iterator from a collection<a class="anchor" href="#three-ways-to-get-an-iterator-from-a-collection" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Elements</th>
+<th>The original collection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.iter()</code></td>
+<td><code>&amp;T</code></td>
+<td>stays available</td>
+</tr>
+<tr>
+<td><code>.iter_mut()</code></td>
+<td><code>&amp;mut T</code></td>
+<td>stays, but gets modified</td>
+</tr>
+<tr>
+<td><code>.into_iter()</code></td>
+<td><code>T</code></td>
+<td>is consumed (moved)</td>
+</tr>
+</tbody>
+</table>
+<p><code>for x in &amp;v</code> calls <code>iter()</code>, <code>for x in &amp;mut v</code> calls <code>iter_mut()</code>, and <code>for x in v</code> calls <code>into_iter()</code>.</p>
+<h2 id="laziness">Laziness<a class="anchor" href="#laziness" aria-label="Link to section">#</a></h2>
+<p>Adapters (<code>map</code>, <code>filter</code> and others) <strong>do nothing</strong> until the iterator is consumed:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let v = [1, 2, 3];
+    let it = v.iter().map(|x| {
+        println!(&quot;map {x}&quot;);
+        x * 2
+    });
+    println!(&quot;created, but nothing has run yet&quot;);
+    let r: Vec&lt;_&gt; = it.collect();      // the consumer drives the computation
+    println!(&quot;{r:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">created, but nothing has run yet
+map 1
+map 2
+map 3
+[2, 4, 6]</code></pre></figure>
+<h2 id="adapters-and-consumers">Adapters and consumers<a class="anchor" href="#adapters-and-consumers" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let v = vec![1, 2, 3, 4, 5, 6];
+
+    let evens_squared: Vec&lt;i32&gt; = v.iter().filter(|&amp;&amp;x| x % 2 == 0).map(|x| x * x).collect();
+    println!(&quot;{evens_squared:?}&quot;);
+
+    let sum: i32 = v.iter().sum();
+    let product: i64 = v.iter().map(|&amp;x| x as i64).product();
+    println!(&quot;{sum} {product}&quot;);
+
+    println!(&quot;{:?}&quot;, v.iter().position(|&amp;x| x == 4));
+    println!(&quot;{} {}&quot;, v.iter().any(|&amp;x| x &gt; 5), v.iter().all(|&amp;x| x &gt; 1));
+    println!(&quot;{:?} {:?}&quot;, v.iter().max(), v.iter().min_by_key(|&amp;&amp;x| (x - 4).abs()));
+
+    let folded = v.iter().fold(String::new(), |acc, x| format!(&quot;{acc}{x}-&quot;));
+    println!(&quot;{folded}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[4, 16, 36]
+21 720
+Some(3)
+true false
+Some(6) Some(4)
+1-2-3-4-5-6-</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Adapters (return an iterator)</th>
+<th>Consumers (return a result)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code>, <code>filter</code>, <code>filter_map</code></td>
+<td><code>collect</code>, <code>sum</code>, <code>product</code>, <code>count</code></td>
+</tr>
+<tr>
+<td><code>enumerate</code>, <code>zip</code>, <code>chain</code></td>
+<td><code>fold</code>, <code>reduce</code>, <code>for_each</code></td>
+</tr>
+<tr>
+<td><code>take</code>, <code>skip</code>, <code>step_by</code></td>
+<td><code>min</code>, <code>max</code>, <code>min_by_key</code></td>
+</tr>
+<tr>
+<td><code>take_while</code>, <code>skip_while</code></td>
+<td><code>any</code>, <code>all</code>, <code>find</code>, <code>position</code></td>
+</tr>
+<tr>
+<td><code>flat_map</code>, <code>flatten</code>, <code>rev</code>, <code>peekable</code></td>
+<td><code>last</code>, <code>nth</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="combining-sequences">Combining sequences<a class="anchor" href="#combining-sequences" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let names = [&quot;anna&quot;, &quot;boris&quot;, &quot;vera&quot;];
+    let ages = [31, 25, 40];
+    for (i, (n, a)) in names.iter().zip(ages.iter()).enumerate() {
+        println!(&quot;{i}: {n} {a}&quot;);
+    }
+
+    let all: Vec&lt;i32&gt; = (1..=3).chain(10..=12).collect();
+    println!(&quot;{all:?}&quot;);
+
+    let nums = [1, 3, 5, 6, 7, 9];
+    let head: Vec&lt;_&gt; = nums.iter().take_while(|&amp;&amp;x| x % 2 == 1).collect();
+    println!(&quot;{head:?}&quot;);
+    println!(&quot;{:?}&quot;, nums.windows(2).map(|w| w[1] - w[0]).collect::&lt;Vec&lt;_&gt;&gt;());
+    println!(&quot;{:?}&quot;, nums.chunks(4).map(|c| c.len()).collect::&lt;Vec&lt;_&gt;&gt;());
+
+    let text = &quot;one two three&quot;;
+    let lens: Vec&lt;(usize, &amp;str)&gt; = text.split(&#x27; &#x27;).map(|w| (w.chars().count(), w)).collect();
+    println!(&quot;{lens:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">0: anna 31
+1: boris 25
+2: vera 40
+[1, 2, 3, 10, 11, 12]
+[1, 3, 5]
+[2, 2, 1, 1, 2]
+[4, 2]
+[(3, &quot;one&quot;), (3, &quot;two&quot;), (5, &quot;three&quot;)]</code></pre></figure>
+<h2 id="collect-into-different-types">collect into different types<a class="anchor" href="#collect-into-different-types" aria-label="Link to section">#</a></h2>
+<p><code>collect()</code> can gather an iterator into a <code>Vec</code>, <code>String</code>, <code>HashMap</code> or <code>HashSet</code>, and also into <code>Result&lt;Vec&lt;_&gt;, _&gt;</code> and <code>Option&lt;Vec&lt;_&gt;&gt;</code>, in which case collecting stops at the first error.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let s: String = [&#x27;o&#x27;, &#x27;n&#x27;, &#x27;e&#x27;].iter().collect();
+    let m: HashMap&lt;&amp;str, usize&gt; = [&quot;a&quot;, &quot;bb&quot;, &quot;ccc&quot;].iter().map(|w| (*w, w.len())).collect();
+    let mut pairs: Vec&lt;_&gt; = m.iter().collect();
+    pairs.sort();
+    println!(&quot;{s} {pairs:?}&quot;);
+
+    let ok: Result&lt;Vec&lt;i32&gt;, _&gt; = [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;].iter().map(|s| s.parse::&lt;i32&gt;()).collect();
+    let bad: Result&lt;Vec&lt;i32&gt;, _&gt; = [&quot;1&quot;, &quot;x&quot;, &quot;3&quot;].iter().map(|s| s.parse::&lt;i32&gt;()).collect();
+    println!(&quot;{ok:?}&quot;);
+    println!(&quot;{}&quot;, bad.is_err());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">one [(&quot;a&quot;, 1), (&quot;bb&quot;, 2), (&quot;ccc&quot;, 3)]
+Ok([1, 2, 3])
+true</code></pre></figure>
+<h2 id="your-own-iterator">Your own iterator<a class="anchor" href="#your-own-iterator" aria-label="Link to section">#</a></h2>
+<p>Implementing <code>next()</code> is enough; you get all the other methods for free.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Fib {
+    a: u64,
+    b: u64,
+}
+
+impl Iterator for Fib {
+    type Item = u64;
+
+    fn next(&amp;mut self) -&gt; Option&lt;u64&gt; {
+        let r = self.a;
+        self.a = self.b;
+        self.b += r;
+        Some(r)
+    }
+}
+
+fn main() {
+    let v: Vec&lt;u64&gt; = Fib { a: 0, b: 1 }
+        .take_while(|&amp;x| x &lt; 100)
+        .filter(|x| x % 2 == 0)
+        .collect();
+    println!(&quot;{v:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[0, 2, 8, 34]</code></pre></figure>
+<p>This iterator is infinite, but thanks to laziness <code>take_while</code> stops it in time.</p>
+<h2 id="performance">Performance<a class="anchor" href="#performance" aria-label="Link to section">#</a></h2>
+<p>Iterator chains are a <strong>zero-cost abstraction</strong>: the compiler turns them into the same loop you would write by hand, and bounds checks usually disappear in the process. You do not have to trade readability for speed.</p>
+<aside class="callout embedded"><p class="callout-title">Processing buffers</p><p>Slice iterators (<code>chunks_exact</code>, <code>windows</code>, <code>iter().zip()</code>) are the natural way to process an ADC buffer, parse a packet or compute a checksum without indices and without off-by-one errors. They all work in <code>no_std</code>, since iterators live in <code>core</code>. For fixed-length pieces there are methods that yield arrays instead of slices: <code>as_chunks::&lt;N&gt;()</code> (Rust 1.88) and <code>array_windows::&lt;N&gt;()</code> (Rust 1.94); the size is known at compile time, so there are fewer bounds checks inside the loop.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../functional/closures.html"><small>← Previous</small>Closures</a><a class="next" href="../collections/index.html"><small>Next →</small>Chapter 8. Collections and strings</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#three-ways-to-get-an-iterator-from-a-collection">Three ways to get an iterator from a collection</a></li><li><a href="#laziness">Laziness</a></li><li><a href="#adapters-and-consumers">Adapters and consumers</a></li><li><a href="#combining-sequences">Combining sequences</a></li><li><a href="#collect-into-different-types">collect into different types</a></li><li><a href="#your-own-iterator">Your own iterator</a></li><li><a href="#performance">Performance</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../functional/iterators.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

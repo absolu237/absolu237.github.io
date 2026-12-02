@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#131211">
-<title>Времена жизни — Справочник по языку Rust</title>
-<meta name="description" content="Что такое времена жизни ссылок, аннотации &#x27;a, правила пропуска (elision), структуры со ссылками и &#x27;static.">
+<title>Время жизни — Справочник по языку Rust</title>
+<meta name="description" content="Что такое время жизни ссылок, аннотации &#x27;a, правила пропуска (elision), структуры со ссылками и &#x27;static.">
+<link rel="alternate" hreflang="ru" href="../ownership/lifetimes.html">
+<link rel="alternate" hreflang="en" href="../en/ownership/lifetimes.html">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +47,7 @@
 <li><a href="../ownership/ownership.html">Владение</a></li>
 <li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
 <li><a href="../ownership/slices.html">Срезы</a></li>
-<li><a href="../ownership/lifetimes.html" aria-current="page">Времена жизни</a></li>
+<li><a href="../ownership/lifetimes.html" aria-current="page">Время жизни</a></li>
 </ul></details>
 <details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
 <li><a href="../data/index.html">Обзор главы</a></li>
@@ -114,12 +116,12 @@
 <a href="../changelog.html">История изменений</a>
 </div></nav>
 <main id="content"><article>
-<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../ownership/index.html">Владение и заимствование</a><span>/</span>Времена жизни</nav>
-<h1>Времена жизни</h1>
-<p class="post-meta">≈ 5 мин чтения</p><p class="lead"><strong>Время жизни</strong> (lifetime) — участок программы, в котором ссылка действительна. В большинстве случаев компилятор определяет их сам; аннотации <code>'a</code> нужны там, где из сигнатуры функции непонятно, с чем связан результат.</p>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../ownership/index.html">Владение и заимствование</a><span>/</span>Время жизни</nav>
+<h1>Время жизни</h1>
+<p class="post-meta">≈ 5 мин чтения</p><p class="lead"><strong>Время жизни</strong> (lifetime) — участок программы, в котором ссылка действительна. В большинстве случаев компилятор определяет его сам; аннотации <code>'a</code> нужны там, где из сигнатуры функции непонятно, с чем связан результат.</p>
 <figure class="diagram"><img src="../images/lifetimes.svg" alt="Внешняя область &#x27;a с переменной r и вложенная область &#x27;b с переменной x; использование r после конца &#x27;b недопустимо" loading="lazy"><figcaption>Ссылка не может пережить значение, на которое указывает</figcaption></figure>
 <h2 id="zachem-nuzhny-annotatsii">Зачем нужны аннотации<a class="anchor" href="#zachem-nuzhny-annotatsii" aria-label="Ссылка на раздел">#</a></h2>
-<p>Функция принимает две ссылки и возвращает одну из них. Какое из времён жизни относится к результату — компилятор не знает:</p>
+<p>Функция принимает две ссылки и возвращает одну из них. Время жизни какой из ссылок относится к результату — компилятор не знает:</p>
 <figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {
     if x.len() &gt;= y.len() { x } else { y }
 }
@@ -231,8 +233,8 @@ fn main() {
 fn main() {
     println!(&quot;{} {}&quot;, pick(true), pick(false));
 }</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">да нет</code></pre></figure>
-<aside class="callout note"><p class="callout-title">Не бойтесь аннотаций</p><p>Если борроу-чекер ругается, чаще всего проблему решает не аннотация, а изменение структуры данных: вернуть владение (<code>String</code> вместо <code>&amp;str</code>), клонировать или хранить индекс вместо ссылки. Аннотации времён жизни нужны, когда вы пишете обобщённые API с ссылками.</p></aside>
-<aside class="callout c-compare"><p class="callout-title">Из C</p><p>Времена жизни — формализованная версия вопроса «пока жив этот указатель, жива ли память под ним?». В C ответ знает только документация и автор; в Rust он закреплён в типе и проверяется.</p></aside>
+<aside class="callout note"><p class="callout-title">Не бойтесь аннотаций</p><p>Если борроу-чекер ругается, чаще всего проблему решает не аннотация, а изменение структуры данных: вернуть владение (<code>String</code> вместо <code>&amp;str</code>), клонировать или хранить индекс вместо ссылки. Аннотации времени жизни нужны, когда вы пишете обобщённые API с ссылками.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Из C</p><p>Время жизни — формализованная версия вопроса «пока жив этот указатель, жива ли память под ним?». В C ответ знает только документация и автор; в Rust он закреплён в типе и проверяется.</p></aside>
 <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../ownership/slices.html"><small>← Назад</small>Срезы</a><a class="next" href="../data/index.html"><small>Дальше →</small>Глава 4. Структуры и перечисления</a></nav></article></main>
 <aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#zachem-nuzhny-annotatsii">Зачем нужны аннотации</a></li><li><a href="#struktury-so-ssylkami">Структуры со ссылками</a></li><li><a href="#pravila-propuska-elision">Правила пропуска (elision)</a></li><li><a href="#static">&#x27;static</a></li></ul></aside>
 </div>
@@ -240,5 +242,6 @@ fn main() {
 <p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
 <p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
 </footer>
+<a class="lang-switch" href="../en/ownership/lifetimes.html" hreflang="en" lang="en" aria-label="Switch to English" title="English version" data-lang="en"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">RU</span><span class="ls-face ls-back">EN</span></span></a>
 </body>
 </html>

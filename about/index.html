@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#131211">
 <title>О сайте — Справочник по языку Rust</title>
 <meta name="description" content="О чём этот справочник по языку Rust, как он устроен и зачем нужен для лабораторной работы по CDN.">
+<link rel="alternate" hreflang="ru" href="../about/index.html">
+<link rel="alternate" hreflang="en" href="../en/about/index.html">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +47,7 @@
 <li><a href="../ownership/ownership.html">Владение</a></li>
 <li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
 <li><a href="../ownership/slices.html">Срезы</a></li>
-<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+<li><a href="../ownership/lifetimes.html">Время жизни</a></li>
 </ul></details>
 <details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
 <li><a href="../data/index.html">Обзор главы</a></li>
@@ -116,7 +118,7 @@
 <main id="content"><article>
 <nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span>О сайте</nav>
 <h1>О сайте</h1>
-<p class="lead">Это учебный справочник по языку Rust на русском. Сайт статический: обычные HTML-страницы, одна таблица стилей и немного JavaScript для меню и поиска. Он публикуется на GitHub Pages и служит Origin-сервером для лабораторных работ по CDN (Cloudflare).</p>
+<p class="lead">Это учебный справочник по языку Rust на русском; <a href="../en/index.html">английская версия</a> лежит в каталоге <code>en/</code> с теми же путями, переключатель RU/EN — в правом нижнем углу. Сайт статический: обычные HTML-страницы, одна таблица стилей и немного JavaScript для меню и поиска. Он публикуется на GitHub Pages и служит Origin-сервером для лабораторных работ по CDN (Cloudflare).</p>
 <h2 id="chto-zdes-est">Что здесь есть<a class="anchor" href="#chto-zdes-est" aria-label="Ссылка на раздел">#</a></h2>
 <ul>
 <li>13 глав: установка, основы, владение и заимствование, структуры и перечисления, ошибки, трейты, итераторы, коллекции, модули и тесты, умные указатели, многопоточность, Rust для embedded и стандартная библиотека.</li>
@@ -168,6 +170,11 @@
 <td><code>examples/code/*.rs</code>, <code>search-index.json</code></td>
 <td>текст и JSON с разными MIME-типами</td>
 </tr>
+<tr>
+<td>Английская версия</td>
+<td><code>en/…</code> (зеркальные пути)</td>
+<td>второй набор страниц для сравнения кэширования</td>
+</tr>
 </tbody>
 </table>
 <p>Все пути в страницах относительные, поэтому сайт работает и на корне домена, и в подкаталоге. Исключение — <code>404.html</code>: GitHub Pages отдаёт её по любому несуществующему адресу, поэтому ссылки там абсолютные, от корня.</p>
@@ -186,5 +193,6 @@
 <p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
 <p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
 </footer>
+<a class="lang-switch" href="../en/about/index.html" hreflang="en" lang="en" aria-label="Switch to English" title="English version" data-lang="en"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">RU</span><span class="ls-face ls-back">EN</span></span></a>
 </body>
 </html>

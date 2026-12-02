@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Rust Language Reference</title>
+<meta name="description" content="A Rust language reference: installation, ownership and borrowing, traits, iterators, concurrency and Rust for microcontrollers. Every example is checked by the compiler.">
+<link rel="alternate" hreflang="ru" href="../index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="home" data-root="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="getting-started/index.html">Start</a><a href="ownership/index.html">Ownership</a><a href="embedded/index.html">Embedded</a><a href="examples/index.html">Examples</a><a href="faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="index.html" aria-current="page">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="getting-started/index.html">Chapter overview</a></li>
+<li><a href="getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="getting-started/install.html">Installing with rustup</a></li>
+<li><a href="getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="basics/index.html">Chapter overview</a></li>
+<li><a href="basics/variables.html">Variables and mutability</a></li>
+<li><a href="basics/types.html">Data types</a></li>
+<li><a href="basics/functions.html">Functions and expressions</a></li>
+<li><a href="basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="ownership/index.html">Chapter overview</a></li>
+<li><a href="ownership/ownership.html">Ownership</a></li>
+<li><a href="ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="ownership/slices.html">Slices</a></li>
+<li><a href="ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="data/index.html">Chapter overview</a></li>
+<li><a href="data/structs.html">Structs</a></li>
+<li><a href="data/enums.html">Enums</a></li>
+<li><a href="data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="errors/index.html">Chapter overview</a></li>
+<li><a href="errors/option.html">Option for values that may be absent</a></li>
+<li><a href="errors/result.html">Result and the ? operator</a></li>
+<li><a href="errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="generics/index.html">Chapter overview</a></li>
+<li><a href="generics/generics.html">Generics</a></li>
+<li><a href="generics/traits.html">Traits</a></li>
+<li><a href="generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="functional/index.html">Chapter overview</a></li>
+<li><a href="functional/closures.html">Closures</a></li>
+<li><a href="functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="collections/index.html">Chapter overview</a></li>
+<li><a href="collections/vec.html">Vec, the growable array</a></li>
+<li><a href="collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="modules/index.html">Chapter overview</a></li>
+<li><a href="modules/modules.html">Modules and visibility</a></li>
+<li><a href="modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="memory/index.html">Chapter overview</a></li>
+<li><a href="memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="concurrency/index.html">Chapter overview</a></li>
+<li><a href="concurrency/threads.html">Threads</a></li>
+<li><a href="concurrency/channels.html">Channels</a></li>
+<li><a href="concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="embedded/index.html">Chapter overview</a></li>
+<li><a href="embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="library/index.html">Chapter overview</a></li>
+<li><a href="library/fmt.html">Formatted output</a></li>
+<li><a href="library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="examples/index.html">Example programs</a>
+<a href="faq.html">FAQ and glossary</a>
+<a href="about/index.html">About</a>
+<a href="blog/index.html">Blog</a>
+<a href="changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<section class="hero"><img src="image.jpg" alt="Site banner: a gear and fragments of Rust code" width="1600" height="600"><div class="hero-text"><h1>Rust Language Reference</h1><p>Ownership, traits, concurrency and Rust for microcontrollers.</p></div></section><div class="cta"><a class="btn primary" href="getting-started/index.html">Start with installation</a><a class="btn" href="ownership/index.html">Jump to ownership</a><a class="btn" href="examples/index.html">Example programs</a></div>
+<p class="lead">A set of notes on the <strong>Rust</strong> language for those who want to understand not only the syntax but also why the language is designed the way it is. From installing with <code>rustup</code> to ownership, traits, threads and microcontroller firmware. Every example on these pages was built with the <code>rustc</code> compiler, and the program output comes from a real run.</p>
+<div class="facts"><div class="fact"><b>13</b><span>chapters from installation to embedded</span></div><div class="fact"><b>61</b><span>pages on the site</span></div><div class="fact"><b>167</b><span>code snippets checked by rustc</span></div><div class="fact"><b>8</b><span>SVG diagrams</span></div></div>
+<h2 id="chapters">Chapters<a class="anchor" href="#chapters" aria-label="Link to section">#</a></h2>
+<ul class="chapters"><li><a class="card" href="getting-started/index.html"><span class="num">01</span><b>Getting started</b><span class="d">What Rust is, how to install the toolchain with rustup and build a first project with cargo.</span><span class="cnt">3 pages</span></a></li><li><a class="card" href="basics/index.html"><span class="num">02</span><b>Language basics</b><span class="d">Variables and immutability, data types, functions and expressions, branches and loops.</span><span class="cnt">4 pages</span></a></li><li><a class="card" href="ownership/index.html"><span class="num">03</span><b>Ownership and borrowing</b><span class="d">Rust's central idea: ownership, moves, references, slices and lifetimes.</span><span class="cnt">4 pages</span></a></li><li><a class="card" href="data/index.html"><span class="num">04</span><b>Structs and enums</b><span class="d">Your own types: struct, enums with data, match and pattern matching.</span><span class="cnt">3 pages</span></a></li><li><a class="card" href="errors/index.html"><span class="num">05</span><b>Error handling</b><span class="d">Option and Result, the ? operator, custom error types and Box&lt;dyn Error&gt;.</span><span class="cnt">3 pages</span></a></li><li><a class="card" href="generics/index.html"><span class="num">06</span><b>Generics and traits</b><span class="d">Generic functions and types, traits, trait objects and the standard traits.</span><span class="cnt">4 pages</span></a></li><li><a class="card" href="functional/index.html"><span class="num">07</span><b>Closures and iterators</b><span class="d">Closures, the Fn/FnMut/FnOnce traits, iterators and their adapters.</span><span class="cnt">2 pages</span></a></li><li><a class="card" href="collections/index.html"><span class="num">08</span><b>Collections and strings</b><span class="d">Vec, String and &amp;str, HashMap and the other standard library collections.</span><span class="cnt">3 pages</span></a></li><li><a class="card" href="modules/index.html"><span class="num">09</span><b>Modules, crates and tests</b><span class="d">Modules and visibility, crates and Cargo.toml, unit tests, doc tests, clippy and rustfmt.</span><span class="cnt">3 pages</span></a></li><li><a class="card" href="memory/index.html"><span class="num">10</span><b>Smart pointers and unsafe</b><span class="d">Box, Deref and Drop, Rc and RefCell, plus unsafe and raw pointers.</span><span class="cnt">3 pages</span></a></li><li><a class="card" href="concurrency/index.html"><span class="num">11</span><b>Concurrency</b><span class="d">Threads, channels, Mutex and Arc, the Send and Sync traits.</span><span class="cnt">3 pages</span></a></li><li><a class="card embedded" href="embedded/index.html"><span class="num">12</span><b>Rust for embedded</b><span class="d">no_std, the embedded-hal ecosystem, PACs and HALs, flashing and debugging tools.</span><span class="cnt">3 pages</span></a></li><li><a class="card" href="library/index.html"><span class="num">13</span><b>Standard library</b><span class="d">Formatted output and the fmt macros, I/O, files, command-line arguments.</span><span class="cnt">2 pages</span></a></li></ul>
+<h2 id="rust-in-a-minute">Rust in a minute<a class="anchor" href="#rust-in-a-minute" aria-label="Link to section">#</a></h2>
+<p>An enum with data, <code>match</code>, an iterator and formatted output: the whole program is checked by the compiler, and a forgotten <code>match</code> arm will not build.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">#[derive(Debug)]
+enum Shape {
+    Circle(f64),
+    Rect { w: f64, h: f64 },
+}
+
+fn area(s: &amp;Shape) -&gt; f64 {
+    match s {
+        Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,
+        Shape::Rect { w, h } =&gt; w * h,
+    }
+}
+
+fn main() {
+    let shapes = vec![Shape::Circle(1.5), Shape::Rect { w: 2.0, h: 3.0 }];
+    let total: f64 = shapes.iter().map(area).sum();
+    for s in &amp;shapes {
+        println!(&quot;{s:?} -&gt; {:.2}&quot;, area(s));
+    }
+    println!(&quot;total area: {total:.2}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Circle(1.5) -&gt; 7.07
+Rect { w: 2.0, h: 3.0 } -&gt; 6.00
+total area: 13.07</code></pre></figure>
+<h2 id="for-c-programmers">For C programmers<a class="anchor" href="#for-c-programmers" aria-label="Link to section">#</a></h2>
+<aside class="callout embedded"><p class="callout-title">Rust and microcontrollers</p><p>If you are used to C on microcontrollers, the chapter <a href="embedded/index.html">Rust for embedded</a> shows what <code>no_std</code> looks like, where PACs and HALs come from, and how drivers are written once for any board through the <code>embedded-hal</code> traits. Read the <a href="ownership/index.html">ownership</a> chapter first: without it, the compiler messages will not make sense.</p></aside>
+<h2 id="how-to-use-this-reference">How to use this reference<a class="anchor" href="#how-to-use-this-reference" aria-label="Link to section">#</a></h2>
+<ul>
+<li>The table of contents on the left expands the chapters; on a narrow screen it opens with the ☰ button.</li>
+<li>The search box at the top searches all pages; the <kbd>/</kbd> key moves focus to it.</li>
+<li>The <strong>✓ compiles</strong> badge above code means the snippet was compiled by <code>rustc</code> in both editions, 2021 and 2024. The <strong>✓ compiles (2024)</strong> badge marks code that is valid only in the 2024 edition (for example, <code>let</code> chains). The <strong>✕ does not compile</strong> badge marks a deliberate error example; the real compiler output is shown below it.</li>
+<li>The complete programs on the <a href="examples/index.html">Examples</a> page can be downloaded as separate <code>.rs</code> files.</li>
+<li>The round <strong>RU/EN</strong> button in the bottom-right corner opens the same page in Russian.</li>
+</ul>
+</article></main>
+<aside class="toc" aria-hidden="true"></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="about/index.html">About</a> · <a href="faq.html">FAQ</a> · <a href="changelog.html">Changelog</a> · <a href="archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../index.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

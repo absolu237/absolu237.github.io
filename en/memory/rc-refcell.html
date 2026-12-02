@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Rc, Weak and RefCell — Rust Language Reference</title>
+<meta name="description" content="Rc&lt;T&gt; for shared ownership, Weak against reference cycles, RefCell&lt;T&gt; and Cell&lt;T&gt; for interior mutability, and the Rc&lt;RefCell&lt;T&gt;&gt; pattern.">
+<link rel="alternate" hreflang="ru" href="../../memory/rc-refcell.html">
+<link rel="alternate" hreflang="en" href="../memory/rc-refcell.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html" aria-current="page">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../memory/index.html">Smart pointers and unsafe</a><span>/</span>Rc, Weak and RefCell</nav>
+<h1>Rc, Weak and RefCell</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">A value usually has one owner, but sometimes it genuinely has several: a graph node referenced by many edges. That is what <strong><code>Rc&lt;T&gt;</code></strong> (reference counted) is for. The value is dropped when the count falls to zero.</p>
+<figure class="diagram"><img src="../images/rc-count.svg" alt="Three variables a, b and c point to one Rc block with a strong count of 3 and a Weak reference" loading="lazy"><figcaption>Rc counts the owners; Weak does not keep the value alive</figcaption></figure>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::rc::Rc;
+
+fn main() {
+    let a = Rc::new(String::from(&quot;shared data&quot;));
+    println!(&quot;{}&quot;, Rc::strong_count(&amp;a));
+
+    let b = Rc::clone(&amp;a);                    // only the pointer is copied, not the data
+    {
+        let c = Rc::clone(&amp;a);
+        println!(&quot;{} {}&quot;, Rc::strong_count(&amp;a), c.len());
+    }
+    println!(&quot;{} {b}&quot;, Rc::strong_count(&amp;a));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">1
+3 11
+2 shared data</code></pre></figure>
+<p><code>Rc::clone</code> is cheap: it only increments the count. Data behind an <code>Rc</code> is <strong>read-only</strong>; otherwise the borrowing rules would be broken:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::rc::Rc;
+
+fn main() {
+    let a = Rc::new(vec![1]);
+    a.push(2);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0596]: cannot borrow data in an `Rc` as mutable
+ --&gt; src/main.rs:5:5
+  |
+5 |     a.push(2);
+  |     ^ cannot borrow as mutable
+  |
+  = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Rc&lt;Vec&lt;i32&gt;&gt;`
+
+For more information about this error, try `rustc --explain E0596`.</code></pre></figure>
+<p><code>Rc</code> is meant for <strong>a single thread</strong>. Multithreaded code uses <code>Arc</code>; see <a href="../concurrency/mutex-arc.html">Mutex and Arc</a>.</p>
+<h2 id="interior-mutability-refcell-and-cell">Interior mutability: RefCell and Cell<a class="anchor" href="#interior-mutability-refcell-and-cell" aria-label="Link to section">#</a></h2>
+<p>Sometimes you need to modify data while holding only a shared reference. <strong><code>RefCell&lt;T&gt;</code></strong> moves the borrowing checks from compile time to <strong>run time</strong>: <code>borrow()</code> and <code>borrow_mut()</code> hand out temporary guards, and if the rules are broken (two <code>&amp;mut</code> at once) the program panics. <strong><code>Cell&lt;T&gt;</code></strong> is simpler: it works by copying values in and out (<code>get</code>/<code>set</code>) and never hands out references.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+
+fn main() {
+    let shared = Rc::new(RefCell::new(vec![1, 2]));
+    let other = Rc::clone(&amp;shared);
+    other.borrow_mut().push(3);
+    shared.borrow_mut().push(4);
+    println!(&quot;{:?}&quot;, shared.borrow());
+
+    let counter = Cell::new(0);
+    counter.set(counter.get() + 1);
+    println!(&quot;{}&quot;, counter.get());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[1, 2, 3, 4]
+1</code></pre></figure>
+<p>The combination <code>Rc&lt;RefCell&lt;T&gt;&gt;</code> means "shared mutable data within one thread". Breaking the rules shows up as a panic, not as a data race:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::cell::RefCell;
+
+fn main() {
+    let c = RefCell::new(5);
+    let _r1 = c.borrow_mut();
+    let _r2 = c.borrow_mut();
+}</code></pre></figure><figure class="code out err"><figcaption><span class="file">Panic (stderr)</span></figcaption><pre><code class="language-none">thread &#x27;main&#x27; (…) panicked at src/main.rs:6:17:
+RefCell already borrowed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</code></pre></figure>
+<p>To avoid panicking, use <code>try_borrow()</code> and <code>try_borrow_mut()</code>, which return a <code>Result</code>.</p>
+<h2 id="weak-cycles-and-parent-links">Weak: cycles and parent links<a class="anchor" href="#weak-cycles-and-parent-links" aria-label="Link to section">#</a></h2>
+<p>If two <code>Rc</code> values point to each other, their counts never reach zero: a <strong>memory leak</strong>. The solution is <strong><code>Weak&lt;T&gt;</code></strong>: a weak reference does not increase the strong count and does not keep the value alive; you access the value through <code>upgrade()</code>, which returns <code>Option&lt;Rc&lt;T&gt;&gt;</code>. The typical example is a tree: a parent owns its children (<code>Rc</code>), and children know their parent weakly (<code>Weak</code>).</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+
+struct Node {
+    name: String,
+    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+}
+
+fn main() {
+    let leaf = Rc::new(Node {
+        name: &quot;leaf&quot;.into(),
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![]),
+    });
+    println!(&quot;parent: {:?}&quot;, leaf.parent.borrow().upgrade().map(|p| p.name.clone()));
+
+    let branch = Rc::new(Node {
+        name: &quot;branch&quot;.into(),
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+    });
+    *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+
+    println!(&quot;parent: {:?}&quot;, leaf.parent.borrow().upgrade().map(|p| p.name.clone()));
+    println!(&quot;strong={} weak={}&quot;, Rc::strong_count(&amp;branch), Rc::weak_count(&amp;branch));
+    println!(&quot;children: {}, leaf name: {}&quot;, branch.children.borrow().len(), leaf.name);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">parent: None
+parent: Some(&quot;branch&quot;)
+strong=1 weak=1
+children: 1, leaf name: leaf</code></pre></figure>
+<h2 id="what-to-choose-when">What to choose when<a class="anchor" href="#what-to-choose-when" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one owner</td>
+<td><code>Box&lt;T&gt;</code> or just the value</td>
+</tr>
+<tr>
+<td>several owners, one thread</td>
+<td><code>Rc&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>several owners, several threads</td>
+<td><code>Arc&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>mutation through <code>&amp;</code>, one thread</td>
+<td><code>RefCell&lt;T&gt;</code> (or <code>Cell&lt;T&gt;</code> for <code>Copy</code> types)</td>
+</tr>
+<tr>
+<td>mutation through <code>&amp;</code>, several threads</td>
+<td><code>Mutex&lt;T&gt;</code>, <code>RwLock&lt;T&gt;</code>, atomics</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note"><p class="callout-title">Do not overuse it</p><p><code>Rc&lt;RefCell&lt;T&gt;&gt;</code> is an escape hatch for when a data structure truly requires shared ownership. More often a different design solves the problem: indices instead of references, passing ownership, splitting the data into parts.</p></aside>
+<aside class="callout embedded"><p class="callout-title">Interior mutability in interrupts</p><p>The pattern "mutable global state accessible from <code>main</code> and from an interrupt handler" is written as a <code>static</code> holding a <code>Mutex&lt;RefCell&lt;Option&lt;T&gt;&gt;&gt;</code> from the <code>critical-section</code> crate (or <code>cortex-m</code>): access is possible only inside a critical section. It is the same idea of interior mutability, but protecting against interrupts instead of threads.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../memory/box.html"><small>← Previous</small>Box, Deref and Drop</a><a class="next" href="../memory/unsafe.html"><small>Next →</small>unsafe and raw pointers</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#interior-mutability-refcell-and-cell">Interior mutability: RefCell and Cell</a></li><li><a href="#weak-cycles-and-parent-links">Weak: cycles and parent links</a></li><li><a href="#what-to-choose-when">What to choose when</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../memory/rc-refcell.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

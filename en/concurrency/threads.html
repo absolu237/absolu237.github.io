@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Threads — Rust Language Reference</title>
+<meta name="description" content="Spawning threads with std::thread::spawn, join, move closures, scoped threads and handling a panic in a thread.">
+<link rel="alternate" hreflang="ru" href="../../concurrency/threads.html">
+<link rel="alternate" hreflang="en" href="../concurrency/threads.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html" aria-current="page">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../concurrency/index.html">Concurrency</a><span>/</span>Threads</nav>
+<h1>Threads</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">Rust uses <strong>OS threads</strong> (one operating system thread per <code>thread::spawn</code>). The language's key guarantee: safe code <strong>has no data races</strong>; the compiler rejects them through the ownership rules and the <code>Send</code> and <code>Sync</code> traits.</p>
+<h2 id="spawn-and-join">spawn and join<a class="anchor" href="#spawn-and-join" aria-label="Link to section">#</a></h2>
+<p><code>thread::spawn</code> runs a closure in a new thread and returns a <code>JoinHandle</code>. The <code>join()</code> method waits for it to finish and hands back the closure's result.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::thread;
+
+fn main() {
+    let handles: Vec&lt;_&gt; = (1..=3)
+        .map(|i| thread::spawn(move || i * i))
+        .collect();
+
+    let results: Vec&lt;i32&gt; = handles.into_iter().map(|h| h.join().unwrap()).collect();
+    println!(&quot;{results:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[1, 4, 9]</code></pre></figure>
+<p>The order in which threads run is unspecified, so results are collected through <code>join</code> rather than by relying on "whoever is faster".</p>
+<h2 id="why-move-is-needed">Why move is needed<a class="anchor" href="#why-move-is-needed" aria-label="Link to section">#</a></h2>
+<p>A thread may outlive the function that created it. So the closure passed to <code>spawn</code> cannot simply borrow local variables; it must <strong>own</strong> them:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::thread;
+
+fn main() {
+    let v = vec![1, 2, 3];
+    let h = thread::spawn(|| println!(&quot;{v:?}&quot;));
+    h.join().unwrap();
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0373]: closure may outlive the current function, but it borrows `v`, which is owned by the current function
+ --&gt; src/main.rs:5:27
+  |
+5 |     let h = thread::spawn(|| println!(&quot;{v:?}&quot;));
+  |                           ^^            - `v` is borrowed here
+  |                           |
+  |                           may outlive borrowed value `v`
+  |
+note: function requires argument type to outlive `&#x27;static`
+ --&gt; src/main.rs:5:13
+  |
+5 |     let h = thread::spawn(|| println!(&quot;{v:?}&quot;));
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: to force the closure to take ownership of `v` (and any other referenced variables), use the `move` keyword
+  |
+5 |     let h = thread::spawn(move || println!(&quot;{v:?}&quot;));
+  |                           ++++
+
+For more information about this error, try `rustc --explain E0373`.</code></pre></figure>
+<p>The <code>move</code> keyword moves <code>v</code> into the closure and fixes the problem. Formally, "a borrow must last as long as the thread" is expressed by the <code>F: 'static</code> bound.</p>
+<h2 id="scoped-threads">Scoped threads<a class="anchor" href="#scoped-threads" aria-label="Link to section">#</a></h2>
+<p>If the threads are guaranteed to finish inside the current function, you can start them with <code>thread::scope</code>: then the closures <strong>can</strong> borrow local data, and all threads are joined automatically when the <code>scope</code> ends.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::thread;
+
+fn main() {
+    let mut data = vec![1, 2, 3, 4, 5, 6];
+    let (left, right) = data.split_at_mut(3);
+
+    thread::scope(|s| {
+        s.spawn(|| {
+            for x in left.iter_mut() {
+                *x *= 10;
+            }
+        });
+        s.spawn(|| {
+            for x in right.iter_mut() {
+                *x += 1;
+            }
+        });
+    });
+
+    println!(&quot;{data:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[10, 20, 30, 5, 6, 7]</code></pre></figure>
+<p>Here two threads safely modify different parts of one vector without <code>Arc</code> or <code>Mutex</code>: <code>split_at_mut</code> guarantees the <code>&amp;mut</code> parts do not overlap.</p>
+<p>A parallel sum in chunks:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::thread;
+
+fn main() {
+    let data: Vec&lt;u64&gt; = (1..=1_000).collect();
+
+    let total: u64 = thread::scope(|s| {
+        let handles: Vec&lt;_&gt; = data
+            .chunks(250)
+            .map(|chunk| s.spawn(move || chunk.iter().sum::&lt;u64&gt;()))
+            .collect();
+        handles.into_iter().map(|h| h.join().unwrap()).sum()
+    });
+
+    println!(&quot;{total}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">500500</code></pre></figure>
+<h2 id="a-panic-in-a-thread">A panic in a thread<a class="anchor" href="#a-panic-in-a-thread" aria-label="Link to section">#</a></h2>
+<p>A panic ends only its own thread. The parent learns about it from the result of <code>join()</code>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::thread;
+
+fn main() {
+    let h = thread::spawn(|| -&gt; i32 { panic!(&quot;trouble in the thread&quot;) });
+    match h.join() {
+        Ok(v) =&gt; println!(&quot;result {v}&quot;),
+        Err(_) =&gt; println!(&quot;the thread ended with a panic&quot;),
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">the thread ended with a panic</code></pre></figure>
+<p>(The panic message goes to stderr, and the program keeps running.)</p>
+<h2 id="when-you-do-not-need-threads">When you do not need threads<a class="anchor" href="#when-you-do-not-need-threads" aria-label="Link to section">#</a></h2>
+<p>Threads suit CPU-bound work and blocking I/O in modest numbers. For thousands of simultaneous connections, <strong>async</strong> is usually used instead (<code>async</code>/<code>await</code> with the <code>tokio</code> or <code>smol</code> runtime; the former <code>async-std</code> has been <a href="https://github.com/async-rs/async-std">discontinued</a> in favour of <code>smol</code>): it does not create a thread per task.</p>
+<aside class="callout embedded"><p class="callout-title">And on a microcontroller?</p><p>There is no operating system, so there are no <code>std::thread</code> threads. Concurrency works differently: a main loop and <strong>interrupt handlers</strong>, or cooperative tasks (<code>Embassy</code>, <code>async</code>) and a priority-based scheduler (<code>RTIC</code>). But the idea is the same: data shared between "contexts" is protected by types. In embedded Rust, sharing between <code>main</code> and an interrupt is checked by the compiler, through the <code>Mutex</code> from <code>critical-section</code> or through RTIC resources.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../concurrency/index.html"><small>← Previous</small>Chapter 11. Concurrency</a><a class="next" href="../concurrency/channels.html"><small>Next →</small>Channels</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#spawn-and-join">spawn and join</a></li><li><a href="#why-move-is-needed">Why move is needed</a></li><li><a href="#scoped-threads">Scoped threads</a></li><li><a href="#a-panic-in-a-thread">A panic in a thread</a></li><li><a href="#when-you-do-not-need-threads">When you do not need threads</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../concurrency/threads.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

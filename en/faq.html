@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>FAQ and glossary — Rust Language Reference</title>
+<meta name="description" content="Answers to common questions about Rust: installation, cargo, the borrow checker, unwrap, strings, Rust versus C, STM32 and microcontrollers, plus a glossary of terms.">
+<link rel="alternate" hreflang="ru" href="../faq.html">
+<link rel="alternate" hreflang="en" href="faq.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="getting-started/index.html">Start</a><a href="ownership/index.html">Ownership</a><a href="embedded/index.html">Embedded</a><a href="examples/index.html">Examples</a><a href="faq.html" aria-current="page">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="getting-started/index.html">Chapter overview</a></li>
+<li><a href="getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="getting-started/install.html">Installing with rustup</a></li>
+<li><a href="getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="basics/index.html">Chapter overview</a></li>
+<li><a href="basics/variables.html">Variables and mutability</a></li>
+<li><a href="basics/types.html">Data types</a></li>
+<li><a href="basics/functions.html">Functions and expressions</a></li>
+<li><a href="basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="ownership/index.html">Chapter overview</a></li>
+<li><a href="ownership/ownership.html">Ownership</a></li>
+<li><a href="ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="ownership/slices.html">Slices</a></li>
+<li><a href="ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="data/index.html">Chapter overview</a></li>
+<li><a href="data/structs.html">Structs</a></li>
+<li><a href="data/enums.html">Enums</a></li>
+<li><a href="data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="errors/index.html">Chapter overview</a></li>
+<li><a href="errors/option.html">Option for values that may be absent</a></li>
+<li><a href="errors/result.html">Result and the ? operator</a></li>
+<li><a href="errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="generics/index.html">Chapter overview</a></li>
+<li><a href="generics/generics.html">Generics</a></li>
+<li><a href="generics/traits.html">Traits</a></li>
+<li><a href="generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="functional/index.html">Chapter overview</a></li>
+<li><a href="functional/closures.html">Closures</a></li>
+<li><a href="functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="collections/index.html">Chapter overview</a></li>
+<li><a href="collections/vec.html">Vec, the growable array</a></li>
+<li><a href="collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="modules/index.html">Chapter overview</a></li>
+<li><a href="modules/modules.html">Modules and visibility</a></li>
+<li><a href="modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="memory/index.html">Chapter overview</a></li>
+<li><a href="memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="concurrency/index.html">Chapter overview</a></li>
+<li><a href="concurrency/threads.html">Threads</a></li>
+<li><a href="concurrency/channels.html">Channels</a></li>
+<li><a href="concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="embedded/index.html">Chapter overview</a></li>
+<li><a href="embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="library/index.html">Chapter overview</a></li>
+<li><a href="library/fmt.html">Formatted output</a></li>
+<li><a href="library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="examples/index.html">Example programs</a>
+<a href="faq.html" aria-current="page">FAQ and glossary</a>
+<a href="about/index.html">About</a>
+<a href="blog/index.html">Blog</a>
+<a href="changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Home</a><span>/</span>FAQ and glossary</nav>
+<h1>FAQ and glossary</h1>
+<p class="lead">The questions that come up most often for people moving to Rust from C, C++ or Python. Click a question to expand the answer.</p>
+<h2 id="general-questions">General questions<a class="anchor" href="#general-questions" aria-label="Link to section">#</a></h2>
+<details class="faq"><summary>How is Rust fundamentally different from C and C++?</summary><p>Rust gives you the same control over memory and the same speed, but <strong>checks safety at compile time</strong>: every value has one owner, references never outlive the data, and data races are impossible. The result: no dangling pointers, double frees or out-of-bounds accesses without <code>unsafe</code>. The price is a stricter compiler. More: <a href="ownership/ownership.html">ownership</a>.</p></details>
+<details class="faq"><summary>Is Rust slower than C?</summary><p>Usually not: both languages compile to machine code (Rust through LLVM, like Clang) and use no garbage collector. Bounds checks are cheap and often optimized away; iterators and generics compile down with no overhead (zero-cost abstractions). Where speed is critical, <code>get_unchecked</code> inside <code>unsafe</code> helps, but it is rarely needed.</p></details>
+<details class="faq"><summary>Does Rust have a garbage collector?</summary><p>No. Memory is freed deterministically when the owner goes out of scope (the <code>Drop</code> trait, the RAII principle). If you need shared ownership, use <code>Rc</code> or <code>Arc</code> (reference counting). See <a href="memory/index.html">smart pointers</a>.</p></details>
+<details class="faq"><summary>What is an edition: 2018, 2021, 2024?</summary><p>A set of syntactically incompatible changes enabled <strong>separately for each crate</strong> in the <code>edition</code> field of <code>Cargo.toml</code>. Crates of different editions work together freely, because editions only change the language front end. New projects should use the latest edition (<code>cargo new</code> fills it in). The examples on this site are checked in two: 2021 and 2024.</p></details>
+<h2 id="tools">Tools<a class="anchor" href="#tools" aria-label="Link to section">#</a></h2>
+<details class="faq"><summary>What is the difference between rustc, cargo and rustup?</summary><p><code>rustup</code> is the installer and version manager (toolchains, targets, components). <code>rustc</code> is the compiler itself. <code>cargo</code> is the project and dependency manager: it calls <code>rustc</code>, downloads crates from crates.io and runs tests. You call <code>rustc</code> by hand only for a single file; projects always use <code>cargo</code>. See <a href="getting-started/install.html">installation</a> and <a href="getting-started/hello-cargo.html">Cargo</a>.</p></details>
+<details class="faq"><summary>Windows error: linker <code>link.exe</code> not found</summary><p>The <code>x86_64-pc-windows-msvc</code> target needs the Microsoft linker. Install <strong>Visual Studio Build Tools</strong> with the "Desktop development with C++" workload (MSVC and the Windows SDK) and restart the terminal. The alternative is the GNU toolchain (<code>rustup default stable-x86_64-pc-windows-gnu</code>), but MSVC is considered the primary one.</p></details>
+<details class="faq"><summary>Which tools should I install right away?</summary><p><code>rustfmt</code> (formatting: <code>cargo fmt</code>) and <code>clippy</code> (lints: <code>cargo clippy</code>) come with the standard <code>rustup</code> installation. For your editor, install <code>rust-analyzer</code>: type hints, go to definition and running tests from VS Code.</p></details>
+<details class="faq"><summary>How do I run the examples from this site?</summary><p>Download a file from the <a href="examples/index.html">examples</a> page and run <code>rustc name.rs &amp;&amp; ./name</code>. Snippets from the chapters can be pasted into <code>src/main.rs</code> of a <code>cargo new demo</code> project and run with <code>cargo run</code>. The <strong>✓ compiles</strong> badge means that this exact code was compiled; <strong>fragment</strong> marks a piece without <code>main</code>, shown for illustration.</p></details>
+<h2 id="the-language">The language<a class="anchor" href="#the-language" aria-label="Link to section">#</a></h2>
+<details class="faq"><summary>Why won&#x27;t the compiler let me use a variable after passing it?</summary><p>The value was moved: ownership went to another variable or function. This protects against double frees. The fixes: pass a reference <code>&amp;x</code>, clone with <code>x.clone()</code> (if you really need a copy) or return the value back. A walkthrough with examples: <a href="ownership/borrowing.html">the borrow checker</a>.</p></details>
+<details class="faq"><summary>When is it fine to use unwrap()?</summary><p>In examples, tests and prototypes, and when <strong>an invariant guarantees</strong> success (then <code>expect("why this is always Some")</code> is better). Elsewhere, use <code>?</code>, <code>match</code>, <code>unwrap_or</code>, <code>ok_or</code>. A panic on <code>unwrap</code> is not "error handling" but an abort. See <a href="errors/option.html">Option</a> and <a href="errors/result.html">Result</a>.</p></details>
+<details class="faq"><summary>Why are there both String and &amp;str?</summary><p><code>String</code> owns a heap buffer and can grow. <code>&amp;str</code> is a "window" into someone else's UTF-8 data (a literal, part of a <code>String</code>). Take <code>&amp;str</code> in function parameters: both fit there. You cannot index a string by character number, because UTF-8 has variable length and a byte index could land in the middle of a character. More: <a href="collections/strings.html">strings</a>.</p></details>
+<details class="faq"><summary>What does &#x27;a mean in a function signature?</summary><p>It is a <strong>lifetime parameter</strong>: a way to tell the compiler how the lifetimes of the input and output references are related. It changes nothing at run time; it only describes a relationship that the compiler checks. In simple cases the annotations can be omitted thanks to the elision rules. See <a href="ownership/lifetimes.html">lifetimes</a>.</p></details>
+<details class="faq"><summary>How do Box, Rc, Arc, RefCell and Mutex differ?</summary><p><code>Box&lt;T&gt;</code> is a single owner on the heap. <code>Rc&lt;T&gt;</code> is several owners in one thread. <code>Arc&lt;T&gt;</code> is the same across threads. <code>RefCell&lt;T&gt;</code> is mutability through a shared reference with a run-time check (one thread). <code>Mutex&lt;T&gt;</code> is the same across threads, with a lock. Typical combinations: <code>Rc&lt;RefCell&lt;T&gt;&gt;</code> and <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>.</p></details>
+<details class="faq"><summary>Can Rust call C and vice versa?</summary><p>Yes, through FFI: <code>extern "C"</code>, types from <code>core::ffi</code>/<code>libc</code>, the <code>#[no_mangle]</code> attribute (in the 2024 edition, <code>#[unsafe(no_mangle)]</code>). Calling an external C function is <code>unsafe</code>: the compiler cannot check foreign code. <code>bindgen</code> and <code>cbindgen</code> generate bindings automatically. Example: <a href="memory/unsafe.html">unsafe and FFI</a>.</p></details>
+<h2 id="rust-and-microcontrollers">Rust and microcontrollers<a class="anchor" href="#rust-and-microcontrollers" aria-label="Link to section">#</a></h2>
+<details class="faq"><summary>Can I write Rust for STM32, ESP32, RP2040?</summary><p>Yes. For Cortex-M (STM32, nRF, RP2040) support is mature: the compiler, <code>cortex-m-rt</code>, HAL crates and the <code>probe-rs</code> tools. ESP32 is supported by Espressif's set of crates (<code>esp-hal</code> 1.x): RISC-V chips (ESP32-C3, C6) build with the regular compiler, while Xtensa (ESP32, S3) needs Espressif's Rust build, installed by <code>espup</code>. Where to start: <a href="embedded/no-std.html">no_std</a>, then <a href="embedded/embedded-hal.html">embedded-hal</a> and <a href="embedded/tooling.html">tooling</a>.</p></details>
+<details class="faq"><summary>Does firmware need a heap and an allocator?</summary><p>Not necessarily. Usually you work with <code>core</code> and fixed-capacity structures (<code>heapless</code>). A heap can be added if you want through <code>alloc</code> and <code>#[global_allocator]</code>.</p></details>
+<details class="faq"><summary>Which is better, Embassy or RTIC?</summary><p>They are different approaches to concurrency. <strong>RTIC</strong> is built around hardware interrupt priorities and gives statically checked resources without locks. <strong>Embassy</strong> uses <code>async</code>/<code>await</code>: tasks yield cooperatively, and there are ready-made drivers and HALs for many chips. Either works for a first project; pick the style that suits you.</p></details>
+<h2 id="about-this-site">About this site<a class="anchor" href="#about-this-site" aria-label="Link to section">#</a></h2>
+<details class="faq"><summary>How is the site related to the CDN lab?</summary><p>The site is static and serves as the origin server on GitHub Pages: DNS and proxying (Cloudflare) are set up in front of it, and caching (<code>CF-Cache-Status</code>, <code>Age</code>, <code>Cache-Control</code>), cache purging and security rules are tested. Which files suit which experiments is described on the <a href="about/index.html">About</a> page.</p></details>
+<details class="faq"><summary>Where do the program outputs and error messages come from?</summary><p>The site is built by a Python script that compiles <strong>every</strong> example (<code>rustc</code>, editions 2021 and 2024) on every build and inserts the real output. If an example fails to compile, the build fails, so broken code never reaches the site.</p></details>
+<h2 id="glossary">Glossary<a class="anchor" href="#glossary" aria-label="Link to section">#</a></h2>
+<dl class="glossary">
+<dt>Borrow checker</dt>
+<dd>The part of the compiler that checks the ownership and borrowing rules: one mutable <strong>or</strong> several shared borrows at a time.</dd>
+<dt>Cargo</dt>
+<dd>Rust's package manager and build system.</dd>
+<dt>Crate</dt>
+<dd>The unit of compilation and distribution: a binary program or a library. Crates are published on crates.io.</dd>
+<dt>Drop</dt>
+<dd>A trait with a <code>drop</code> method called automatically when a value is destroyed (the counterpart of a destructor).</dd>
+<dt>Edition</dt>
+<dd>A language edition (2015, 2018, 2021, 2024), enabled in <code>Cargo.toml</code> separately for each crate.</dd>
+<dt>FFI</dt>
+<dd>Foreign Function Interface: calling functions written in another language, usually C.</dd>
+<dt>HAL</dt>
+<dd>Hardware Abstraction Layer: a crate with a convenient peripheral API for a specific MCU that implements the <code>embedded-hal</code> traits.</dd>
+<dt>Lifetime</dt>
+<dd>The part of a program in which a reference is valid. Written as <code>'a</code>.</dd>
+<dt>Move</dt>
+<dd>Transferring ownership of a value. After a move, the old variable cannot be used.</dd>
+<dt>no_std</dt>
+<dd>A mode without the standard library: only <code>core</code> is available (and <code>alloc</code>, if you want).</dd>
+<dt>Option</dt>
+<dd>An enum of <code>Some(T)</code> or <code>None</code>: a value that may be absent.</dd>
+<dt>Ownership</dt>
+<dd>The rule: every value has exactly one owner, and the value is freed when the owner goes out of scope.</dd>
+<dt>PAC</dt>
+<dd>Peripheral Access Crate: automatically generated access to an MCU's registers from its SVD description.</dd>
+<dt>Result</dt>
+<dd>An enum of <code>Ok(T)</code> or <code>Err(E)</code> for operations that can fail.</dd>
+<dt>rustup</dt>
+<dd>The installer and version manager for the Rust compiler.</dd>
+<dt>Send</dt>
+<dd>A marker trait: the value can be safely moved to another thread.</dd>
+<dt>Sync</dt>
+<dd>A marker trait: the value can be safely referenced from several threads.</dd>
+<dt>Trait</dt>
+<dd>A set of methods that a type promises to implement. Similar to an interface; the basis of polymorphism and generic code.</dd>
+<dt>Type-state</dt>
+<dd>A design technique: an object's state is encoded in its type, so invalid transitions do not compile.</dd>
+<dt>Unsafe</dt>
+<dd>A block or function where the programmer takes on checks that the compiler cannot perform.</dd>
+<dt>Zero-cost abstraction</dt>
+<dd>An abstraction that adds no overhead compared with hand-written low-level code.</dd>
+</dl>
+</article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#general-questions">General questions</a></li><li><a href="#tools">Tools</a></li><li><a href="#the-language">The language</a></li><li><a href="#rust-and-microcontrollers">Rust and microcontrollers</a></li><li><a href="#about-this-site">About this site</a></li><li><a href="#glossary">Glossary</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="about/index.html">About</a> · <a href="faq.html">FAQ</a> · <a href="changelog.html">Changelog</a> · <a href="archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../faq.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

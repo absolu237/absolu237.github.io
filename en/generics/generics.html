@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Generics — Rust Language Reference</title>
+<meta name="description" content="Generic functions, structs and methods, trait bounds, const generics and monomorphization in Rust.">
+<link rel="alternate" hreflang="ru" href="../../generics/generics.html">
+<link rel="alternate" hreflang="en" href="../generics/generics.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html" aria-current="page">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../generics/index.html">Generics and traits</a><span>/</span>Generics</nav>
+<h1>Generics</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead"><strong>Generics</strong> let you write code once for many types. A type parameter is written in angle brackets: <code>&lt;T&gt;</code>.</p>
+<h2 id="a-generic-function">A generic function<a class="anchor" href="#a-generic-function" aria-label="Link to section">#</a></h2>
+<p>Without bounds on <code>T</code>, the compiler does not know what can be done with the type, for example whether it can be compared:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn largest&lt;T&gt;(list: &amp;[T]) -&gt; &amp;T {
+    let mut largest = &amp;list[0];
+    for item in list {
+        if item &gt; largest {
+            largest = item;
+        }
+    }
+    largest
+}
+
+fn main() {
+    println!(&quot;{}&quot;, largest(&amp;[1, 5, 2]));
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0369]: binary operation `&gt;` cannot be applied to type `&amp;T`
+ --&gt; src/main.rs:4:17
+  |
+4 |         if item &gt; largest {
+  |            ---- ^ ------- &amp;T
+  |            |
+  |            &amp;T
+  |
+help: consider restricting type parameter `T` with trait `PartialOrd`
+  |
+1 | fn largest&lt;T: std::cmp::PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+  |             ++++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0369`.</code></pre></figure>
+<p>The <strong>trait bound</strong> <code>T: PartialOrd</code> states that the type can be compared:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn largest&lt;T: PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+    let mut largest = &amp;list[0];
+    for item in list {
+        if item &gt; largest {
+            largest = item;
+        }
+    }
+    largest
+}
+
+struct Point&lt;T&gt; {
+    x: T,
+    y: T,
+}
+
+impl&lt;T&gt; Point&lt;T&gt; {
+    fn x(&amp;self) -&gt; &amp;T {
+        &amp;self.x
+    }
+}
+
+impl Point&lt;f64&gt; {
+    // a method only for Point&lt;f64&gt;
+    fn dist(&amp;self) -&gt; f64 {
+        (self.x * self.x + self.y * self.y).sqrt()
+    }
+}
+
+fn main() {
+    println!(&quot;{} {} {}&quot;, largest(&amp;[34, 50, 25]), largest(&amp;[1.5, 0.2]), largest(&amp;[&#x27;a&#x27;, &#x27;z&#x27;, &#x27;c&#x27;]));
+
+    let p = Point { x: 3.0, y: 4.0 };
+    println!(&quot;{} {}&quot;, p.x(), p.dist());
+    let q = Point { x: 1, y: 2 };
+    println!(&quot;{}&quot;, q.x());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">50 1.5 z
+3 5
+1</code></pre></figure>
+<p>Functions, structs, enums (<code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>) and methods can all be generic. An <code>impl&lt;T&gt; Point&lt;T&gt;</code> block applies to any <code>T</code>, while <code>impl Point&lt;f64&gt;</code> applies only to one concrete type.</p>
+<h2 id="bounds-where-and-impl-trait">Bounds: where and impl Trait<a class="anchor" href="#bounds-where-and-impl-trait" aria-label="Link to section">#</a></h2>
+<p>Several bounds are joined with <code>+</code>; if there are many, the list moves into a <code>where</code> clause:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fmt::{Debug, Display};
+
+fn show&lt;T: Display + Clone&gt;(x: &amp;T) -&gt; String {
+    format!(&quot;&lt;{}&gt;&quot;, x.clone())
+}
+
+fn compare&lt;T, U&gt;(a: T, b: U) -&gt; String
+where
+    T: Display + PartialOrd&lt;T&gt;,
+    U: Debug,
+{
+    format!(&quot;{a} / {b:?}&quot;)
+}
+
+fn print_all(items: &amp;[impl Display]) {         // &quot;any type that implements Display&quot;
+    for i in items {
+        print!(&quot;{i} &quot;);
+    }
+    println!();
+}
+
+fn main() {
+    println!(&quot;{}&quot;, show(&amp;42));
+    println!(&quot;{}&quot;, compare(1.5, &quot;x&quot;));
+    print_all(&amp;[&quot;a&quot;, &quot;b&quot;]);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">&lt;42&gt;
+1.5 / &quot;x&quot;
+a b </code></pre></figure>
+<h2 id="const-generics">Const generics<a class="anchor" href="#const-generics" aria-label="Link to section">#</a></h2>
+<p>A parameter can also be a <strong>value</strong>, such as an array length. This is the basis of type-safe fixed-size buffers.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn sum&lt;const N: usize&gt;(a: [i32; N]) -&gt; i32 {
+    a.iter().sum()
+}
+
+struct Buffer&lt;const N: usize&gt; {
+    data: [u8; N],
+    len: usize,
+}
+
+impl&lt;const N: usize&gt; Buffer&lt;N&gt; {
+    fn new() -&gt; Self {
+        Buffer { data: [0; N], len: 0 }
+    }
+
+    fn push(&amp;mut self, b: u8) -&gt; Result&lt;(), u8&gt; {
+        if self.len == N {
+            return Err(b);
+        }
+        self.data[self.len] = b;
+        self.len += 1;
+        Ok(())
+    }
+}
+
+fn main() {
+    println!(&quot;{}&quot;, sum([1, 2, 3]));
+    let mut buf = Buffer::&lt;2&gt;::new();
+    println!(&quot;{:?} {:?} {:?}&quot;, buf.push(1), buf.push(2), buf.push(3));
+    println!(&quot;{}&quot;, buf.data.len());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">6
+Ok(()) Ok(()) Err(3)
+2</code></pre></figure>
+<h2 id="monomorphization">Monomorphization<a class="anchor" href="#monomorphization" aria-label="Link to section">#</a></h2>
+<p>Generic code does <strong>not</strong> run "generically": for each set of types the compiler creates a separate specialized copy of the function. That is why calling <code>largest::&lt;i32&gt;</code> is as fast as a hand-written <code>i32</code> version: a <strong>zero-cost abstraction</strong>. The price is binary size: many different <code>T</code> mean many copies.</p>
+<aside class="callout embedded"><p class="callout-title">Buffers without a heap</p><p>Const generics let you do without an allocator: the <code>heapless</code> crate provides <code>Vec&lt;T, N&gt;</code>, <code>String&lt;N&gt;</code> and fixed-capacity queues whose type carries the capacity. But remember monomorphization: too many different <code>N</code> and <code>T</code> bloat the firmware.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Coming from C and C++</p><p>Rust generics are the counterpart of C++ templates, but with mandatory bounds (trait bounds): an error shows up in the generic code itself rather than in a mile-long message at instantiation. In C the same is done with macros and <code>void *</code>, losing type checking.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../generics/index.html"><small>← Previous</small>Chapter 6. Generics and traits</a><a class="next" href="../generics/traits.html"><small>Next →</small>Traits</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-generic-function">A generic function</a></li><li><a href="#bounds-where-and-impl-trait">Bounds: where and impl Trait</a></li><li><a href="#const-generics">Const generics</a></li><li><a href="#monomorphization">Monomorphization</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../generics/generics.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Example programs — Rust Language Reference</title>
+<meta name="description" content="Complete Rust programs: FizzBuzz, word counting, trait objects, custom errors, threads, a state machine and CRC-8. Each one can be downloaded as a single .rs file.">
+<link rel="alternate" hreflang="ru" href="../../examples/index.html">
+<link rel="alternate" hreflang="en" href="../examples/index.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html" aria-current="page">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span>Example programs</nav>
+<h1>Example programs</h1>
+<p class="lead">This page collects complete programs. Each one was built by <code>rustc</code> in the 2021 and 2024 editions, and the output under the code is the real result of running it. Download a file and run it:</p>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">rustc --edition 2021 fizzbuzz.rs
+./fizzbuzz          # on Windows: fizzbuzz.exe</code></pre></figure>
+<p>Or put the code into <code>src/main.rs</code> of a <code>cargo new</code> project. Every section has a link to its <code>.rs</code> file.</p>
+<h2 id="hello">1. Hello, Rust<a class="anchor" href="#hello" aria-label="Link to section">#</a></h2>
+<p><a href="code/hello.rs">Download hello.rs</a>. The bare minimum: the <code>main</code> function, the <code>println!</code> macro, a variable and formatting.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let lang = &quot;Rust&quot;;
+    let year = 2015; // the year version 1.0 came out
+    println!(&quot;Hello, {lang}!&quot;);
+    println!(&quot;The stable release came out in {year}, {} years ago.&quot;, 2026 - year);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Hello, Rust!
+The stable release came out in 2015, 11 years ago.</code></pre></figure>
+<h2 id="fizzbuzz">2. FizzBuzz<a class="anchor" href="#fizzbuzz" aria-label="Link to section">#</a></h2>
+<p><a href="code/fizzbuzz.rs">Download fizzbuzz.rs</a>. A range, <code>match</code> on a tuple and <code>collect</code> into a string.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn fizzbuzz(n: u32) -&gt; String {
+    match (n % 3, n % 5) {
+        (0, 0) =&gt; &quot;FizzBuzz&quot;.to_string(),
+        (0, _) =&gt; &quot;Fizz&quot;.to_string(),
+        (_, 0) =&gt; &quot;Buzz&quot;.to_string(),
+        _ =&gt; n.to_string(),
+    }
+}
+
+fn main() {
+    let line: Vec&lt;String&gt; = (1..=15).map(fizzbuzz).collect();
+    println!(&quot;{}&quot;, line.join(&quot; &quot;));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</code></pre></figure>
+<h2 id="temperature">3. A temperature table<a class="anchor" href="#temperature" aria-label="Link to section">#</a></h2>
+<p><a href="code/temperature.rs">Download temperature.rs</a>. Formatting width and precision, a range with a step.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn c_to_f(c: f64) -&gt; f64 {
+    c * 9.0 / 5.0 + 32.0
+}
+
+fn main() {
+    println!(&quot;{:&gt;6} | {:&gt;7}&quot;, &quot;°C&quot;, &quot;°F&quot;);
+    println!(&quot;{:-&lt;6}-+-{:-&lt;7}&quot;, &quot;&quot;, &quot;&quot;);
+    for c in (-20..=40).step_by(20) {
+        let c = c as f64;
+        println!(&quot;{:&gt;6.1} | {:&gt;7.1}&quot;, c, c_to_f(c));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">    °C |      °F
+-------+--------
+ -20.0 |    -4.0
+   0.0 |    32.0
+  20.0 |    68.0
+  40.0 |   104.0</code></pre></figure>
+<h2 id="word-count">4. Word frequency<a class="anchor" href="#word-count" aria-label="Link to section">#</a></h2>
+<p><a href="code/word_count.rs">Download word_count.rs</a>. <code>BTreeMap</code> (keys in sorted order), the <code>entry</code> method and sorting pairs.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::collections::BTreeMap;
+
+fn main() {
+    let text = &quot;to be or not to be that is the question to be&quot;;
+    let mut freq: BTreeMap&lt;&amp;str, u32&gt; = BTreeMap::new();
+    for word in text.split_whitespace() {
+        *freq.entry(word).or_insert(0) += 1;
+    }
+
+    let mut pairs: Vec&lt;(&amp;str, u32)&gt; = freq.into_iter().collect();
+    pairs.sort_by(|a, b| b.1.cmp(&amp;a.1).then(a.0.cmp(b.0)));
+    for (word, n) in pairs.iter().take(3) {
+        println!(&quot;{word:&lt;10} {n}&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">be         3
+to         3
+is         1</code></pre></figure>
+<h2 id="fibonacci">5. Fibonacci numbers as an iterator<a class="anchor" href="#fibonacci" aria-label="Link to section">#</a></h2>
+<p><a href="code/fibonacci.rs">Download fibonacci.rs</a>. Our own struct implements <code>Iterator</code>, and all the adapters (<code>take</code>, <code>filter</code>, <code>sum</code>) come for free.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Fib {
+    a: u64,
+    b: u64,
+}
+
+impl Iterator for Fib {
+    type Item = u64;
+
+    fn next(&amp;mut self) -&gt; Option&lt;u64&gt; {
+        let r = self.a;
+        let next = self.a.checked_add(self.b)?; // the iterator ends when u64 would overflow
+        self.a = self.b;
+        self.b = next;
+        Some(r)
+    }
+}
+
+fn main() {
+    let first: Vec&lt;u64&gt; = Fib { a: 0, b: 1 }.take(10).collect();
+    println!(&quot;{first:?}&quot;);
+
+    let even_sum: u64 = Fib { a: 0, b: 1 }
+        .take_while(|&amp;x| x &lt; 4_000_000)
+        .filter(|x| x % 2 == 0)
+        .sum();
+    println!(&quot;sum of the even ones below 4 million: {even_sum}&quot;);
+    println!(&quot;numbers before u64 overflows: {}&quot;, Fib { a: 0, b: 1 }.count());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+sum of the even ones below 4 million: 4613732
+numbers before u64 overflows: 92</code></pre></figure>
+<h2 id="shapes">6. Shapes and trait objects<a class="anchor" href="#shapes" aria-label="Link to section">#</a></h2>
+<p><a href="code/shapes.rs">Download shapes.rs</a>. One trait, different types in one <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::f64::consts::PI;
+
+trait Shape {
+    fn name(&amp;self) -&gt; &amp;str;
+    fn area(&amp;self) -&gt; f64;
+}
+
+struct Circle(f64);
+struct Rect {
+    w: f64,
+    h: f64,
+}
+
+impl Shape for Circle {
+    fn name(&amp;self) -&gt; &amp;str {
+        &quot;circle&quot;
+    }
+    fn area(&amp;self) -&gt; f64 {
+        PI * self.0 * self.0
+    }
+}
+
+impl Shape for Rect {
+    fn name(&amp;self) -&gt; &amp;str {
+        &quot;rectangle&quot;
+    }
+    fn area(&amp;self) -&gt; f64 {
+        self.w * self.h
+    }
+}
+
+fn main() {
+    let shapes: Vec&lt;Box&lt;dyn Shape&gt;&gt; = vec![Box::new(Circle(1.0)), Box::new(Rect { w: 2.0, h: 3.5 })];
+    for s in &amp;shapes {
+        println!(&quot;{:&lt;14} {:&gt;6.2}&quot;, s.name(), s.area());
+    }
+    let biggest = shapes
+        .iter()
+        .max_by(|a, b| a.area().total_cmp(&amp;b.area()))
+        .map(|s| s.name());
+    println!(&quot;the largest: {biggest:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">circle           3.14
+rectangle        7.00
+the largest: Some(&quot;rectangle&quot;)</code></pre></figure>
+<h2 id="stack">7. A generic stack<a class="anchor" href="#stack" aria-label="Link to section">#</a></h2>
+<p><a href="code/stack.rs">Download stack.rs</a>. A generic <code>Stack&lt;T&gt;</code>, <code>Option</code> instead of "magic" values, and a bracket checker.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Stack&lt;T&gt; {
+    items: Vec&lt;T&gt;,
+}
+
+impl&lt;T&gt; Stack&lt;T&gt; {
+    fn new() -&gt; Self {
+        Stack { items: Vec::new() }
+    }
+    fn push(&amp;mut self, x: T) {
+        self.items.push(x);
+    }
+    fn pop(&amp;mut self) -&gt; Option&lt;T&gt; {
+        self.items.pop()
+    }
+    fn is_empty(&amp;self) -&gt; bool {
+        self.items.is_empty()
+    }
+}
+
+fn balanced(s: &amp;str) -&gt; bool {
+    let mut st = Stack::new();
+    for ch in s.chars() {
+        match ch {
+            &#x27;(&#x27; | &#x27;[&#x27; | &#x27;{&#x27; =&gt; st.push(ch),
+            &#x27;)&#x27; | &#x27;]&#x27; | &#x27;}&#x27; =&gt; {
+                let open = match st.pop() {
+                    Some(c) =&gt; c,
+                    None =&gt; return false,
+                };
+                let ok = matches!((open, ch), (&#x27;(&#x27;, &#x27;)&#x27;) | (&#x27;[&#x27;, &#x27;]&#x27;) | (&#x27;{&#x27;, &#x27;}&#x27;));
+                if !ok {
+                    return false;
+                }
+            }
+            _ =&gt; {}
+        }
+    }
+    st.is_empty()
+}
+
+fn main() {
+    for s in [&quot;{[()]}&quot;, &quot;([)]&quot;, &quot;((&quot;, &quot;a(b)c&quot;] {
+        println!(&quot;{s:&lt;8} -&gt; {}&quot;, balanced(s));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">{[()]}   -&gt; true
+([)]     -&gt; false
+((       -&gt; false
+a(b)c    -&gt; true</code></pre></figure>
+<h2 id="config">8. Parsing a configuration with errors<a class="anchor" href="#config" aria-label="Link to section">#</a></h2>
+<p><a href="code/config.rs">Download config.rs</a>. A custom error type, <code>impl Display</code>, <code>From</code> and the <code>?</code> operator.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fmt;
+use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum ConfigError {
+    MissingEq(String),
+    BadNumber { key: String, source: ParseIntError },
+    Unknown(String),
+}
+
+impl fmt::Display for ConfigError {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;&#x27;_&gt;) -&gt; fmt::Result {
+        match self {
+            ConfigError::MissingEq(l) =&gt; write!(f, &quot;line {l:?} has no &#x27;=&#x27; sign&quot;),
+            ConfigError::BadNumber { key, source } =&gt; write!(f, &quot;key {key}: {source}&quot;),
+            ConfigError::Unknown(k) =&gt; write!(f, &quot;unknown key {k}&quot;),
+        }
+    }
+}
+
+impl std::error::Error for ConfigError {}
+
+#[derive(Debug, Default)]
+struct Config {
+    baud: u32,
+    retries: u8,
+}
+
+fn parse(text: &amp;str) -&gt; Result&lt;Config, ConfigError&gt; {
+    let mut cfg = Config::default();
+    for line in text.lines().filter(|l| !l.trim().is_empty()) {
+        let (key, value) = line
+            .split_once(&#x27;=&#x27;)
+            .ok_or_else(|| ConfigError::MissingEq(line.to_string()))?;
+        let (key, value) = (key.trim(), value.trim());
+        match key {
+            &quot;baud&quot; =&gt; {
+                cfg.baud = value
+                    .parse()
+                    .map_err(|e| ConfigError::BadNumber { key: key.into(), source: e })?
+            }
+            &quot;retries&quot; =&gt; {
+                cfg.retries = value
+                    .parse()
+                    .map_err(|e| ConfigError::BadNumber { key: key.into(), source: e })?
+            }
+            other =&gt; return Err(ConfigError::Unknown(other.to_string())),
+        }
+    }
+    Ok(cfg)
+}
+
+fn main() {
+    let inputs = [&quot;baud = 115200\nretries = 3&quot;, &quot;baud = fast&quot;, &quot;speed = 1&quot;, &quot;baud 9600&quot;];
+    for text in inputs {
+        match parse(text) {
+            Ok(cfg) =&gt; println!(&quot;ok: {cfg:?}&quot;),
+            Err(e) =&gt; println!(&quot;error: {e}&quot;),
+        }
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">ok: Config { baud: 115200, retries: 3 }
+error: key baud: invalid digit found in string
+error: unknown key speed
+error: line &quot;baud 9600&quot; has no &#x27;=&#x27; sign</code></pre></figure>
+<h2 id="matrix">9. Transposing a matrix<a class="anchor" href="#matrix" aria-label="Link to section">#</a></h2>
+<p><a href="code/matrix.rs">Download matrix.rs</a>. Const generics: the matrix dimensions are part of the type, so multiplying incompatible matrices does not compile.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">type Matrix&lt;const R: usize, const C: usize&gt; = [[i32; C]; R];
+
+fn transpose&lt;const R: usize, const C: usize&gt;(m: &amp;Matrix&lt;R, C&gt;) -&gt; Matrix&lt;C, R&gt; {
+    let mut t = [[0; R]; C];
+    for i in 0..R {
+        for j in 0..C {
+            t[j][i] = m[i][j];
+        }
+    }
+    t
+}
+
+fn mul&lt;const R: usize, const K: usize, const C: usize&gt;(a: &amp;Matrix&lt;R, K&gt;, b: &amp;Matrix&lt;K, C&gt;) -&gt; Matrix&lt;R, C&gt; {
+    let mut out = [[0; C]; R];
+    for i in 0..R {
+        for j in 0..C {
+            out[i][j] = (0..K).map(|k| a[i][k] * b[k][j]).sum();
+        }
+    }
+    out
+}
+
+fn main() {
+    let a: Matrix&lt;2, 3&gt; = [[1, 2, 3], [4, 5, 6]];
+    let t = transpose(&amp;a);
+    println!(&quot;{t:?}&quot;);
+    println!(&quot;{:?}&quot;, mul(&amp;a, &amp;t));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[[1, 4], [2, 5], [3, 6]]
+[[14, 32], [32, 77]]</code></pre></figure>
+<h2 id="primes">10. The sieve of Eratosthenes<a class="anchor" href="#primes" aria-label="Link to section">#</a></h2>
+<p><a href="code/primes.rs">Download primes.rs</a>. Slices, iterators and <code>enumerate</code>/<code>filter_map</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn sieve(limit: usize) -&gt; Vec&lt;usize&gt; {
+    let mut is_prime = vec![true; limit + 1];
+    is_prime[0] = false;
+    if limit &gt;= 1 {
+        is_prime[1] = false;
+    }
+    let mut i = 2;
+    while i * i &lt;= limit {
+        if is_prime[i] {
+            for m in (i * i..=limit).step_by(i) {
+                is_prime[m] = false;
+            }
+        }
+        i += 1;
+    }
+    is_prime
+        .iter()
+        .enumerate()
+        .filter_map(|(n, &amp;p)| p.then_some(n))
+        .collect()
+}
+
+fn main() {
+    let primes = sieve(100);
+    println!(&quot;found {} primes below 100&quot;, primes.len());
+    println!(&quot;{:?}&quot;, &amp;primes[..10]);
+    println!(&quot;the last one: {:?}&quot;, primes.last());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">found 25 primes below 100
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+the last one: Some(97)</code></pre></figure>
+<h2 id="bank">11. A bank account<a class="anchor" href="#bank" aria-label="Link to section">#</a></h2>
+<p><a href="code/bank.rs">Download bank.rs</a>. Methods with <code>&amp;mut self</code>, <code>Result</code> with meaningful errors, and overflow checking.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">#[derive(Debug, PartialEq)]
+enum TxError {
+    Insufficient { need: u64, have: u64 },
+    Overflow,
+}
+
+struct Account {
+    balance: u64,
+}
+
+impl Account {
+    fn deposit(&amp;mut self, amount: u64) -&gt; Result&lt;(), TxError&gt; {
+        self.balance = self.balance.checked_add(amount).ok_or(TxError::Overflow)?;
+        Ok(())
+    }
+
+    fn withdraw(&amp;mut self, amount: u64) -&gt; Result&lt;(), TxError&gt; {
+        if amount &gt; self.balance {
+            return Err(TxError::Insufficient { need: amount, have: self.balance });
+        }
+        self.balance -= amount;
+        Ok(())
+    }
+}
+
+fn main() {
+    let mut acc = Account { balance: 100 };
+    println!(&quot;{:?}&quot;, acc.deposit(50));
+    println!(&quot;{:?}&quot;, acc.withdraw(500));
+    println!(&quot;{:?}&quot;, acc.withdraw(120));
+    println!(&quot;{:?}&quot;, acc.deposit(u64::MAX));
+    println!(&quot;balance: {}&quot;, acc.balance);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Ok(())
+Err(Insufficient { need: 500, have: 150 })
+Ok(())
+Err(Overflow)
+balance: 30</code></pre></figure>
+<h2 id="workers">12. Worker threads and a channel<a class="anchor" href="#workers" aria-label="Link to section">#</a></h2>
+<p><a href="code/workers.rs">Download workers.rs</a>. Several threads compute parts of a task and send the results into a channel; the total does not depend on the arrival order.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+use std::thread;
+
+fn is_prime(n: u32) -&gt; bool {
+    n &gt;= 2 &amp;&amp; (2..).take_while(|d| d * d &lt;= n).all(|d| n % d != 0)
+}
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let ranges = [(1, 2500), (2501, 5000), (5001, 7500), (7501, 10_000)];
+
+    for (id, (from, to)) in ranges.into_iter().enumerate() {
+        let tx = tx.clone();
+        thread::spawn(move || {
+            let count = (from..=to).filter(|&amp;n| is_prime(n)).count();
+            tx.send((id, count)).unwrap();
+        });
+    }
+    drop(tx);
+
+    let mut results: Vec&lt;(usize, usize)&gt; = rx.iter().collect();
+    results.sort();
+    for (id, count) in &amp;results {
+        println!(&quot;thread {id}: {count}&quot;);
+    }
+    println!(&quot;total primes up to 10000: {}&quot;, results.iter().map(|r| r.1).sum::&lt;usize&gt;());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">thread 0: 367
+thread 1: 302
+thread 2: 281
+thread 3: 279
+total primes up to 10000: 1229</code></pre></figure>
+<h2 id="state-machine">13. A state machine<a class="anchor" href="#state-machine" aria-label="Link to section">#</a></h2>
+<p><a href="code/button.rs">Download button.rs</a>. An enum of states plus <code>match</code> is a standard firmware technique. Here it debounces a button: a press counts after three identical samples in a row.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">#[derive(Debug, Clone, Copy, PartialEq)]
+enum State {
+    Released,
+    Pressing(u8),
+    Pressed,
+    Releasing(u8),
+}
+
+const THRESHOLD: u8 = 3;
+
+fn step(state: State, raw_pressed: bool) -&gt; State {
+    use State::*;
+    match (state, raw_pressed) {
+        (Released, true) =&gt; Pressing(1),
+        (Released, false) =&gt; Released,
+        (Pressing(n), true) if n + 1 &gt;= THRESHOLD =&gt; Pressed,
+        (Pressing(n), true) =&gt; Pressing(n + 1),
+        (Pressing(_), false) =&gt; Released, // bounce: start over
+        (Pressed, true) =&gt; Pressed,
+        (Pressed, false) =&gt; Releasing(1),
+        (Releasing(n), false) if n + 1 &gt;= THRESHOLD =&gt; Released,
+        (Releasing(n), false) =&gt; Releasing(n + 1),
+        (Releasing(_), true) =&gt; Pressed,
+    }
+}
+
+fn main() {
+    // a simulated bouncing signal: 1 = pressed
+    let samples = [0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0];
+    let mut s = State::Released;
+    for raw in samples {
+        s = step(s, raw == 1);
+        println!(&quot;input {raw} -&gt; {s:?}&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">input 0 -&gt; Released
+input 1 -&gt; Pressing(1)
+input 0 -&gt; Released
+input 1 -&gt; Pressing(1)
+input 1 -&gt; Pressing(2)
+input 1 -&gt; Pressed
+input 1 -&gt; Pressed
+input 0 -&gt; Releasing(1)
+input 1 -&gt; Pressed
+input 0 -&gt; Releasing(1)
+input 0 -&gt; Releasing(2)
+input 0 -&gt; Released</code></pre></figure>
+<h2 id="crc8">14. CRC-8 for a protocol<a class="anchor" href="#crc8" aria-label="Link to section">#</a></h2>
+<p><a href="code/crc8.rs">Download crc8.rs</a>. A checksum like those in sensor protocols, plus packing a "data + CRC" frame and verifying it.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn crc8(data: &amp;[u8]) -&gt; u8 {
+    let mut crc = 0u8;
+    for &amp;b in data {
+        crc ^= b;
+        for _ in 0..8 {
+            crc = if crc &amp; 0x80 != 0 { (crc &lt;&lt; 1) ^ 0x07 } else { crc &lt;&lt; 1 };
+        }
+    }
+    crc
+}
+
+fn make_frame(payload: &amp;[u8]) -&gt; Vec&lt;u8&gt; {
+    let mut f = payload.to_vec();
+    f.push(crc8(payload));
+    f
+}
+
+fn check_frame(frame: &amp;[u8]) -&gt; Option&lt;&amp;[u8]&gt; {
+    let (&amp;crc, payload) = frame.split_last()?;
+    (crc8(payload) == crc).then_some(payload)
+}
+
+fn main() {
+    println!(&quot;CRC-8(\&quot;123456789\&quot;) = {:#04x}&quot;, crc8(b&quot;123456789&quot;));
+
+    let frame = make_frame(&amp;[0x01, 0x02, 0x03]);
+    println!(&quot;frame: {frame:02x?}&quot;);
+    println!(&quot;check: {:?}&quot;, check_frame(&amp;frame));
+
+    let mut bad = frame.clone();
+    bad[1] ^= 0x10; // one corrupted bit
+    println!(&quot;corrupted: {:?}&quot;, check_frame(&amp;bad));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">CRC-8(&quot;123456789&quot;) = 0xf4
+frame: [01, 02, 03, 48]
+check: Some([1, 2, 3])
+corrupted: None</code></pre></figure>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../library/io-fs.html"><small>← Previous</small>I/O, files and arguments</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#hello">1. Hello, Rust</a></li><li><a href="#fizzbuzz">2. FizzBuzz</a></li><li><a href="#temperature">3. A temperature table</a></li><li><a href="#word-count">4. Word frequency</a></li><li><a href="#fibonacci">5. Fibonacci numbers as an iterator</a></li><li><a href="#shapes">6. Shapes and trait objects</a></li><li><a href="#stack">7. A generic stack</a></li><li><a href="#config">8. Parsing a configuration with errors</a></li><li><a href="#matrix">9. Transposing a matrix</a></li><li><a href="#primes">10. The sieve of Eratosthenes</a></li><li><a href="#bank">11. A bank account</a></li><li><a href="#workers">12. Worker threads and a channel</a></li><li><a href="#state-machine">13. A state machine</a></li><li><a href="#crc8">14. CRC-8 for a protocol</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../examples/index.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

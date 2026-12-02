@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Structs — Rust Language Reference</title>
+<meta name="description" content="Named structs, tuple structs and unit structs, methods and associated functions, derive(Debug), struct update syntax.">
+<link rel="alternate" hreflang="ru" href="../../data/structs.html">
+<link rel="alternate" hreflang="en" href="../data/structs.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html" aria-current="page">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../data/index.html">Structs and enums</a><span>/</span>Structs</nav>
+<h1>Structs</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">A <strong>struct</strong> groups related values under one name. Struct fields <strong>own</strong> their data, so a struct containing a <code>String</code> is not <code>Copy</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">#[derive(Debug, Clone)]
+struct User {
+    name: String,
+    active: bool,
+    logins: u32,
+}
+
+fn build_user(name: String) -&gt; User {
+    User { name, active: true, logins: 1 }   // field init shorthand: name instead of name: name
+}
+
+fn main() {
+    let u1 = build_user(String::from(&quot;anna&quot;));
+    let u2 = User { name: String::from(&quot;boris&quot;), ..u1.clone() };  // the remaining fields come from u1
+    println!(&quot;{u1:?}&quot;);
+    println!(&quot;{u2:#?}&quot;);
+    println!(&quot;{} logged in {} times, active: {}&quot;, u2.name, u2.logins, u2.active);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">User { name: &quot;anna&quot;, active: true, logins: 1 }
+User {
+    name: &quot;boris&quot;,
+    active: true,
+    logins: 1,
+}
+boris logged in 1 times, active: true</code></pre></figure>
+<p><code>#[derive(Debug)]</code> generates an implementation of the <code>Debug</code> trait, which is needed for printing with <code>{:?}</code> (on one line) and <code>{:#?}</code> (indented). Without it, or without <code>Display</code>, printing the struct does not compile:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct P {
+    x: i32,
+}
+
+fn main() {
+    let p = P { x: 1 };
+    println!(&quot;{p}&quot;);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0277]: `P` doesn&#x27;t implement `std::fmt::Display`
+ --&gt; src/main.rs:7:15
+  |
+7 |     println!(&quot;{p}&quot;);
+  |               ^^^ `P` cannot be formatted with the default formatter
+  |
+help: the trait `std::fmt::Display` is not implemented for `P`
+ --&gt; src/main.rs:1:1
+  |
+1 | struct P {
+  | ^^^^^^^^
+  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+
+For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
+<h2 id="methods-and-associated-functions">Methods and associated functions<a class="anchor" href="#methods-and-associated-functions" aria-label="Link to section">#</a></h2>
+<p>Methods are declared in an <code>impl</code> block. The first parameter is <code>self</code> in one of these forms:</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;self</code></td>
+<td>reads the instance (the most common case)</td>
+</tr>
+<tr>
+<td><code>&amp;mut self</code></td>
+<td>modifies the instance</td>
+</tr>
+<tr>
+<td><code>self</code></td>
+<td>takes ownership (for example, to convert into another type)</td>
+</tr>
+</tbody>
+</table>
+<p>Functions without <code>self</code> are called <strong>associated functions</strong> and are called as <code>Type::name()</code>; by convention the constructor is called <code>new</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">#[derive(Debug)]
+struct Rect {
+    w: u32,
+    h: u32,
+}
+
+impl Rect {
+    fn new(w: u32, h: u32) -&gt; Self {
+        Self { w, h }
+    }
+
+    fn square(side: u32) -&gt; Self {
+        Self::new(side, side)
+    }
+
+    fn area(&amp;self) -&gt; u32 {
+        self.w * self.h
+    }
+
+    fn can_hold(&amp;self, other: &amp;Rect) -&gt; bool {
+        self.w &gt; other.w &amp;&amp; self.h &gt; other.h
+    }
+
+    fn scale(&amp;mut self, k: u32) {
+        self.w *= k;
+        self.h *= k;
+    }
+}
+
+fn main() {
+    let mut r = Rect::new(30, 50);
+    println!(&quot;{}&quot;, r.area());
+    r.scale(2);
+    println!(&quot;{r:?}&quot;);
+    println!(&quot;{}&quot;, Rect::square(10).can_hold(&amp;Rect::new(5, 5)));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">1500
+Rect { w: 60, h: 100 }
+true</code></pre></figure>
+<p>The call <code>r.area()</code> is shorthand for <code>Rect::area(&amp;r)</code>: the compiler inserts <code>&amp;</code>, <code>&amp;mut</code> or <code>*</code> itself (automatic referencing and dereferencing).</p>
+<h2 id="tuple-structs-and-unit-structs">Tuple structs and unit structs<a class="anchor" href="#tuple-structs-and-unit-structs" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Meters(f64);          // a tuple struct: the newtype pattern
+struct Seconds(f64);
+struct Marker;               // a unit struct with no fields
+
+fn speed(d: Meters, t: Seconds) -&gt; f64 {
+    d.0 / t.0
+}
+
+fn main() {
+    let _m = Marker;
+    println!(&quot;{}&quot;, speed(Meters(100.0), Seconds(9.58)));
+    // speed(Seconds(1.0), Meters(2.0)); // error: the types are swapped
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">10.438413361169102</code></pre></figure>
+<p>The <strong>newtype</strong> pattern adds no run-time overhead, but it prevents mixing up metres and seconds at the type level.</p>
+<aside class="callout embedded"><p class="callout-title">Types instead of comments</p><p>Embedded code uses newtypes for units (<code>Hertz(u32)</code>, <code>Millivolts(u16)</code>) and field-less structs as state markers (type-state): a <code>Pin&lt;Output&gt;</code> and a <code>Pin&lt;Input&gt;</code> are different types, so you cannot call <code>set_high()</code> on an input. More in <a href="../embedded/embedded-hal.html">embedded-hal</a>.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Coming from C</p><p>A Rust struct is the counterpart of a C <code>struct</code>, but the field order and memory layout are <strong>not guaranteed</strong>: the compiler may reorder fields to reduce the size. For C compatibility (for example, for registers and protocols) use <code>#[repr(C)]</code>.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../data/index.html"><small>← Previous</small>Chapter 4. Structs and enums</a><a class="next" href="../data/enums.html"><small>Next →</small>Enums</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#methods-and-associated-functions">Methods and associated functions</a></li><li><a href="#tuple-structs-and-unit-structs">Tuple structs and unit structs</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../data/structs.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

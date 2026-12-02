@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Mutex, Arc, Send and Sync — Rust Language Reference</title>
+<meta name="description" content="Shared state between threads: Mutex and RwLock, Arc, atomics, mutex poisoning and the Send and Sync marker traits.">
+<link rel="alternate" hreflang="ru" href="../../concurrency/mutex-arc.html">
+<link rel="alternate" hreflang="en" href="../concurrency/mutex-arc.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html" aria-current="page">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../concurrency/index.html">Concurrency</a><span>/</span>Mutex, Arc, Send and Sync</nav>
+<h1>Mutex, Arc, Send and Sync</h1>
+<p class="post-meta">≈ 5 min read</p><p class="lead">If threads have to work with <strong>the same</strong> data, it is protected by a lock. In Rust the data lives <strong>inside</strong> the <code>Mutex&lt;T&gt;</code>: there is simply no way to reach it without acquiring the lock.</p>
+<h2 id="mutex-and-arc">Mutex and Arc<a class="anchor" href="#mutex-and-arc" aria-label="Link to section">#</a></h2>
+<p><code>Mutex::lock()</code> returns a guard (<code>MutexGuard</code>) that gives access to the data and <strong>releases</strong> the lock <strong>automatically</strong> when it is dropped. To let several threads own one mutex, it is wrapped in an <code>Arc</code>, the thread-safe counterpart of <code>Rc</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::{Arc, Mutex};
+use std::thread;
+
+fn main() {
+    let counter = Arc::new(Mutex::new(0));
+    let mut handles = vec![];
+
+    for _ in 0..8 {
+        let c = Arc::clone(&amp;counter);
+        handles.push(thread::spawn(move || {
+            for _ in 0..1000 {
+                *c.lock().unwrap() += 1;       // the lock is released at the end of the expression
+            }
+        }));
+    }
+    for h in handles {
+        h.join().unwrap();
+    }
+    println!(&quot;{}&quot;, *counter.lock().unwrap());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">8000</code></pre></figure>
+<p>The catch: the absence of <strong>data races</strong> is guaranteed, but not the absence of deadlocks. If two threads take two mutexes in different orders, they can block forever. Hold locks as briefly as possible and always take them in the same order.</p>
+<h2 id="send-and-sync">Send and Sync<a class="anchor" href="#send-and-sync" aria-label="Link to section">#</a></h2>
+<p>These two marker traits are the foundation of thread safety. The compiler implements them automatically based on what a type contains:</p>
+<ul>
+<li><strong><code>Send</code></strong>: the value can be <strong>moved</strong> to another thread (ownership is transferred);</li>
+<li><strong><code>Sync</code></strong>: the value can be <strong>referenced</strong> from several threads (<code>&amp;T</code> is <code>Send</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th><code>Send</code></th>
+<th><code>Sync</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i32</code>, <code>String</code>, <code>Vec&lt;T&gt;</code> (if <code>T</code> is too)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>Rc&lt;T&gt;</code></td>
+<td><strong>no</strong></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>Arc&lt;T&gt;</code></td>
+<td>yes (if <code>T: Send + Sync</code>)</td>
+<td>yes (same condition)</td>
+</tr>
+<tr>
+<td><code>Cell&lt;T&gt;</code>, <code>RefCell&lt;T&gt;</code></td>
+<td>yes (if <code>T: Send</code>)</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>Mutex&lt;T&gt;</code></td>
+<td>yes (if <code>T: Send</code>)</td>
+<td>yes (if <code>T: Send</code>)</td>
+</tr>
+<tr>
+<td><code>MutexGuard&lt;T&gt;</code></td>
+<td><strong>no</strong></td>
+<td>yes (if <code>T: Sync</code>)</td>
+</tr>
+<tr>
+<td>raw pointers <code>*const T</code></td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><code>thread::spawn</code> requires the closure to be <code>Send</code>. That is why an <code>Rc</code> cannot go into a thread:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::rc::Rc;
+use std::thread;
+
+fn main() {
+    let r = Rc::new(5);
+    let h = thread::spawn(move || println!(&quot;{r}&quot;));
+    h.join().unwrap();
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0277]: `Rc&lt;i32&gt;` cannot be sent between threads safely
+ --&gt; src/main.rs:6:27
+  |
+6 |     let h = thread::spawn(move || println!(&quot;{r}&quot;));
+  |             ------------- -------^^^^^^^^^^^^^^^^
+  |             |             |
+  |             |             `Rc&lt;i32&gt;` cannot be sent between threads safely
+  |             |             within this `{closure@src/main.rs:6:27: 6:34}`
+  |             required by a bound introduced by this call
+  |
+  = help: within `{closure@src/main.rs:6:27: 6:34}`, the trait `Send` is not implemented for `Rc&lt;i32&gt;`
+note: required because `r` is used within this closure
+ --&gt; src/main.rs:6:46
+  |
+6 |     let h = thread::spawn(move || println!(&quot;{r}&quot;));
+  |                                              ^
+note: required by a bound in `spawn`
+ --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/functions.rs:125:0
+
+For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
+<p>The compiler reports: <code>`Rc&lt;i32&gt;` cannot be sent between threads safely</code>. The count inside <code>Rc</code> is not atomic, and concurrent updates from two threads would corrupt it.</p>
+<h2 id="rwlock-and-atomics">RwLock and atomics<a class="anchor" href="#rwlock-and-atomics" aria-label="Link to section">#</a></h2>
+<p><code>RwLock&lt;T&gt;</code> allows <strong>many readers or one writer</strong>, which suits rarely changing data. For simple counters and flags, <strong>atomics</strong> are enough: operations on them are performed without locks.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, RwLock};
+use std::thread;
+
+fn main() {
+    let cfg = Arc::new(RwLock::new(String::from(&quot;v1&quot;)));
+    let hits = Arc::new(AtomicUsize::new(0));
+
+    let readers: Vec&lt;_&gt; = (0..4)
+        .map(|_| {
+            let cfg = Arc::clone(&amp;cfg);
+            let hits = Arc::clone(&amp;hits);
+            thread::spawn(move || {
+                let _len = cfg.read().unwrap().len();
+                hits.fetch_add(1, Ordering::SeqCst);
+            })
+        })
+        .collect();
+    for r in readers {
+        r.join().unwrap();
+    }
+
+    *cfg.write().unwrap() = String::from(&quot;v2&quot;);
+    println!(&quot;{} {}&quot;, cfg.read().unwrap(), hits.load(Ordering::SeqCst));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">v2 4</code></pre></figure>
+<p>If you are unsure about the <code>Ordering</code> parameter, use <code>SeqCst</code>: it is the strictest and safest (slightly slower).</p>
+<p>Recent additions: <code>RwLockWriteGuard::downgrade</code> (Rust 1.92) turns a write lock into a read lock without releasing it, and atomics gained <code>update</code> (Rust 1.95), a one-line "read, compute, write" in a CAS loop: <code>a.update(Ordering::SeqCst, Ordering::SeqCst, |x| x * 2)</code>.</p>
+<h2 id="mutex-poisoning">Mutex poisoning<a class="anchor" href="#mutex-poisoning" aria-label="Link to section">#</a></h2>
+<p>If a thread panics while holding a lock, the mutex is marked <strong>poisoned</strong>: the data inside may have been left in an inconsistent state. <code>lock()</code> returns <code>Err</code>, but you can still get the data through <code>into_inner()</code> if you know what you are doing.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::{Arc, Mutex};
+use std::thread;
+
+fn main() {
+    let m = Arc::new(Mutex::new(1));
+    let m2 = Arc::clone(&amp;m);
+    let _ = thread::spawn(move || {
+        let _guard = m2.lock().unwrap();
+        panic!(&quot;crashed while holding the lock&quot;);
+    })
+    .join();
+
+    println!(&quot;poisoned: {}&quot;, m.is_poisoned());
+    let value = m.lock().unwrap_or_else(|e| e.into_inner());
+    println!(&quot;{}&quot;, *value);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">poisoned: true
+1</code></pre></figure>
+<h2 id="a-checklist">A checklist<a class="anchor" href="#a-checklist" aria-label="Link to section">#</a></h2>
+<ul>
+<li>One owner, threads get the data in parts: channels or <code>thread::scope</code>.</li>
+<li>Shared data that changes rarely: <code>Arc&lt;RwLock&lt;T&gt;&gt;</code>.</li>
+<li>Shared data that changes often: <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>.</li>
+<li>A counter or a flag: atomics.</li>
+<li>One-time initialization of a global value: <code>OnceLock</code> and <code>LazyLock</code>.</li>
+</ul>
+<aside class="callout embedded"><p class="callout-title">Send and Sync on bare metal</p><p>There are no threads, but interrupts are "another execution context", and the same rules apply. A static variable accessible both from <code>main</code> and from an interrupt must be <code>Sync</code>. So embedded Rust wraps it in a <code>Mutex&lt;RefCell&lt;T&gt;&gt;</code> from <code>critical-section</code> (access only with interrupts disabled), and on cores without CAS atomic instructions (Cortex-M0) the <code>portable-atomic</code> crate is used for atomics.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../concurrency/channels.html"><small>← Previous</small>Channels</a><a class="next" href="../embedded/index.html"><small>Next →</small>Chapter 12. Rust for embedded</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#mutex-and-arc">Mutex and Arc</a></li><li><a href="#send-and-sync">Send and Sync</a></li><li><a href="#rwlock-and-atomics">RwLock and atomics</a></li><li><a href="#mutex-poisoning">Mutex poisoning</a></li><li><a href="#a-checklist">A checklist</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../concurrency/mutex-arc.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

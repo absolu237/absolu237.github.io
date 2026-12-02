@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>What is Rust — Rust Language Reference</title>
+<meta name="description" content="A short history of Rust, the key ideas of the language, editions, and how its approach to memory compares with C and C++.">
+<link rel="alternate" hreflang="ru" href="../../getting-started/what-is-rust.html">
+<link rel="alternate" hreflang="en" href="../getting-started/what-is-rust.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter" open><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html" aria-current="page">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../getting-started/index.html">Getting started</a><span>/</span>What is Rust</nav>
+<h1>What is Rust</h1>
+<p class="post-meta">≈ 3 min read</p><p class="lead">Rust is a compiled, statically typed, general-purpose programming language. Its central idea: memory safety and thread safety are checked <strong>at compile time</strong>, not by a garbage collector and not by programmer discipline. A Rust program runs without a runtime and is comparable in speed to C and C++.</p>
+<h2 id="a-short-history">A short history<a class="anchor" href="#a-short-history" aria-label="Link to section">#</a></h2>
+<ul>
+<li>2006: Graydon Hoare starts Rust as a personal project; Mozilla sponsors it from 2009.</li>
+<li>15 May 2015: Rust 1.0 is released with a backward-compatibility promise: code that builds today should keep building with newer versions.</li>
+<li>2021: the independent Rust Foundation is created.</li>
+<li>A new compiler version ships every six weeks; breaking changes are grouped into <strong>editions</strong>: 2015, 2018, 2021 and 2024. By the end of 2026 version 1.100 was out; there is no edition newer than 2024 yet.</li>
+</ul>
+<aside class="callout note"><p class="callout-title">Editions</p><p>The edition is set in <code>Cargo.toml</code> (<code>edition = "2021"</code>) and applies to a single crate. Crates of different editions build together without problems. Since Rust 1.85, <code>cargo new</code> creates projects with the 2024 edition. The examples on this site are checked in both editions, 2021 and 2024.</p></aside>
+<h2 id="key-ideas">Key ideas<a class="anchor" href="#key-ideas" aria-label="Link to section">#</a></h2>
+<p><strong>Ownership instead of a garbage collector.</strong> Every value has exactly one owner; when the owner goes out of scope, the value is dropped automatically. There is a <a href="../ownership/index.html">whole chapter</a> about this.</p>
+<p><strong>Safety without losing speed.</strong> The checks are done by the compiler, not at run time: safe code has no null pointer dereferences, no use after free and no data races.</p>
+<p><strong>Zero-cost abstractions.</strong> Iterators, closures and generics compile to the same machine code you would write by hand.</p>
+<p><strong>No <code>null</code> and no exceptions.</strong> A missing value is an <code>Option&lt;T&gt;</code>, an error is a <code>Result&lt;T, E&gt;</code>. The compiler will not let you forget to handle them.</p>
+<p><strong>A powerful type system.</strong> Enums with data, pattern matching, traits and type inference.</p>
+<p><strong>One toolchain.</strong> <code>cargo</code> builds, tests, formats and publishes, with no Makefile or CMake.</p>
+<h2 id="approaches-to-memory-compared">Approaches to memory compared<a class="anchor" href="#approaches-to-memory-compared" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>C</th>
+<th>C++</th>
+<th>Rust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Freeing memory</td>
+<td>manual (<code>free</code>)</td>
+<td>RAII, smart pointers, but <code>delete</code> is possible</td>
+<td>automatic, based on ownership</td>
+</tr>
+<tr>
+<td>Dangling references</td>
+<td>possible</td>
+<td>possible</td>
+<td>checked by the compiler</td>
+</tr>
+<tr>
+<td>Data races</td>
+<td>possible</td>
+<td>possible</td>
+<td>impossible in safe code</td>
+</tr>
+<tr>
+<td>Null pointer</td>
+<td><code>NULL</code></td>
+<td><code>nullptr</code></td>
+<td>none; <code>Option&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>Garbage collector</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Building projects</td>
+<td>Make, CMake, etc.</td>
+<td>CMake, etc.</td>
+<td><code>cargo</code></td>
+</tr>
+<tr>
+<td>Undefined behaviour</td>
+<td>anywhere</td>
+<td>anywhere</td>
+<td>possible only through <code>unsafe</code> code</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout c-compare"><p class="callout-title">If you come from C</p><p>The familiar "I know when to free it" is replaced by rules that the compiler checks. At first this feels restrictive, but it is exactly what lets the compiler reject whole classes of bugs: double free, use after free and buffer overruns in safe code.</p></aside>
+<h2 id="where-it-is-used">Where it is used<a class="anchor" href="#where-it-is-used" aria-label="Link to section">#</a></h2>
+<ul>
+<li>command-line tools (<code>ripgrep</code>, <code>fd</code>, <code>bat</code>);</li>
+<li>network services and back ends;</li>
+<li>WebAssembly in the browser;</li>
+<li>systems programming: Rust support appeared in the Linux kernel in version 6.1;</li>
+<li><strong>embedded systems</strong>: microcontrollers without an OS, covered in a <a href="../embedded/index.html">separate chapter</a>.</li>
+</ul>
+<h2 id="the-downsides">The downsides<a class="anchor" href="#the-downsides" aria-label="Link to section">#</a></h2>
+<ul>
+<li>A steep learning curve: the ownership model takes getting used to.</li>
+<li>Compilation is noticeably slower than C; <code>cargo check</code> and incremental builds help.</li>
+<li>For some microcontrollers and vendor SDKs, the ecosystem is thinner than C's.</li>
+</ul>
+<p>Next: <a href="../getting-started/install.html">installing the toolchain</a>.</p>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../getting-started/index.html"><small>← Previous</small>Chapter 1. Getting started</a><a class="next" href="../getting-started/install.html"><small>Next →</small>Installing with rustup</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-short-history">A short history</a></li><li><a href="#key-ideas">Key ideas</a></li><li><a href="#approaches-to-memory-compared">Approaches to memory compared</a></li><li><a href="#where-it-is-used">Where it is used</a></li><li><a href="#the-downsides">The downsides</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../getting-started/what-is-rust.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

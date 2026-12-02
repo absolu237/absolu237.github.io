@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#131211">
 <title>unsafe и сырые указатели — Справочник по языку Rust</title>
 <meta name="description" content="Что разрешает unsafe в Rust, сырые указатели, безопасные обёртки над небезопасным кодом, FFI, volatile для регистров и правила написания unsafe.">
+<link rel="alternate" hreflang="ru" href="../memory/unsafe.html">
+<link rel="alternate" hreflang="en" href="../en/memory/unsafe.html">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +47,7 @@
 <li><a href="../ownership/ownership.html">Владение</a></li>
 <li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
 <li><a href="../ownership/slices.html">Срезы</a></li>
-<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+<li><a href="../ownership/lifetimes.html">Время жизни</a></li>
 </ul></details>
 <details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
 <li><a href="../data/index.html">Обзор главы</a></li>
@@ -116,7 +118,7 @@
 <main id="content"><article>
 <nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../memory/index.html">Умные указатели и unsafe</a><span>/</span>unsafe и сырые указатели</nav>
 <h1>unsafe и сырые указатели</h1>
-<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Компилятор Rust консервативен: иногда безопасная программа отвергается, потому что компилятор не может доказать её корректность. А для работы с железом, ОС и C-библиотеками нужны операции, которые доказать вообще нельзя. Для этого есть блок <code>unsafe</code>: он <strong>не отключает</strong> проверки (владение, типы и времена жизни работают как обычно), а лишь разрешает пять дополнительных действий:</p>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Компилятор Rust консервативен: иногда безопасная программа отвергается, потому что компилятор не может доказать её корректность. А для работы с железом, ОС и C-библиотеками нужны операции, которые доказать вообще нельзя. Для этого есть блок <code>unsafe</code>: он <strong>не отключает</strong> проверки (владение, типы и время жизни проверяются как обычно), а лишь разрешает пять дополнительных действий:</p>
 <ol>
 <li>разыменовывать сырые указатели <code>*const T</code> и <code>*mut T</code>;</li>
 <li>вызывать <code>unsafe</code>-функции (включая внешние, из C);</li>
@@ -158,7 +160,7 @@ fn my_split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &a
     let ptr = values.as_mut_ptr();
     assert!(mid &lt;= len);
     // SAFETY: mid &lt;= len, поэтому срезы не пересекаются и оба лежат внутри values,
-    // а времена жизни результатов привязаны к values.
+    // а время жизни обоих результатов привязано к values.
     unsafe {
         (
             slice::from_raw_parts_mut(ptr, mid),
@@ -224,5 +226,6 @@ fn main() {
 <p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
 <p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
 </footer>
+<a class="lang-switch" href="../en/memory/unsafe.html" hreflang="en" lang="en" aria-label="Switch to English" title="English version" data-lang="en"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">RU</span><span class="ls-face ls-back">EN</span></span></a>
 </body>
 </html>

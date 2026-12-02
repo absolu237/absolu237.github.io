@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Closures — Rust Language Reference</title>
+<meta name="description" content="Rust&#x27;s anonymous functions: syntax, capturing the environment, move, the Fn, FnMut and FnOnce traits, passing and returning closures.">
+<link rel="alternate" hreflang="ru" href="../../functional/closures.html">
+<link rel="alternate" hreflang="en" href="../functional/closures.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html" aria-current="page">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../functional/index.html">Closures and iterators</a><span>/</span>Closures</nav>
+<h1>Closures</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">A <strong>closure</strong> is an anonymous function that can use variables from the environment where it was created. The syntax: parameters between vertical bars, then the body.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let add_one = |x: i32| x + 1;
+    let square = |x| x * x;                  // types are inferred from the first use
+    println!(&quot;{} {}&quot;, add_one(5), square(7));
+
+    let factor = 3;
+    let times = |x| x * factor;              // captures a variable from the environment
+    println!(&quot;{}&quot;, times(10));
+
+    let mut count = 0;
+    let mut inc = || {
+        count += 1;                          // mutates the captured variable
+        count
+    };
+    inc();
+    inc();
+    println!(&quot;{}&quot;, inc());
+
+    let name = String::from(&quot;Rust&quot;);
+    let greet = move || println!(&quot;hello, {name}&quot;);   // ownership moves into the closure
+    greet();
+    greet();
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">6 49
+30
+3
+hello, Rust
+hello, Rust</code></pre></figure>
+<h2 id="how-a-closure-captures-values">How a closure captures values<a class="anchor" href="#how-a-closure-captures-values" aria-label="Link to section">#</a></h2>
+<p>The compiler picks the <strong>least demanding</strong> way to capture:</p>
+<ol>
+<li>by shared reference <code>&amp;T</code> if the value is only read;</li>
+<li>by mutable reference <code>&amp;mut T</code> if it is modified;</li>
+<li>by value (a move) if it is consumed or <code>move</code> is specified.</li>
+</ol>
+<p>The <code>move</code> keyword forces ownership into the closure. It is required when the closure must outlive the current function, for example when it is sent to another thread.</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let v = vec![1, 2, 3];
+    let f = move || println!(&quot;{v:?}&quot;);
+    f();
+    println!(&quot;{}&quot;, v.len());
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0382]: borrow of moved value: `v`
+ --&gt; src/main.rs:5:20
+  |
+2 |     let v = vec![1, 2, 3];
+  |         - move occurs because `v` has type `Vec&lt;i32&gt;`, which does not implement the `Copy` trait
+3 |     let f = move || println!(&quot;{v:?}&quot;);
+  |             -------            - variable moved due to use in closure
+  |             |
+  |             value moved into closure here
+4 |     f();
+5 |     println!(&quot;{}&quot;, v.len());
+  |                    ^ value borrowed here after move
+  |
+help: consider cloning the value before moving it into the closure
+  |
+3 ~     let value = v.clone();
+4 ~     let f = move || println!(&quot;{value:?}&quot;);
+  |
+
+For more information about this error, try `rustc --explain E0382`.</code></pre></figure>
+<h2 id="the-three-closure-traits">The three closure traits<a class="anchor" href="#the-three-closure-traits" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>What the closure can do</th>
+<th>How many times it can be called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FnOnce</code></td>
+<td>consumes captured values</td>
+<td>once</td>
+</tr>
+<tr>
+<td><code>FnMut</code></td>
+<td>mutates captured values</td>
+<td>many times</td>
+</tr>
+<tr>
+<td><code>Fn</code></td>
+<td>only reads what it captured</td>
+<td>many times, including concurrently</td>
+</tr>
+</tbody>
+</table>
+<p>Every closure implements <code>FnOnce</code>; <code>FnMut</code> if it does not consume values; <code>Fn</code> if it does not mutate them. Ordinary functions implement all three traits too, so they can be passed where closures are expected.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn apply&lt;F: Fn(i32) -&gt; i32&gt;(f: F, x: i32) -&gt; i32 {
+    f(x)
+}
+
+fn call_twice&lt;F: FnMut()&gt;(mut f: F) {
+    f();
+    f();
+}
+
+fn consume&lt;F: FnOnce() -&gt; String&gt;(f: F) -&gt; String {
+    f()
+}
+
+fn make_counter() -&gt; impl FnMut() -&gt; u32 {
+    let mut c = 0;
+    move || {
+        c += 1;
+        c
+    }
+}
+
+fn boxed(op: &amp;str) -&gt; Box&lt;dyn Fn(i32, i32) -&gt; i32&gt; {
+    match op {
+        &quot;+&quot; =&gt; Box::new(|a, b| a + b),
+        &quot;*&quot; =&gt; Box::new(|a, b| a * b),
+        _ =&gt; Box::new(|_, _| 0),
+    }
+}
+
+fn double(x: i32) -&gt; i32 {
+    x * 2
+}
+
+fn main() {
+    println!(&quot;{}&quot;, apply(|x| x + 10, 5));
+    println!(&quot;{}&quot;, apply(double, 5));              // an ordinary function works too
+
+    let mut log = Vec::new();
+    call_twice(|| log.push(&quot;tick&quot;));
+    println!(&quot;{log:?}&quot;);
+
+    let s = String::from(&quot;data&quot;);
+    println!(&quot;{}&quot;, consume(move || s));            // s is moved back out
+
+    let mut counter = make_counter();
+    println!(&quot;{} {}&quot;, counter(), counter());
+
+    println!(&quot;{} {}&quot;, boxed(&quot;+&quot;)(2, 3), boxed(&quot;*&quot;)(2, 3));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">15
+10
+[&quot;tick&quot;, &quot;tick&quot;]
+data
+1 2
+5 6</code></pre></figure>
+<h2 id="function-pointers">Function pointers<a class="anchor" href="#function-pointers" aria-label="Link to section">#</a></h2>
+<p>The type <code>fn(i32) -&gt; i32</code> is an ordinary function pointer (as in C). Closures that <strong>capture nothing</strong> coerce to it automatically. An <code>fn</code> pointer implements all three <code>Fn*</code> traits, so it fits anywhere a closure is expected.</p>
+<h2 id="returning-closures">Returning closures<a class="anchor" href="#returning-closures" aria-label="Link to section">#</a></h2>
+<p>Every closure has its own unique, unnamed type, so you return either <code>impl Fn…</code> (one concrete type) or <code>Box&lt;dyn Fn…&gt;</code> (when the types may differ, as in <code>boxed</code>).</p>
+<aside class="callout embedded"><p class="callout-title">Callbacks without a heap</p><p>In <code>no_std</code> without an allocator, <code>Box&lt;dyn Fn&gt;</code> is unavailable, so callbacks are taken generically (<code>fn on_event&lt;F: FnMut(u8)&gt;(f: F)</code>) or as <code>fn</code> pointers. Interrupt handlers are ordinary functions with an attribute (<code>#[interrupt]</code>), not closures; data shared with them goes through a <code>static</code> with <code>Mutex</code>/<code>RefCell</code>.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Coming from C</p><p>A closure replaces the "function pointer + <code>void *user_data</code>" pair: the context lives inside the closure value itself, and its type is checked by the compiler. And the call is usually inlined and costs nothing.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../functional/index.html"><small>← Previous</small>Chapter 7. Closures and iterators</a><a class="next" href="../functional/iterators.html"><small>Next →</small>Iterators</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#how-a-closure-captures-values">How a closure captures values</a></li><li><a href="#the-three-closure-traits">The three closure traits</a></li><li><a href="#function-pointers">Function pointers</a></li><li><a href="#returning-closures">Returning closures</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../functional/closures.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

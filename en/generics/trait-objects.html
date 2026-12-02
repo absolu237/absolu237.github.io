@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Trait objects (dyn Trait) — Rust Language Reference</title>
+<meta name="description" content="Dynamic dispatch with dyn Trait, Box&lt;dyn Trait&gt; and &amp;dyn Trait, how vtables work, comparison with static dispatch, dyn compatibility (formerly object safety) and trait upcasting.">
+<link rel="alternate" hreflang="ru" href="../../generics/trait-objects.html">
+<link rel="alternate" hreflang="en" href="../generics/trait-objects.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html" aria-current="page">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../generics/index.html">Generics and traits</a><span>/</span>Trait objects (dyn Trait)</nav>
+<h1>Trait objects (dyn Trait)</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">Generics require the concrete type to be known at compile time. Sometimes you need a collection of <strong>different</strong> types with shared behaviour, or to choose an implementation while the program runs. That is what <strong>trait objects</strong> are for: <code>dyn Trait</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">trait Animal {
+    fn name(&amp;self) -&gt; String;
+    fn speak(&amp;self) -&gt; String;
+}
+
+struct Dog;
+struct Cat {
+    lives: u8,
+}
+
+impl Animal for Dog {
+    fn name(&amp;self) -&gt; String {
+        &quot;Dog&quot;.into()
+    }
+    fn speak(&amp;self) -&gt; String {
+        &quot;woof&quot;.into()
+    }
+}
+
+impl Animal for Cat {
+    fn name(&amp;self) -&gt; String {
+        format!(&quot;Cat ({} lives)&quot;, self.lives)
+    }
+    fn speak(&amp;self) -&gt; String {
+        &quot;meow&quot;.into()
+    }
+}
+
+fn main() {
+    let zoo: Vec&lt;Box&lt;dyn Animal&gt;&gt; = vec![Box::new(Dog), Box::new(Cat { lives: 9 })];
+    for a in &amp;zoo {
+        println!(&quot;{}: {}&quot;, a.name(), a.speak());
+    }
+    println!(&quot;size of &amp;dyn Animal: {} bytes&quot;, std::mem::size_of::&lt;&amp;dyn Animal&gt;());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Dog: woof
+Cat (9 lives): meow
+size of &amp;dyn Animal: 16 bytes</code></pre></figure>
+<p>A reference to a trait object (<code>&amp;dyn Trait</code>, <code>Box&lt;dyn Trait&gt;</code>) is a two-word "fat pointer": the data address and the address of the <strong>vtable</strong>, the concrete type's method table. Method calls go through that table, like virtual calls in C++.</p>
+<h2 id="static-or-dynamic-dispatch">Static or dynamic dispatch<a class="anchor" href="#static-or-dynamic-dispatch" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>T: Trait</code> (generics)</th>
+<th><code>dyn Trait</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When the type is known</td>
+<td>at compile time</td>
+<td>at run time</td>
+</tr>
+<tr>
+<td>Method call</td>
+<td>direct, can be inlined</td>
+<td>through the vtable</td>
+</tr>
+<tr>
+<td>Code size</td>
+<td>grows with the number of types</td>
+<td>one copy</td>
+</tr>
+<tr>
+<td>Heterogeneous collections</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>not needed</td>
+<td>optional: <code>&amp;dyn Trait</code> works too</td>
+</tr>
+</tbody>
+</table>
+<p>If you need to choose an implementation at run time, or plugins, use <code>dyn</code>. If the type is known and speed matters, use generics.</p>
+<h2 id="dyn-without-a-heap">dyn without a heap<a class="anchor" href="#dyn-without-a-heap" aria-label="Link to section">#</a></h2>
+<p><code>Box</code> is only needed for ownership. For temporary passing, a reference is enough:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fmt::Write;
+
+fn log_to(out: &amp;mut dyn Write, v: i32) {
+    writeln!(out, &quot;value = {v}&quot;).unwrap();
+}
+
+fn main() {
+    let mut s = String::new();
+    log_to(&amp;mut s, 42);
+    print!(&quot;{s}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">value = 42</code></pre></figure>
+<h2 id="dyn-compatibility">Dyn compatibility<a class="anchor" href="#dyn-compatibility" aria-label="Link to section">#</a></h2>
+<p>Not every trait can become <code>dyn</code>. This property used to be called <strong>object safety</strong>; the <a href="https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility">language reference</a> and compiler messages now call it <strong>dyn compatibility</strong>. Methods that return <code>Self</code> or have their own generic parameters cannot be called through a vtable: the size of <code>Self</code> behind <code>dyn</code> is unknown, and a generic method would need infinitely many entries in the table:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">trait Dup {
+    fn dup(&amp;self) -&gt; Self;
+}
+
+fn use_it(_x: &amp;dyn Dup) {}
+
+fn main() {}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0038]: the trait `Dup` is not dyn compatible
+ --&gt; src/main.rs:5:16
+  |
+5 | fn use_it(_x: &amp;dyn Dup) {}
+  |                ^^^^^^^ `Dup` is not dyn compatible
+  |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit &lt;https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility&gt;
+ --&gt; src/main.rs:2:22
+  |
+1 | trait Dup {
+  |       --- this trait is not dyn compatible...
+2 |     fn dup(&amp;self) -&gt; Self;
+  |                      ^^^^ ...because method `dup` references the `Self` type in its return type
+  = help: consider moving `dup` to another trait
+
+For more information about this error, try `rustc --explain E0038`.</code></pre></figure>
+<p>The main conditions: methods do not return <code>Self</code> and have no type parameters of their own, and the trait does not require <code>Self: Sized</code> and has no associated constants. Individual methods can be excluded from the vtable with <code>where Self: Sized</code>. The full list is in the Reference section "Dyn compatibility".</p>
+<h2 id="trait-upcasting">Trait upcasting<a class="anchor" href="#trait-upcasting" aria-label="Link to section">#</a></h2>
+<p>Since Rust 1.86, a trait object of a subtrait can be converted into a trait object of its supertrait (trait upcasting): <code>Box&lt;dyn Shape&gt;</code> → <code>Box&lt;dyn Display&gt;</code> if <code>trait Shape: Display</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fmt::{self, Display};
+
+trait Shape: Display {
+    fn area(&amp;self) -&gt; f64;
+}
+
+struct Square(f64);
+
+impl Display for Square {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, &quot;square {}&quot;, self.0)
+    }
+}
+
+impl Shape for Square {
+    fn area(&amp;self) -&gt; f64 { self.0 * self.0 }
+}
+
+fn main() {
+    let s: Box&lt;dyn Shape&gt; = Box::new(Square(2.0));
+    println!(&quot;{s}: {}&quot;, s.area());
+    let d: Box&lt;dyn Display&gt; = s;   // upcasting
+    println!(&quot;{d}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">square 2: 4
+square 2</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">dyn on a microcontroller</p><p>Trait objects are useful where the same code must run over different implementations without being duplicated, for example <code>&amp;mut dyn core::fmt::Write</code> for logging to UART, USB or RTT. But on very small MCUs generics are preferable: the compiler can inline the call and remove the abstraction entirely.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../generics/traits.html"><small>← Previous</small>Traits</a><a class="next" href="../generics/std-traits.html"><small>Next →</small>Standard traits</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#static-or-dynamic-dispatch">Static or dynamic dispatch</a></li><li><a href="#dyn-without-a-heap">dyn without a heap</a></li><li><a href="#dyn-compatibility">Dyn compatibility</a></li><li><a href="#trait-upcasting">Trait upcasting</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../generics/trait-objects.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#131211">
 <title>FAQ и глоссарий — Справочник по языку Rust</title>
 <meta name="description" content="Ответы на частые вопросы о Rust: установка, cargo, borrow checker, unwrap, строки, Rust и C, STM32 и микроконтроллеры, плюс глоссарий терминов.">
+<link rel="alternate" hreflang="ru" href="faq.html">
+<link rel="alternate" hreflang="en" href="en/faq.html">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +47,7 @@
 <li><a href="ownership/ownership.html">Владение</a></li>
 <li><a href="ownership/borrowing.html">Ссылки и заимствование</a></li>
 <li><a href="ownership/slices.html">Срезы</a></li>
-<li><a href="ownership/lifetimes.html">Времена жизни</a></li>
+<li><a href="ownership/lifetimes.html">Время жизни</a></li>
 </ul></details>
 <details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
 <li><a href="data/index.html">Обзор главы</a></li>
@@ -131,7 +133,7 @@
 <details class="faq"><summary>Почему компилятор «не даёт» использовать переменную после передачи?</summary><p>Значение перемещено (move): владение перешло к другой переменной или функции. Это защищает от двойного освобождения. Исправления: передать ссылку <code>&amp;x</code>, клонировать <code>x.clone()</code> (если копия действительно нужна) или вернуть значение обратно. Разбор с примерами: <a href="ownership/borrowing.html">борроу-чекер</a>.</p></details>
 <details class="faq"><summary>Когда можно использовать unwrap()?</summary><p>В примерах, тестах и прототипах, а также когда <strong>инвариант гарантирует</strong> успех (тогда лучше <code>expect("почему тут всегда Some")</code>). В остальном используйте <code>?</code>, <code>match</code>, <code>unwrap_or</code>, <code>ok_or</code>. Паника на <code>unwrap</code> — не «ошибка обработки», а аварийное завершение. См. <a href="errors/option.html">Option</a> и <a href="errors/result.html">Result</a>.</p></details>
 <details class="faq"><summary>Почему есть и String, и &amp;str?</summary><p><code>String</code> владеет буфером в куче и может расти. <code>&amp;str</code> — «окно» в чужие UTF-8 данные (литерал, часть <code>String</code>). В параметрах функций принимайте <code>&amp;str</code>: туда подходят оба. Индексировать строку по номеру символа нельзя, потому что UTF-8 имеет переменную длину, и байтовый индекс может попасть в середину символа. Подробнее: <a href="collections/strings.html">строки</a>.</p></details>
-<details class="faq"><summary>Что значит &#x27;a в сигнатуре функции?</summary><p>Это <strong>параметр времени жизни</strong>: способ сказать компилятору, как связаны сроки жизни ссылок на входе и на выходе. Он ничего не меняет в выполнении программы, а только описывает связь, которую проверяет компилятор. В простых случаях метки можно опустить благодаря правилам elision. См. <a href="ownership/lifetimes.html">времена жизни</a>.</p></details>
+<details class="faq"><summary>Что значит &#x27;a в сигнатуре функции?</summary><p>Это <strong>параметр времени жизни</strong>: способ сказать компилятору, как связаны сроки жизни ссылок на входе и на выходе. Он ничего не меняет в выполнении программы, а только описывает связь, которую проверяет компилятор. В простых случаях метки можно опустить благодаря правилам elision. См. <a href="ownership/lifetimes.html">время жизни</a>.</p></details>
 <details class="faq"><summary>Чем отличаются Box, Rc, Arc, RefCell и Mutex?</summary><p><code>Box&lt;T&gt;</code> — единственный владелец в куче. <code>Rc&lt;T&gt;</code> — несколько владельцев в одном потоке. <code>Arc&lt;T&gt;</code> — то же между потоками. <code>RefCell&lt;T&gt;</code> — изменяемость при общей ссылке с проверкой во время выполнения (один поток). <code>Mutex&lt;T&gt;</code> — то же между потоками с блокировкой. Типичные сочетания: <code>Rc&lt;RefCell&lt;T&gt;&gt;</code> и <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>.</p></details>
 <details class="faq"><summary>Можно ли из Rust вызывать C и наоборот?</summary><p>Да, через FFI: <code>extern "C"</code>, типы из <code>core::ffi</code>/<code>libc</code>, атрибут <code>#[no_mangle]</code> (в редакции 2024 — <code>#[unsafe(no_mangle)]</code>). Вызов внешней C-функции — это <code>unsafe</code>: компилятор не может проверить чужой код. Для автоматической генерации привязок используют <code>bindgen</code> и <code>cbindgen</code>. Пример: <a href="memory/unsafe.html">unsafe и FFI</a>.</p></details>
 <h2 id="rust-i-mikrokontrollery">Rust и микроконтроллеры<a class="anchor" href="#rust-i-mikrokontrollery" aria-label="Ссылка на раздел">#</a></h2>
@@ -193,5 +195,6 @@
 <p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
 <p><a href="about/index.html">О сайте</a> · <a href="faq.html">FAQ</a> · <a href="changelog.html">История изменений</a> · <a href="archive/index.html">Архив версий CSS</a></p>
 </footer>
+<a class="lang-switch" href="en/faq.html" hreflang="en" lang="en" aria-label="Switch to English" title="English version" data-lang="en"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">RU</span><span class="ls-face ls-back">EN</span></span></a>
 </body>
 </html>

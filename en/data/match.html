@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>match and pattern matching — Rust Language Reference</title>
+<meta name="description" content="The match expression, exhaustiveness checking, patterns (ranges, guards, @, destructuring), if let, let else and while let.">
+<link rel="alternate" hreflang="ru" href="../../data/match.html">
+<link rel="alternate" hreflang="en" href="../data/match.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html" aria-current="page">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../data/index.html">Structs and enums</a><span>/</span>match and pattern matching</nav>
+<h1>match and pattern matching</h1>
+<p class="post-meta">≈ 5 min read</p><p class="lead"><code>match</code> compares a value against <strong>patterns</strong> in order and runs the arm of the first one that matches. Its key property: the compiler checks that <strong>all</strong> possible values are covered.</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">enum Dir {
+    N,
+    E,
+    S,
+    W,
+}
+
+fn name(d: Dir) -&gt; &amp;&#x27;static str {
+    match d {
+        Dir::N =&gt; &quot;north&quot;,
+        Dir::E =&gt; &quot;east&quot;,
+        Dir::S =&gt; &quot;south&quot;,
+    }
+}
+
+fn main() {
+    println!(&quot;{}&quot;, name(Dir::W));
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0004]: non-exhaustive patterns: `Dir::W` not covered
+  --&gt; src/main.rs:9:11
+   |
+ 9 |     match d {
+   |           ^ pattern `Dir::W` not covered
+   |
+note: `Dir` defined here
+  --&gt; src/main.rs:1:6
+   |
+ 1 | enum Dir {
+   |      ^^^
+...
+ 5 |     W,
+   |     - not covered
+   = note: the matched value is of type `Dir`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+12 ~         Dir::S =&gt; &quot;south&quot;,
+13 ~         Dir::W =&gt; todo!(),
+   |
+
+For more information about this error, try `rustc --explain E0004`.</code></pre></figure>
+<p><code>match</code> itself is an expression: all its arms must return a value of the same type.</p>
+<h2 id="kinds-of-patterns">Kinds of patterns<a class="anchor" href="#kinds-of-patterns" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn classify(n: i32) -&gt; &amp;&#x27;static str {
+    match n {
+        i32::MIN..=-1 =&gt; &quot;negative&quot;,
+        0 =&gt; &quot;zero&quot;,
+        1 | 2 | 3 =&gt; &quot;small&quot;,
+        x if x % 2 == 0 =&gt; &quot;large even&quot;,   // guard: an extra condition
+        _ =&gt; &quot;large odd&quot;,                  // &quot;everything else&quot;
+    }
+}
+
+fn main() {
+    for n in [-5, 0, 2, 10, 11] {
+        println!(&quot;{n}: {}&quot;, classify(n));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">-5: negative
+0: zero
+2: small
+10: large even
+11: large odd</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>literal</td>
+<td><code>0</code>, <code>'a'</code>, <code>true</code></td>
+</tr>
+<tr>
+<td>range</td>
+<td><code>1..=5</code>, <code>'a'..='z'</code></td>
+</tr>
+<tr>
+<td>alternatives</td>
+<td><code>1 | 2 | 3</code></td>
+</tr>
+<tr>
+<td>binding</td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td>wildcard</td>
+<td><code>_</code> (anything), <code>..</code> (remaining fields)</td>
+</tr>
+<tr>
+<td>with a guard</td>
+<td><code>x if x &gt; 5</code>, and since Rust 1.95 <code>Some(s) if let Ok(n) = s.parse::&lt;i32&gt;()</code></td>
+</tr>
+<tr>
+<td>binding with a test</td>
+<td><code>n @ 13..=19</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="destructuring">Destructuring<a class="anchor" href="#destructuring" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn main() {
+    let p = Point { x: 0, y: 7 };
+    match p {
+        Point { x: 0, y } =&gt; println!(&quot;on the Y axis, y = {y}&quot;),
+        Point { x, y: 0 } =&gt; println!(&quot;on the X axis, x = {x}&quot;),
+        Point { x, y } =&gt; println!(&quot;({x}, {y})&quot;),
+    }
+
+    let age = 15;
+    match age {
+        n @ 13..=19 =&gt; println!(&quot;teenager: {n}&quot;),
+        n =&gt; println!(&quot;other: {n}&quot;),
+    }
+
+    let pair = (3, -3);
+    match pair {
+        (a, b) if a + b == 0 =&gt; println!(&quot;opposites&quot;),
+        (a, _) if a % 2 == 1 =&gt; println!(&quot;the first is odd&quot;),
+        _ =&gt; println!(&quot;nothing&quot;),
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">on the Y axis, y = 7
+teenager: 15
+opposites</code></pre></figure>
+<h2 id="if-let-let-else-and-while-let">if let, let else and while let<a class="anchor" href="#if-let-let-else-and-while-let" aria-label="Link to section">#</a></h2>
+<p>If you care about only one variant, a full <code>match</code> is overkill.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn parse(s: &amp;str) -&gt; Option&lt;u32&gt; {
+    let Some(rest) = s.strip_prefix(&quot;id=&quot;) else {
+        return None;               // the else branch must diverge
+    };
+    rest.parse().ok()
+}
+
+fn main() {
+    let v = Some(3);
+    if let Some(x) = v {
+        println!(&quot;value {x}&quot;);
+    }
+
+    println!(&quot;{:?} {:?} {:?}&quot;, parse(&quot;id=42&quot;), parse(&quot;x=1&quot;), parse(&quot;id=zz&quot;));
+
+    let mut stack = vec![1, 2, 3];
+    while let Some(top) = stack.pop() {
+        print!(&quot;{top} &quot;);
+    }
+    println!();
+
+    println!(&quot;{}&quot;, matches!(v, Some(n) if n &gt; 2));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">value 3
+Some(42) None None
+3 2 1 
+true</code></pre></figure>
+<ul>
+<li><code>if let</code>: one arm plus an optional <code>else</code>.</li>
+<li><code>let … else</code>: "extract or leave", handy for early returns.</li>
+<li><code>while let</code>: a loop that runs while the pattern matches.</li>
+<li><code>matches!</code>: checks whether a value matches a pattern, without binding.</li>
+</ul>
+<h2 id="new-in-rust-1-88-and-1-95">New in Rust 1.88 and 1.95<a class="anchor" href="#new-in-rust-1-88-and-1-95" aria-label="Link to section">#</a></h2>
+<p><strong><code>let</code> chains</strong> (Rust 1.88) combine several <code>if let</code> and ordinary conditions with <code>&amp;&amp;</code>. They are available <strong>only in the 2024 edition</strong>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc, edition 2024 only">✓ compiles (2024)</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let input = Some(&quot;42&quot;);
+    if let Some(s) = input &amp;&amp; let Ok(n) = s.parse::&lt;i32&gt;() &amp;&amp; n &gt; 0 {
+        println!(&quot;positive number {n}&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">positive number 42</code></pre></figure>
+<p><strong><code>if let</code> guards</strong> on <code>match</code> arms (Rust 1.95): an arm's condition can itself match a pattern and introduce new names. This works in all editions:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn describe(v: Option&lt;&amp;str&gt;) -&gt; String {
+    match v {
+        Some(s) if let Ok(n) = s.parse::&lt;i32&gt;() =&gt; format!(&quot;number {n}&quot;),
+        Some(s) =&gt; format!(&quot;text \&quot;{s}\&quot;&quot;),
+        None =&gt; &quot;empty&quot;.to_string(),
+    }
+}
+
+fn main() {
+    for v in [Some(&quot;7&quot;), Some(&quot;seven&quot;), None] {
+        println!(&quot;{}&quot;, describe(v));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">number 7
+text &quot;seven&quot;
+empty</code></pre></figure>
+<p>Patterns are not limited to <code>match</code>: <code>let (a, b) = …</code>, function and closure parameters, and <code>for (i, x) in …</code> use them too.</p>
+<aside class="callout embedded"><p class="callout-title">Exhaustiveness in practice</p><p>A protocol command handler or a status register decoder is a typical use: add a new command code to the enum and the compiler shows every <code>match</code> that does not handle it. In C you only notice this through the <code>-Wswitch</code> warning, and only if there is no <code>default:</code>.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Coming from C</p><p><code>match</code> resembles <code>switch</code>, but it does not fall through from one arm to the next (there is no <code>break</code>), it supports ranges and destructuring, and it always checks exhaustiveness.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../data/enums.html"><small>← Previous</small>Enums</a><a class="next" href="../errors/index.html"><small>Next →</small>Chapter 5. Error handling</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#kinds-of-patterns">Kinds of patterns</a></li><li><a href="#destructuring">Destructuring</a></li><li><a href="#if-let-let-else-and-while-let">if let, let else and while let</a></li><li><a href="#new-in-rust-1-88-and-1-95">New in Rust 1.88 and 1.95</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../data/match.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

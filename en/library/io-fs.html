@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>I/O, files and arguments — Rust Language Reference</title>
+<meta name="description" content="Reading stdin, the Read, Write and BufRead traits, working with files through std::fs, Path, handling io::Error, command-line arguments and the exit code.">
+<link rel="alternate" hreflang="ru" href="../../library/io-fs.html">
+<link rel="alternate" hreflang="en" href="../library/io-fs.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html" aria-current="page">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../library/index.html">Standard library</a><span>/</span>I/O, files and arguments</nav>
+<h1>I/O, files and arguments</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">I/O operations can fail (the file is missing, no permission, the disk is full), so almost every function returns <code>io::Result&lt;T&gt;</code>, that is, <code>Result&lt;T, io::Error&gt;</code>. Together with the <code>?</code> operator this gives short and safe code.</p>
+<h2 id="reading-standard-input">Reading standard input<a class="anchor" href="#reading-standard-input" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::io;
+
+fn main() -&gt; io::Result&lt;()&gt; {
+    let mut line = String::new();
+    io::stdin().read_line(&amp;mut line)?;           // reads including the &#x27;\n&#x27; character
+    let n: i32 = line.trim().parse().unwrap_or(0);
+    println!(&quot;you entered {n}&quot;);
+    Ok(())
+}</code></pre></figure>
+<p><code>read_line</code> <strong>appends</strong> to the string rather than replacing it. So in a loop you must clear the string (<code>line.clear()</code>) before each read.</p>
+<h2 id="the-read-write-and-bufread-traits">The Read, Write and BufRead traits<a class="anchor" href="#the-read-write-and-bufread-traits" aria-label="Link to section">#</a></h2>
+<ul>
+<li><code>Read</code> is a source of bytes (a file, a socket, <code>stdin</code>);</li>
+<li><code>Write</code> is a sink for bytes (a file, <code>stdout</code>, <code>Vec&lt;u8&gt;</code>);</li>
+<li><code>BufRead</code> is buffered reading with the handy <code>lines()</code> and <code>read_line()</code>.</li>
+</ul>
+<p>They are implemented for plain byte slices too, so reading logic is easy to <strong>test without files</strong>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::io::{self, BufRead};
+
+fn sum_lines&lt;R: BufRead&gt;(input: R) -&gt; io::Result&lt;i64&gt; {
+    let mut total = 0;
+    for line in input.lines() {
+        let line = line?;
+        match line.trim().parse::&lt;i64&gt;() {
+            Ok(v) =&gt; total += v,
+            Err(_) =&gt; eprintln!(&quot;skipping {line:?}&quot;),
+        }
+    }
+    Ok(total)
+}
+
+fn main() -&gt; io::Result&lt;()&gt; {
+    let data = &quot;10\n20\nabc\n-5\n&quot;;
+    println!(&quot;{}&quot;, sum_lines(data.as_bytes())?);   // &amp;[u8] implements BufRead
+    Ok(())
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">25</code></pre></figure>
+<p>The function accepts <strong>any</strong> <code>BufRead</code>: in the program you pass it <code>stdin().lock()</code> or a <code>BufReader&lt;File&gt;</code>, and in tests a string.</p>
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to section">#</a></h2>
+<p>For simple cases <code>std::fs</code> has "all at once" functions: <code>read_to_string</code>, <code>read</code>, <code>write</code>, <code>create_dir_all</code>, <code>remove_file</code>. For streaming, use <code>File</code> with <code>BufReader</code>/<code>BufWriter</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fs::{self, File};
+use std::io::{self, BufRead, BufReader, Write};
+
+fn main() -&gt; io::Result&lt;()&gt; {
+    let path = std::env::temp_dir().join(&quot;rust-site-demo-io-fs-en.txt&quot;);
+
+    fs::write(&amp;path, &quot;first\nsecond\n&quot;)?;               // creates or overwrites
+
+    let mut f = fs::OpenOptions::new().append(true).open(&amp;path)?;
+    writeln!(f, &quot;third&quot;)?;
+    drop(f);
+
+    let text = fs::read_to_string(&amp;path)?;
+    println!(&quot;{} bytes, {} lines&quot;, text.len(), text.lines().count());
+
+    let reader = BufReader::new(File::open(&amp;path)?);
+    for (i, line) in reader.lines().enumerate() {
+        println!(&quot;{}: {}&quot;, i + 1, line?);
+    }
+
+    fs::remove_file(&amp;path)?;
+    println!(&quot;exists: {}&quot;, path.exists());
+    Ok(())
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">19 bytes, 3 lines
+1: first
+2: second
+3: third
+exists: false</code></pre></figure>
+<p>A file is closed automatically when the <code>File</code> value goes out of scope (<code>Drop</code>), so Rust has no counterpart of <code>fclose</code> that you could forget. <code>Drop</code> ignores errors on close: if they matter (for example, after writing), call <code>file.sync_all()?</code>. Since Rust 1.89, <code>File</code> also has advisory locks: <code>lock()</code>, <code>lock_shared()</code>, <code>try_lock()</code>.</p>
+<h2 id="handling-i-o-errors">Handling I/O errors<a class="anchor" href="#handling-i-o-errors" aria-label="Link to section">#</a></h2>
+<p>The <code>io::Error</code> type carries an <code>ErrorKind</code> that you can branch on:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fs;
+use std::io::ErrorKind;
+
+fn main() {
+    match fs::read_to_string(&quot;/no/such/file.txt&quot;) {
+        Ok(s) =&gt; println!(&quot;read {} bytes&quot;, s.len()),
+        Err(e) if e.kind() == ErrorKind::NotFound =&gt; println!(&quot;file not found&quot;),
+        Err(e) =&gt; println!(&quot;another error: {e}&quot;),
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">file not found</code></pre></figure>
+<h2 id="paths">Paths<a class="anchor" href="#paths" aria-label="Link to section">#</a></h2>
+<p><code>Path</code> (like <code>&amp;str</code>) and <code>PathBuf</code> (like <code>String</code>) are portable wrappers around OS paths. Build a path with the <code>join</code> method rather than gluing strings with slashes: that way the program works the same on Windows and Linux.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::path::{Path, PathBuf};
+
+fn main() {
+    let p: PathBuf = Path::new(&quot;data&quot;).join(&quot;logs&quot;).join(&quot;run.txt&quot;);
+    println!(&quot;{}&quot;, p.display().to_string().replace(&#x27;\\&#x27;, &quot;/&quot;));
+    println!(&quot;{:?}&quot;, p.extension());
+    println!(&quot;{:?}&quot;, p.file_stem());
+    println!(&quot;{:?}&quot;, p.with_extension(&quot;csv&quot;).file_name());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">data/logs/run.txt
+Some(&quot;txt&quot;)
+Some(&quot;run&quot;)
+Some(&quot;run.csv&quot;)</code></pre></figure>
+<h2 id="command-line-arguments-and-the-exit-code">Command-line arguments and the exit code<a class="anchor" href="#command-line-arguments-and-the-exit-code" aria-label="Link to section">#</a></h2>
+<p><code>std::env::args()</code> returns an iterator whose element zero is the program name. The exit code is set with the <code>ExitCode</code> type or by returning a <code>Result</code> from <code>main</code>: on <code>Err</code> the program exits with code 1 and the error is printed via <code>Debug</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::env;
+use std::process::ExitCode;
+
+fn main() -&gt; ExitCode {
+    let args: Vec&lt;String&gt; = env::args().skip(1).collect();
+    let Some(path) = args.first() else {
+        eprintln!(&quot;usage: prog &lt;file&gt;&quot;);
+        return ExitCode::from(2);
+    };
+    match std::fs::read_to_string(path) {
+        Ok(text) =&gt; {
+            println!(&quot;{} lines&quot;, text.lines().count());
+            ExitCode::SUCCESS
+        }
+        Err(e) =&gt; {
+            eprintln!(&quot;{path}: {e}&quot;);
+            ExitCode::FAILURE
+        }
+    }
+}</code></pre></figure>
+<p>Serious tools parse arguments with the <code>clap</code> crate: it generates <code>--help</code>, checks types and produces error messages by itself.</p>
+<aside class="callout note"><p class="callout-title">Encodings</p><p><code>String</code> and <code>&amp;str</code> are always valid UTF-8. If a file may be in another encoding, read it as bytes (<code>fs::read</code>) and decode it separately, for example with the <code>encoding_rs</code> crate.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../library/fmt.html"><small>← Previous</small>Formatted output</a><a class="next" href="../examples/index.html"><small>Next →</small>Example programs</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#reading-standard-input">Reading standard input</a></li><li><a href="#the-read-write-and-bufread-traits">The Read, Write and BufRead traits</a></li><li><a href="#files">Files</a></li><li><a href="#handling-i-o-errors">Handling I/O errors</a></li><li><a href="#paths">Paths</a></li><li><a href="#command-line-arguments-and-the-exit-code">Command-line arguments and the exit code</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../library/io-fs.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

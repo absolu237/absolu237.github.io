@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Tests, clippy and rustfmt — Rust Language Reference</title>
+<meta name="description" content="Unit tests and #[test], the assert macros, should_panic, integration tests, doc tests, plus cargo clippy and cargo fmt.">
+<link rel="alternate" hreflang="ru" href="../../modules/testing.html">
+<link rel="alternate" hreflang="en" href="../modules/testing.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html" aria-current="page">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../modules/index.html">Modules, crates and tests</a><span>/</span>Tests, clippy and rustfmt</nav>
+<h1>Tests, clippy and rustfmt</h1>
+<p class="post-meta">≈ 4 min read</p><p class="lead">In Rust, tests are part of the language and the tooling: there is no separate framework to install. You run them with <code>cargo test</code>.</p>
+<h2 id="unit-tests">Unit tests<a class="anchor" href="#unit-tests" aria-label="Link to section">#</a></h2>
+<p>Tests live next to the code, in a module with the <code>#[cfg(test)]</code> attribute (it is compiled only when testing):</p>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">pub fn add(a: i32, b: i32) -&gt; i32 {
+    a + b
+}
+
+pub fn divide(a: i32, b: i32) -&gt; Result&lt;i32, String&gt; {
+    if b == 0 {
+        Err(&quot;division by zero&quot;.to_string())
+    } else {
+        Ok(a / b)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn adds() {
+        assert_eq!(add(2, 3), 5);
+    }
+
+    #[test]
+    fn divides() {
+        assert_eq!(divide(10, 2), Ok(5));
+        assert!(divide(1, 0).is_err());
+    }
+
+    #[test]
+    #[should_panic(expected = &quot;index out of bounds&quot;)]
+    fn panics_on_bad_index() {
+        let v = vec![1, 2, 3];
+        let i = v.len() + 7;
+        let _ = v[i];
+    }
+
+    #[test]
+    fn returns_result() -&gt; Result&lt;(), String&gt; {
+        let n = divide(9, 3)?;
+        assert_eq!(n, 3);
+        Ok(())
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Test output</span></figcaption><pre><code class="language-none">running 4 tests
+test tests::adds ... ok
+test tests::divides ... ok
+test tests::panics_on_bad_index - should panic ... ok
+test tests::returns_result ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<p>A test fails if it panics. The assertion macros:</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Checks that</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assert!(condition)</code></td>
+<td>the condition is true</td>
+</tr>
+<tr>
+<td><code>assert_eq!(a, b)</code></td>
+<td><code>a == b</code> (prints both values on failure)</td>
+</tr>
+<tr>
+<td><code>assert_ne!(a, b)</code></td>
+<td><code>a != b</code></td>
+</tr>
+<tr>
+<td><code>debug_assert!</code></td>
+<td>as above, only in debug builds</td>
+</tr>
+<tr>
+<td><code>std::assert_matches!(v, pattern)</code></td>
+<td>the value matches the pattern (Rust 1.96; prints the value on failure)</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>assert_eq!</code>, the types must implement <code>PartialEq</code> and <code>Debug</code>.</p>
+<h2 id="what-a-failure-looks-like">What a failure looks like<a class="anchor" href="#what-a-failure-looks-like" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">pub fn add(a: i32, b: i32) -&gt; i32 {
+    a + b
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ok() {
+        assert_eq!(add(2, 2), 4);
+    }
+
+    #[test]
+    fn bad() {
+        assert_eq!(add(2, 2), 5);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Test output</span></figcaption><pre><code class="language-none">running 2 tests
+test tests::bad ... FAILED
+test tests::ok ... ok
+
+failures:
+
+---- tests::bad stdout ----
+
+thread &#x27;tests::bad&#x27; (…) panicked at src/main.rs:16:9:
+assertion `left == right` failed
+  left: 4
+ right: 5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::bad
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<h2 id="running-and-filtering">Running and filtering<a class="anchor" href="#running-and-filtering" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">cargo test                      # all tests
+cargo test add                  # tests whose name contains &quot;add&quot;
+cargo test -- --no-capture      # show println! output from tests (old name: --nocapture)
+cargo test -- --test-threads=1  # no parallelism
+cargo test -- --ignored         # run the tests marked #[ignore]</code></pre></figure>
+<h2 id="integration-tests">Integration tests<a class="anchor" href="#integration-tests" aria-label="Link to section">#</a></h2>
+<p>Files in the <code>tests/</code> directory next to <code>src/</code> are separate crates that use only the library's <strong>public</strong> API:</p>
+<figure class="code"><figcaption><span class="file">text</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-none">my_lib/
+├── Cargo.toml
+├── src/lib.rs
+└── tests/
+    └── api.rs        ← use my_lib::add;  #[test] fn ...</code></pre></figure>
+<h2 id="doc-tests">Doc tests<a class="anchor" href="#doc-tests" aria-label="Link to section">#</a></h2>
+<p>Code in <code>```</code> blocks inside <code>///</code> doc comments is compiled and run as a test. The documentation cannot lie: if an example goes stale, the test fails.</p>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">/// Adds two numbers.
+///
+/// ```
+/// assert_eq!(mycrate::add(2, 3), 5);
+/// ```
+pub fn add(a: i32, b: i32) -&gt; i32 {
+    a + b
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Test output</span></figcaption><pre><code class="language-none">running 1 test
+test src/lib.rs - add (line 3) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<h2 id="clippy-and-rustfmt">clippy and rustfmt<a class="anchor" href="#clippy-and-rustfmt" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-bash">cargo clippy                    # the linter: hundreds of checks for common mistakes and style
+cargo clippy -- -D warnings     # treat warnings as errors (handy in CI)
+cargo fmt                       # format the code in the common style
+cargo fmt -- --check            # only check (for CI)</code></pre></figure>
+<p>A typical CI pipeline: <code>cargo fmt -- --check</code>, <code>cargo clippy -- -D warnings</code>, <code>cargo test</code>.</p>
+<aside class="callout embedded"><p class="callout-title">Testing firmware</p><p>Testing on an MCU is awkward, so hardware-independent logic (protocol parsing, filters, state machines) is moved into a <code>#![no_std]</code> crate and tested on a PC with plain <code>cargo test</code>. For integration tests on real hardware there is <code>defmt-test</code>, run through <code>probe-rs</code>. Drivers built on <code>embedded-hal</code> are tested against mocks (<code>embedded-hal-mock</code>).</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../modules/crates.html"><small>← Previous</small>Crates and Cargo.toml</a><a class="next" href="../memory/index.html"><small>Next →</small>Chapter 10. Smart pointers and unsafe</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#unit-tests">Unit tests</a></li><li><a href="#what-a-failure-looks-like">What a failure looks like</a></li><li><a href="#running-and-filtering">Running and filtering</a></li><li><a href="#integration-tests">Integration tests</a></li><li><a href="#doc-tests">Doc tests</a></li><li><a href="#clippy-and-rustfmt">clippy and rustfmt</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../modules/testing.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

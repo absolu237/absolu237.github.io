@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Channels — Rust Language Reference</title>
+<meta name="description" content="Message passing between threads with std::sync::mpsc: channel, send and recv, multiple senders, sync_channel and non-blocking methods.">
+<link rel="alternate" hreflang="ru" href="../../concurrency/channels.html">
+<link rel="alternate" hreflang="en" href="../concurrency/channels.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html" aria-current="page">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../concurrency/index.html">Concurrency</a><span>/</span>Channels</nav>
+<h1>Channels</h1>
+<p class="post-meta">≈ 3 min read</p><p class="lead">Go's motto: "Do not communicate by sharing memory; instead, share memory by communicating." In Rust this is provided by the <code>std::sync::mpsc</code> module: <strong>m</strong>ultiple <strong>p</strong>roducer, <strong>s</strong>ingle <strong>c</strong>onsumer, meaning many senders and one receiver.</p>
+<figure class="diagram"><img src="../images/threads-channel.svg" alt="Three sender threads write into a shared queue, and the main thread reads from it" loading="lazy"><figcaption>An mpsc channel: many tx, one rx</figcaption></figure>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let mut handles = Vec::new();
+
+    for id in 1..=3 {
+        let tx = tx.clone();                    // each thread gets its own sender
+        handles.push(thread::spawn(move || {
+            for k in 0..2 {
+                tx.send((id, k)).unwrap();
+            }
+        }));
+    }
+    drop(tx);                                   // close our own sender
+
+    for h in handles {
+        h.join().unwrap();
+    }
+
+    let mut got: Vec&lt;(i32, i32)&gt; = rx.iter().collect();   // ends once every tx is dropped
+    got.sort();                                 // the arrival order is unspecified
+    println!(&quot;{got:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[(1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]</code></pre></figure>
+<p>Iterating over <code>rx</code> ends when <strong>all</strong> senders have been dropped. A forgotten extra <code>tx</code> in the main thread is a common cause of hangs, which is why <code>drop(tx)</code> is there above.</p>
+<h2 id="values-are-moved">Values are moved<a class="anchor" href="#values-are-moved" aria-label="Link to section">#</a></h2>
+<p><code>send</code> takes ownership of the value being sent. This prevents two threads from accessing the data at the same time:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || {
+        let s = String::from(&quot;hello&quot;);
+        tx.send(s).unwrap();
+        println!(&quot;{s}&quot;);
+    });
+    println!(&quot;{}&quot;, rx.recv().unwrap());
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0382]: borrow of moved value: `s`
+ --&gt; src/main.rs:9:20
+  |
+7 |         let s = String::from(&quot;hello&quot;);
+  |             - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+8 |         tx.send(s).unwrap();
+  |                 - value moved here
+9 |         println!(&quot;{s}&quot;);
+  |                    ^ value borrowed here after move
+
+For more information about this error, try `rustc --explain E0382`.</code></pre></figure>
+<h2 id="ways-to-receive">Ways to receive<a class="anchor" href="#ways-to-receive" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recv()</code></td>
+<td>blocks until a message arrives; <code>Err</code> if all senders are closed</td>
+</tr>
+<tr>
+<td><code>try_recv()</code></td>
+<td>does not block: <code>Err(Empty)</code> or <code>Err(Disconnected)</code></td>
+</tr>
+<tr>
+<td><code>recv_timeout(d)</code></td>
+<td>waits no longer than <code>d</code></td>
+</tr>
+<tr>
+<td><code>rx.iter()</code> / <code>for x in rx</code></td>
+<td>a blocking iterator until the channel closes</td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::mpsc::{self, TryRecvError};
+use std::time::Duration;
+
+fn main() {
+    let (tx, rx) = mpsc::channel::&lt;u8&gt;();
+    println!(&quot;{:?}&quot;, rx.try_recv());
+    tx.send(1).unwrap();
+    println!(&quot;{:?}&quot;, rx.try_recv());
+    println!(&quot;{:?}&quot;, rx.recv_timeout(Duration::from_millis(10)));
+    drop(tx);
+    println!(&quot;{}&quot;, rx.try_recv() == Err(TryRecvError::Disconnected));
+    println!(&quot;{:?}&quot;, rx.recv());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Err(Empty)
+Ok(1)
+Err(Timeout)
+true
+Err(RecvError)</code></pre></figure>
+<h2 id="a-bounded-channel">A bounded channel<a class="anchor" href="#a-bounded-channel" aria-label="Link to section">#</a></h2>
+<p><code>channel()</code> is unbounded: a fast sender can exhaust memory. <code>sync_channel(n)</code> creates a channel with a buffer for <code>n</code> messages: when it is full, <code>send</code> blocks and <code>try_send</code> returns an error.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+
+fn main() {
+    let (tx, rx) = mpsc::sync_channel::&lt;i32&gt;(2);
+    println!(&quot;{:?} {:?} {:?}&quot;, tx.try_send(1), tx.try_send(2), tx.try_send(3));
+    println!(&quot;{:?}&quot;, rx.recv());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Ok(()) Ok(()) Err(TrySendError::Full(..))
+Ok(1)</code></pre></figure>
+<p>This <strong>backpressure</strong> is needed when the producer is faster than the consumer.</p>
+<aside class="callout embedded"><p class="callout-title">Queues between an interrupt and main</p><p>The MCU counterpart of a channel is a <strong>lock-free single-producer, single-consumer queue</strong>: the <code>heapless::spsc::Queue&lt;T, N&gt;</code> crate type, with the capacity in the type. The interrupt handler pushes data (for example, received UART bytes) and the main loop pops it, with no locks and no heap. For communication between Embassy tasks there is <code>embassy_sync::channel::Channel</code>.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../concurrency/threads.html"><small>← Previous</small>Threads</a><a class="next" href="../concurrency/mutex-arc.html"><small>Next →</small>Mutex, Arc, Send and Sync</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#values-are-moved">Values are moved</a></li><li><a href="#ways-to-receive">Ways to receive</a></li><li><a href="#a-bounded-channel">A bounded channel</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../concurrency/channels.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

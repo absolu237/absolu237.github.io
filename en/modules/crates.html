@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Crates and Cargo.toml — Rust Language Reference</title>
+<meta name="description" content="Packages and crates, the sections of Cargo.toml, dependencies and versions, features, workspaces and popular crates of the Rust ecosystem.">
+<link rel="alternate" hreflang="ru" href="../../modules/crates.html">
+<link rel="alternate" hreflang="en" href="../modules/crates.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html" aria-current="page">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../modules/index.html">Modules, crates and tests</a><span>/</span>Crates and Cargo.toml</nav>
+<h1>Crates and Cargo.toml</h1>
+<p class="post-meta">≈ 3 min read</p><p class="lead">A <strong>crate</strong> is a unit of compilation: a binary crate (with <code>main</code>) or a library crate. A <strong>package</strong> is one or more crates with a shared <code>Cargo.toml</code>. Published crates live in the <a href="https://crates.io/">crates.io</a> registry, and their documentation is on <a href="https://docs.rs/">docs.rs</a>.</p>
+<h2 id="the-cargo-toml-manifest">The Cargo.toml manifest<a class="anchor" href="#the-cargo-toml-manifest" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">Cargo.toml</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-toml">[package]
+name = &quot;sensor-logger&quot;
+version = &quot;0.2.0&quot;
+edition = &quot;2024&quot;
+description = &quot;Reads a sensor and writes a log&quot;
+license = &quot;MIT&quot;
+
+[dependencies]
+serde = { version = &quot;1.0&quot;, features = [&quot;derive&quot;] }   # with a feature enabled
+rand = &quot;0.10&quot;                                        # a plain dependency
+
+[dev-dependencies]
+pretty_assertions = &quot;1&quot;                              # only for tests and examples
+
+[features]
+default = []
+verbose = []                                         # our own feature
+
+[profile.release]
+opt-level = 3
+lto = true</code></pre></figure>
+<p>The convenient way to add dependencies is <code>cargo add serde --features derive</code>. After a change, <code>cargo build</code> downloads the crates, builds them and records the exact versions in <code>Cargo.lock</code>.</p>
+<h2 id="versions">Versions<a class="anchor" href="#versions" aria-label="Link to section">#</a></h2>
+<p>Versions follow <a href="https://semver.org/">semver</a> (<code>major.minor.patch</code>). By default, <code>"1.2.3"</code> means "compatible with 1.2.3":</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"1.2.3"</code> or <code>"^1.2.3"</code></td>
+<td><code>&gt;=1.2.3, &lt;2.0.0</code></td>
+</tr>
+<tr>
+<td><code>"0.3.1"</code></td>
+<td><code>&gt;=0.3.1, &lt;0.4.0</code> (for <code>0.x</code> the minor version counts as breaking)</td>
+</tr>
+<tr>
+<td><code>"~1.2.3"</code></td>
+<td><code>&gt;=1.2.3, &lt;1.3.0</code></td>
+</tr>
+<tr>
+<td><code>"=1.2.3"</code></td>
+<td>exactly this version</td>
+</tr>
+<tr>
+<td><code>"*"</code></td>
+<td>any (not recommended)</td>
+</tr>
+</tbody>
+</table>
+<p><code>Cargo.lock</code> pins exact versions. <code>cargo new</code> now suggests keeping it in the repository for every kind of package; Cargo no longer gives the old advice "libraries should not commit it", and the decision is up to the project (<a href="https://doc.rust-lang.org/cargo/faq.html#why-have-cargolock-in-version-control">Cargo FAQ</a>). <code>cargo update</code> updates dependencies within the allowed ranges.</p>
+<h2 id="features">Features<a class="anchor" href="#features" aria-label="Link to section">#</a></h2>
+<p>A <strong>feature</strong> is a switch for optional crate functionality. In code it is checked with conditional compilation:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    #[cfg(feature = &quot;verbose&quot;)]
+    println!(&quot;verbose mode&quot;);
+
+    #[cfg(not(feature = &quot;verbose&quot;))]
+    println!(&quot;normal mode&quot;);
+
+    if cfg!(debug_assertions) {
+        println!(&quot;debug build&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">normal mode
+debug build</code></pre></figure>
+<p>Enable a feature with <code>cargo run --features verbose</code>. Features are additive: their union across the whole dependency tree must not break the code.</p>
+<h2 id="workspaces">Workspaces<a class="anchor" href="#workspaces" aria-label="Link to section">#</a></h2>
+<p>If a project consists of several packages (for example, a library, an application and firmware), they are combined into a <strong>workspace</strong> with a shared <code>Cargo.lock</code> and <code>target/</code> directory:</p>
+<figure class="code"><figcaption><span class="file">Cargo.toml</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-toml">[workspace]
+members = [&quot;core&quot;, &quot;app&quot;, &quot;firmware&quot;]
+resolver = &quot;3&quot;   # set explicitly in a virtual workspace; &quot;3&quot; is the 2024 edition resolver</code></pre></figure>
+<h2 id="popular-crates">Popular crates<a class="anchor" href="#popular-crates" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Crates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>serialization</td>
+<td><code>serde</code>, <code>serde_json</code></td>
+</tr>
+<tr>
+<td>command-line arguments</td>
+<td><code>clap</code></td>
+</tr>
+<tr>
+<td>random numbers</td>
+<td><code>rand</code></td>
+</tr>
+<tr>
+<td>regular expressions</td>
+<td><code>regex</code></td>
+</tr>
+<tr>
+<td>errors</td>
+<td><code>thiserror</code>, <code>anyhow</code></td>
+</tr>
+<tr>
+<td>async</td>
+<td><code>tokio</code>, <code>smol</code></td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td><code>reqwest</code> (client), <code>axum</code> (server)</td>
+</tr>
+<tr>
+<td>logging</td>
+<td><code>log</code>, <code>tracing</code></td>
+</tr>
+<tr>
+<td>embedded</td>
+<td><code>embedded-hal</code>, <code>cortex-m</code>, <code>heapless</code>, <code>defmt</code>, <code>rtic</code>, <code>embassy</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note"><p class="callout-title">Vet your dependencies</p><p>Every dependency is someone else's code in your build. Check the download count, the date of the last release and the licence on crates.io; the <code>cargo audit</code> and <code>cargo deny</code> tools check dependencies for known vulnerabilities.</p></aside>
+<aside class="callout embedded"><p class="callout-title">no_std crates</p><p>Crates for MCUs usually carry the <code>no-std</code> category in their manifest. If a crate pulls in <code>std</code> by default, it often supports <code>default-features = false</code> plus an <code>alloc</code> feature. Example: <code>serde = { version = "1.0", default-features = false, features = ["derive"] }</code>.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../modules/modules.html"><small>← Previous</small>Modules and visibility</a><a class="next" href="../modules/testing.html"><small>Next →</small>Tests, clippy and rustfmt</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-cargo-toml-manifest">The Cargo.toml manifest</a></li><li><a href="#versions">Versions</a></li><li><a href="#features">Features</a></li><li><a href="#workspaces">Workspaces</a></li><li><a href="#popular-crates">Popular crates</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../modules/crates.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

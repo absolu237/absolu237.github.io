@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Vec, the growable array — Rust Language Reference</title>
+<meta name="description" content="Vec&lt;T&gt;: creating it, adding and removing elements, safe access, sorting, capacity and drain.">
+<link rel="alternate" hreflang="ru" href="../../collections/vec.html">
+<link rel="alternate" hreflang="en" href="../collections/vec.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html" aria-current="page">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../collections/index.html">Collections and strings</a><span>/</span>Vec, the growable array</nav>
+<h1>Vec, the growable array</h1>
+<p class="post-meta">≈ 3 min read</p><p class="lead"><code>Vec&lt;T&gt;</code> is a growable array of elements of one type. The data lives on the heap in one contiguous block; the stack holds a pointer, the length and the capacity (as with <code>String</code>). A vector <strong>owns</strong> its elements: when it is dropped, so are they.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut v = Vec::new();
+    v.push(3);
+    v.push(1);
+    v.push(2);
+    let w = vec![10, 20, 30];          // the vec! macro
+    println!(&quot;{v:?} {w:?} len={}&quot;, v.len());
+
+    println!(&quot;{:?} {:?}&quot;, v.get(1), v.get(10));   // safe access: Option
+
+    v.sort();
+    v.insert(0, 100);
+    let last = v.pop();
+    println!(&quot;{v:?} {last:?}&quot;);
+
+    v.extend([7, 7, 8]);
+    v.dedup();                          // removes consecutive duplicates
+    v.retain(|&amp;x| x != 100);            // keeps the matching elements
+    println!(&quot;{v:?}&quot;);
+
+    let drained: Vec&lt;i32&gt; = v.drain(..2).collect();   // take out the first two
+    println!(&quot;{drained:?} {v:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[3, 1, 2] [10, 20, 30] len=3
+Some(1) None
+[100, 1, 2] Some(3)
+[1, 2, 7, 8]
+[1, 2] [7, 8]</code></pre></figure>
+<h2 id="indexing-and-get">Indexing and get<a class="anchor" href="#indexing-and-get" aria-label="Link to section">#</a></h2>
+<p><code>v[i]</code> panics when out of bounds, while <code>v.get(i)</code> returns <code>Option&lt;&amp;T&gt;</code>. Use <code>get</code> when the index may be invalid (for example, when it comes from input), and <code>v[i]</code> when that is logically impossible.</p>
+<p>While a reference to an element exists, the vector cannot be modified: <code>push</code> may move the whole block in memory. The compiler rejects such code (error <code>E0502</code> is shown on the <a href="../ownership/borrowing.html">borrowing page</a>).</p>
+<h2 id="sorting-and-searching">Sorting and searching<a class="anchor" href="#sorting-and-searching" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut f = vec![2.5, -1.0, 9.75];
+    f.sort_by(f64::total_cmp);     // f64 cannot use sort() (no Ord); total_cmp gives a total order
+    println!(&quot;{f:?}&quot;);
+
+    let mut words = vec![&quot;pear&quot;, &quot;fig&quot;, &quot;banana&quot;];
+    words.sort_by_key(|w| w.len());
+    println!(&quot;{words:?}&quot;);
+
+    let pos = words.binary_search_by_key(&amp;4, |w| w.len());   // the vector must be sorted
+    println!(&quot;{pos:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[-1.0, 2.5, 9.75]
+[&quot;fig&quot;, &quot;pear&quot;, &quot;banana&quot;]
+Ok(1)</code></pre></figure>
+<h2 id="capacity">Capacity<a class="anchor" href="#capacity" aria-label="Link to section">#</a></h2>
+<p>When space runs out, the vector allocates a larger block and moves the elements over (so <code>push</code> costs amortized O(1)). If the number of elements is known, set the capacity up front:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut v: Vec&lt;u32&gt; = Vec::with_capacity(4);
+    println!(&quot;{} {}&quot;, v.len(), v.capacity());
+    for i in 0..5 {
+        v.push(i);
+    }
+    println!(&quot;{} {}&quot;, v.len(), v.capacity() &gt;= 5);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">0 4
+5 true</code></pre></figure>
+<h2 id="useful-methods">Useful methods<a class="anchor" href="#useful-methods" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push</code>, <code>pop</code></td>
+<td>append to the end / take from the end</td>
+</tr>
+<tr>
+<td><code>insert(i, x)</code>, <code>remove(i)</code></td>
+<td>insert and remove by index (shifting elements)</td>
+</tr>
+<tr>
+<td><code>swap_remove(i)</code></td>
+<td>fast removal that does not preserve order</td>
+</tr>
+<tr>
+<td><code>extend</code>, <code>append</code></td>
+<td>add elements / move them from another vector</td>
+</tr>
+<tr>
+<td><code>truncate</code>, <code>clear</code></td>
+<td>shorten / empty</td>
+</tr>
+<tr>
+<td><code>retain</code>, <code>dedup</code></td>
+<td>filter in place / remove duplicates</td>
+</tr>
+<tr>
+<td><code>pop_if(f)</code> (1.86), <code>extract_if(.., f)</code> (1.87)</td>
+<td>pop the last element if it matches / take matching elements out through an iterator</td>
+</tr>
+<tr>
+<td><code>contains</code>, <code>iter().position</code></td>
+<td>searching</td>
+</tr>
+<tr>
+<td><code>first</code>, <code>last</code>, <code>split_at</code></td>
+<td>access to the ends and parts</td>
+</tr>
+<tr>
+<td><code>as_slice</code>, <code>&amp;v[..]</code></td>
+<td>get a slice</td>
+</tr>
+</tbody>
+</table>
+<p>A vector coerces to a slice <code>&amp;[T]</code>, so functions take <code>&amp;[T]</code> rather than <code>&amp;Vec&lt;T&gt;</code>; see <a href="../ownership/slices.html">Slices</a>.</p>
+<aside class="callout embedded"><p class="callout-title">Vec without a heap</p><p><code>Vec</code> needs an allocator, and microcontrollers often have none. The options: a fixed-size array plus a slice; the <code>heapless</code> crate with <code>heapless::Vec&lt;T, N&gt;</code> (the capacity is in the type, and <code>push</code> returns a <code>Result</code> instead of growing); or an allocator via <code>embedded-alloc</code> and the <code>alloc</code> crate, if there is enough memory and heap unpredictability is acceptable.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../collections/index.html"><small>← Previous</small>Chapter 8. Collections and strings</a><a class="next" href="../collections/strings.html"><small>Next →</small>Strings: String and &amp;str</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#indexing-and-get">Indexing and get</a></li><li><a href="#sorting-and-searching">Sorting and searching</a></li><li><a href="#capacity">Capacity</a></li><li><a href="#useful-methods">Useful methods</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../collections/vec.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>About — Rust Language Reference</title>
+<meta name="description" content="What this Rust reference is about, how it is built and why it is used for the CDN lab.">
+<link rel="alternate" hreflang="ru" href="../../about/index.html">
+<link rel="alternate" hreflang="en" href="../about/index.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html" aria-current="page">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span>About</nav>
+<h1>About</h1>
+<p class="lead">This is a Rust language reference for learning. The original is in Russian at the site root; this English version lives in the <code>en/</code> folder with mirrored paths, and the round RU/EN button in the bottom-right corner switches between them. The site is static: plain HTML pages, one stylesheet and a little JavaScript for the menu and search. It is published on GitHub Pages and serves as the origin server for the CDN labs (Cloudflare).</p>
+<h2 id="what-is-here">What is here<a class="anchor" href="#what-is-here" aria-label="Link to section">#</a></h2>
+<ul>
+<li>13 chapters: installation, basics, ownership and borrowing, structs and enums, errors, traits, iterators, collections, modules and tests, smart pointers, concurrency, Rust for embedded and the standard library.</li>
+<li>An <a href="../examples/index.html">examples</a> page with programs to download.</li>
+<li><a href="../faq.html">FAQ and glossary</a>, a <a href="../blog/index.html">blog</a> and a <a href="../changelog.html">changelog</a>.</li>
+</ul>
+<h2 id="how-the-site-is-built">How the site is built<a class="anchor" href="#how-the-site-is-built" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Why it matters for the CDN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML pages</td>
+<td><code>*.html</code> in every folder</td>
+<td>many similar pages with highlighted code: a case for the cache hit ratio</td>
+</tr>
+<tr>
+<td>Stylesheet</td>
+<td><code>style.css</code> (shared by both languages)</td>
+<td>a static file; in lab 2.2 the background colour is changed and the cache is purged</td>
+</tr>
+<tr>
+<td>Banner</td>
+<td><code>image.jpg</code>, <code>en/image.jpg</code></td>
+<td>an image for checking <code>Remote Address</code> and caching</td>
+</tr>
+<tr>
+<td>Fonts</td>
+<td><code>assets/fonts/*.woff2</code></td>
+<td>long TTL</td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td><code>assets/js/*.js</code></td>
+<td>Prism highlighting, menu, search and the language switch</td>
+</tr>
+<tr>
+<td>Diagrams</td>
+<td><code>images/*.svg</code>, <code>en/images/*.svg</code></td>
+<td>SVG is a separate content type</td>
+</tr>
+<tr>
+<td>Downloadable files</td>
+<td><code>examples/code/*.rs</code>, <code>search-index.json</code></td>
+<td>text and JSON with different MIME types</td>
+</tr>
+<tr>
+<td>English version</td>
+<td><code>en/…</code> (mirrored paths)</td>
+<td>a second set of pages for comparing caching</td>
+</tr>
+</tbody>
+</table>
+<p>All paths in the pages are relative, so the site works both at the domain root and in a subfolder. The exception is <code>404.html</code>: GitHub Pages serves it for any missing address, so its links are absolute, from the root. The 404 page is bilingual.</p>
+<h2 id="technical-details">Technical details<a class="anchor" href="#technical-details" aria-label="Link to section">#</a></h2>
+<ul>
+<li>Code highlighting: <a href="https://prismjs.com/">Prism</a> 1.30 (MIT), bundled locally with Rust, TOML, Bash and JSON.</li>
+<li>The IBM Plex Sans, Unbounded and JetBrains Mono fonts (SIL OFL 1.1) are in <code>assets/fonts/</code>.</li>
+<li>The diagrams and the banner were drawn by hand as SVG; <code>image.jpg</code> was rendered from such a drawing. The banner has no text, so the English copy is identical.</li>
+<li>The examples are checked with <code>rustc 1.100.1</code> in the 2021 and 2024 editions. In the English version, the comments and strings in the examples are translated and the programs were rebuilt, so the output is again from a real run.</li>
+<li><strong>Checked against Rust 1.100 and the documentation as of 2 December 2026</strong>: The Rust Book, the Rust Reference, the <code>std</code> documentation, the Edition Guide, the Cargo Book, the rustup documentation, the Embedded Rust Book and embedded-hal 1.0 on docs.rs. The list of corrections is in the <a href="../changelog.html">changelog</a>.</li>
+</ul>
+</article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-is-here">What is here</a></li><li><a href="#how-the-site-is-built">How the site is built</a></li><li><a href="#technical-details">Technical details</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../about/index.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

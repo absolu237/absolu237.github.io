@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Changelog — Rust Language Reference</title>
+<meta name="description" content="The change log of the Rust Language Reference site.">
+<link rel="alternate" hreflang="ru" href="../changelog.html">
+<link rel="alternate" hreflang="en" href="changelog.html">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="getting-started/index.html">Start</a><a href="ownership/index.html">Ownership</a><a href="embedded/index.html">Embedded</a><a href="examples/index.html">Examples</a><a href="faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="getting-started/index.html">Chapter overview</a></li>
+<li><a href="getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="getting-started/install.html">Installing with rustup</a></li>
+<li><a href="getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="basics/index.html">Chapter overview</a></li>
+<li><a href="basics/variables.html">Variables and mutability</a></li>
+<li><a href="basics/types.html">Data types</a></li>
+<li><a href="basics/functions.html">Functions and expressions</a></li>
+<li><a href="basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="ownership/index.html">Chapter overview</a></li>
+<li><a href="ownership/ownership.html">Ownership</a></li>
+<li><a href="ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="ownership/slices.html">Slices</a></li>
+<li><a href="ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="data/index.html">Chapter overview</a></li>
+<li><a href="data/structs.html">Structs</a></li>
+<li><a href="data/enums.html">Enums</a></li>
+<li><a href="data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="errors/index.html">Chapter overview</a></li>
+<li><a href="errors/option.html">Option for values that may be absent</a></li>
+<li><a href="errors/result.html">Result and the ? operator</a></li>
+<li><a href="errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="generics/index.html">Chapter overview</a></li>
+<li><a href="generics/generics.html">Generics</a></li>
+<li><a href="generics/traits.html">Traits</a></li>
+<li><a href="generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="functional/index.html">Chapter overview</a></li>
+<li><a href="functional/closures.html">Closures</a></li>
+<li><a href="functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="collections/index.html">Chapter overview</a></li>
+<li><a href="collections/vec.html">Vec, the growable array</a></li>
+<li><a href="collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="modules/index.html">Chapter overview</a></li>
+<li><a href="modules/modules.html">Modules and visibility</a></li>
+<li><a href="modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="memory/index.html">Chapter overview</a></li>
+<li><a href="memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="concurrency/index.html">Chapter overview</a></li>
+<li><a href="concurrency/threads.html">Threads</a></li>
+<li><a href="concurrency/channels.html">Channels</a></li>
+<li><a href="concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="embedded/index.html">Chapter overview</a></li>
+<li><a href="embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="library/index.html">Chapter overview</a></li>
+<li><a href="library/fmt.html">Formatted output</a></li>
+<li><a href="library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="examples/index.html">Example programs</a>
+<a href="faq.html">FAQ and glossary</a>
+<a href="about/index.html">About</a>
+<a href="blog/index.html">Blog</a>
+<a href="changelog.html" aria-current="page">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Home</a><span>/</span>Changelog</nav>
+<h1>Changelog</h1>
+<h2 id="2026-12-02-version-1-3">2026-12-02: version 1.3<a class="anchor" href="#2026-12-02-version-1-3" aria-label="Link to section">#</a></h2>
+<ul>
+<li>An English version of the site in the <code>en/</code> folder with the same paths: all chapters, examples, FAQ, blog, SVG diagrams and a separate search index, <code>en/search-index.json</code>. The comments and strings in the examples are translated, the examples were rebuilt with <code>rustc 1.100.1</code>, and the output comes from a real run.</li>
+<li>A language switch: a small round RU/EN button in the bottom-right corner. It opens the same page in the other language and remembers the choice (without automatic redirects). On phones the button slides away while you scroll down so it does not cover the text.</li>
+<li>The 404 page is now bilingual; every page's <code>&lt;head&gt;</code> has <code>rel="alternate" hreflang</code> links.</li>
+<li>In the Russian version, the lifetimes section is now called «Время жизни», and the term is used in the singular throughout.</li>
+</ul>
+<h2 id="2026-12-02-version-1-2">2026-12-02: version 1.2<a class="anchor" href="#2026-12-02-version-1-2" aria-label="Link to section">#</a></h2>
+<p>Checked against Rust 1.100.1 and the official documentation (checked against Rust 1.100 and the documentation as of 2 December 2026).</p>
+<ul>
+<li>All 164 examples were rebuilt with <code>rustc 1.100.1</code>, and the outputs and error messages were updated: panic messages now include the thread ID (Rust 1.91), E0038 says "not dyn compatible", and the <code>RefCell</code> and string slice panic texts changed.</li>
+<li>Corrected inaccuracies: memory leaks are possible in safe code too; an owner is not always a variable; UB is only possible through <code>unsafe</code> code; the <code>Cargo.lock</code> advice; the second elision rule; the dyn compatibility conditions; the PAC syntax (<code>odr()</code>); <code>Peripherals::take()</code> is safe; the size of <code>Box&lt;dyn Trait&gt;</code>; Send for <code>Cell</code>/<code>RefCell</code>.</li>
+<li>Updated versions and commands: <code>defmt = "1"</code>, <code>rand = "0.10"</code>, <code>edition = "2024"</code> in the example manifests, <code>resolver = "3"</code>, <code>--no-capture</code>, <code>async-std</code> replaced with <code>smol</code>, <code>-Tdefmt.x</code>, installing probe-rs.</li>
+<li>Added short notes on features stabilized after 1.85: let chains (1.88), <code>if let</code> guards (1.95), trait upcasting (1.86), the <code>!</code> type (1.100), <code>get_disjoint_mut</code>, <code>pop_if</code>, <code>extract_if</code>, <code>as_chunks</code>, <code>array_windows</code>, <code>assert_matches!</code>, <code>RwLockWriteGuard::downgrade</code>, atomic <code>update</code>, <code>File::lock</code>, <code>fmt::from_fn</code> and the <code>mismatched_lifetime_syntaxes</code> lint.</li>
+<li>A new "✓ compiles (2024)" badge for code that is valid only in the 2024 edition.</li>
+</ul>
+<h2 id="2026-12-02-version-1-1">2026-12-02: version 1.1<a class="anchor" href="#2026-12-02-version-1-1" aria-label="Link to section">#</a></h2>
+<ul>
+<li>The site was renamed (in Russian, «Справочник по языку Rust»).</li>
+<li>A more restrained palette: a muted copper accent instead of bright orange. An archived copy of the v1 styling is kept in <code>archive/</code>.</li>
+</ul>
+<h2 id="2026-12-02-version-1-0">2026-12-02: version 1.0<a class="anchor" href="#2026-12-02-version-1-0" aria-label="Link to section">#</a></h2>
+<ul>
+<li>First publication: 13 chapters of the Rust reference, an examples page, an FAQ with a glossary and a 404 page.</li>
+<li>A dark theme, local fonts (IBM Plex Sans, Unbounded, JetBrains Mono) and local Prism highlighting for Rust, TOML and Bash. No external resources.</li>
+<li>All code examples checked with <code>rustc 1.85.1</code> in the 2021 and 2024 editions; program output and error messages come from a real run.</li>
+<li>Structure for the lab: <code>index.html</code>, <code>style.css</code>, <code>image.jpg</code>, the <code>about/</code> and <code>blog/</code> folders, and the CSS version archive in <code>archive/</code>.</li>
+<li>Client-side search over <code>search-index.json</code>.</li>
+</ul>
+</article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#2026-12-02-version-1-3">2026-12-02: version 1.3</a></li><li><a href="#2026-12-02-version-1-2">2026-12-02: version 1.2</a></li><li><a href="#2026-12-02-version-1-1">2026-12-02: version 1.1</a></li><li><a href="#2026-12-02-version-1-0">2026-12-02: version 1.0</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="about/index.html">About</a> · <a href="faq.html">FAQ</a> · <a href="changelog.html">Changelog</a> · <a href="archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../changelog.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

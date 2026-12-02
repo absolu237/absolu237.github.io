@@ -285,3 +285,29 @@ dl.glossary dd { margin: .2rem 0 0 0; color: #d8cfc5; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media print { .topbar, .sidebar, .toc, .pager, .menu-btn { display: none; } body { background: #fff; color: #000; } .layout { display: block; } }
 .err404 .code,.err404 pre{text-align:left}
+
+/* ---------- переключатель языка RU/EN: маленький круг в правом нижнем углу ---------- */
+.lang-switch { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; perspective: 300px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--accent-2); text-decoration: none;
+  font: 600 .74rem/1 var(--mono); letter-spacing: .04em; box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  opacity: 0; transform: translateY(10px) scale(.85); transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1), border-color .2s, background .2s; }
+.lang-switch.ready, html:not(.js) .lang-switch { opacity: 1; transform: none; }
+.lang-switch:hover { border-color: var(--accent); background: #2c2823; text-decoration: none; }
+.lang-switch:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.ls-ring { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid transparent;
+  border-top-color: var(--accent); border-right-color: rgba(196, 138, 90, .35); opacity: .55; animation: ls-spin 9s linear infinite; pointer-events: none; }
+.lang-switch:hover .ls-ring, .lang-switch:focus-visible .ls-ring { opacity: .9; animation-duration: 2.4s; }
+.lang-switch.hint .ls-ring { animation: ls-spin 9s linear infinite, ls-pulse 2.2s ease-in-out 3; }
+.ls-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.ls-face { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 50%; }
+.ls-back { transform: rotateY(180deg); color: var(--accent); }
+.lang-switch:hover .ls-flip, .lang-switch:focus-visible .ls-flip, .lang-switch.flipped .ls-flip { transform: rotateY(180deg); }
+@keyframes ls-spin { to { transform: rotate(360deg); } }
+@keyframes ls-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(196, 138, 90, 0); } 50% { box-shadow: 0 0 0 6px rgba(196, 138, 90, .18); } }
+@media (max-width: 880px) { .lang-switch { width: 2.5rem; height: 2.5rem; right: .75rem; bottom: .75rem; opacity: .92; } }
+.lang-switch.ready.away { opacity: 0; transform: translateY(150%) scale(.85); pointer-events: none; }
+.footer { padding-bottom: 4.2rem; }
+@media (prefers-reduced-motion: reduce) { .ls-ring { animation: none !important; } .ls-flip { transition: none; } .lang-switch { transition: none; transform: none; opacity: 1; } }
+@media print { .lang-switch { display: none; } }
+.err404-en { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }

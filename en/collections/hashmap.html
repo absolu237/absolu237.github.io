@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>HashMap and other collections — Rust Language Reference</title>
+<meta name="description" content="HashMap and the entry API, HashSet, BTreeMap, VecDeque, BinaryHeap, and choosing the right standard library collection.">
+<link rel="alternate" hreflang="ru" href="../../collections/hashmap.html">
+<link rel="alternate" hreflang="en" href="../collections/hashmap.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html" aria-current="page">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../collections/index.html">Collections and strings</a><span>/</span>HashMap and other collections</nav>
+<h1>HashMap and other collections</h1>
+<p class="post-meta">≈ 3 min read</p><p class="lead"><code>HashMap&lt;K, V&gt;</code> stores key-value pairs with O(1) average lookup. Any type with <code>Eq</code> and <code>Hash</code> can be a key. Keys and values are <strong>moved</strong> into the map, so the map owns them.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let text = &quot;one two one three two one&quot;;
+    let mut counts: HashMap&lt;&amp;str, u32&gt; = HashMap::new();
+    for word in text.split_whitespace() {
+        *counts.entry(word).or_insert(0) += 1;     // the counting idiom
+    }
+    let mut items: Vec&lt;_&gt; = counts.iter().collect();
+    items.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
+    println!(&quot;{items:?}&quot;);
+
+    let mut scores = HashMap::new();
+    scores.insert(&quot;anna&quot;, 10);
+    scores.insert(&quot;boris&quot;, 7);
+    println!(&quot;{:?} {:?}&quot;, scores.get(&quot;anna&quot;), scores.get(&quot;vera&quot;));
+
+    scores.entry(&quot;vera&quot;).or_insert(5);                 // insert if absent
+    scores.entry(&quot;anna&quot;).and_modify(|s| *s += 1).or_insert(0);
+    println!(&quot;{}&quot;, scores[&quot;anna&quot;]);
+
+    if let Some(old) = scores.insert(&quot;boris&quot;, 8) {     // insert returns the previous value
+        println!(&quot;was {old}&quot;);
+    }
+    println!(&quot;{}&quot;, scores.contains_key(&quot;vera&quot;));
+    scores.remove(&quot;vera&quot;);
+    println!(&quot;{}&quot;, scores.len());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[(&quot;one&quot;, 3), (&quot;two&quot;, 2), (&quot;three&quot;, 1)]
+Some(10) None
+11
+was 7
+true
+2</code></pre></figure>
+<p><strong>The iteration order of a <code>HashMap</code> is unspecified</strong> and may change from run to run: the default hasher uses a random seed (a defence against hash-flooding attacks). If you need an order, use <code>BTreeMap</code> or sort before printing, as above.</p>
+<p>The <code>entry</code> method returns an "entry": a slot in the map that may be occupied or vacant. The <code>or_insert</code>, <code>or_insert_with</code>, <code>or_default</code> and <code>and_modify</code> methods let you look up and insert with a <strong>single</strong> key lookup.</p>
+<h2 id="an-overview-of-the-collections">An overview of the collections<a class="anchor" href="#an-overview-of-the-collections" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Structure</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vec&lt;T&gt;</code></td>
+<td>growable array</td>
+<td>the default for sequences</td>
+</tr>
+<tr>
+<td><code>VecDeque&lt;T&gt;</code></td>
+<td>ring buffer</td>
+<td>a queue with both ends</td>
+</tr>
+<tr>
+<td><code>HashMap&lt;K, V&gt;</code></td>
+<td>hash table</td>
+<td>dictionaries, counting, caches</td>
+</tr>
+<tr>
+<td><code>HashSet&lt;T&gt;</code></td>
+<td>hash-table set</td>
+<td>unique values, intersections</td>
+</tr>
+<tr>
+<td><code>BTreeMap&lt;K, V&gt;</code></td>
+<td>ordered tree</td>
+<td>sorted iteration, ranges</td>
+</tr>
+<tr>
+<td><code>BTreeSet&lt;T&gt;</code></td>
+<td>ordered set</td>
+<td>the same for sets</td>
+</tr>
+<tr>
+<td><code>BinaryHeap&lt;T&gt;</code></td>
+<td>binary heap</td>
+<td>a priority queue (largest first)</td>
+</tr>
+<tr>
+<td><code>LinkedList&lt;T&gt;</code></td>
+<td>doubly linked list</td>
+<td>rarely; <code>Vec</code> or <code>VecDeque</code> is almost always better</td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::collections::{BTreeMap, BinaryHeap, HashSet, VecDeque};
+
+fn main() {
+    let mut bt = BTreeMap::new();
+    bt.insert(3, &quot;c&quot;);
+    bt.insert(1, &quot;a&quot;);
+    bt.insert(2, &quot;b&quot;);
+    println!(&quot;{bt:?}&quot;);                       // always in ascending key order
+
+    let a: HashSet&lt;i32&gt; = [1, 2, 3].into_iter().collect();
+    let b: HashSet&lt;i32&gt; = [2, 3, 4].into_iter().collect();
+    let mut common: Vec&lt;_&gt; = a.intersection(&amp;b).copied().collect();
+    common.sort();
+    println!(&quot;{common:?}&quot;);
+
+    let mut dq = VecDeque::new();
+    dq.push_back(1);
+    dq.push_back(2);
+    dq.push_front(0);
+    let first = dq.pop_front();
+    println!(&quot;{first:?} {dq:?}&quot;);
+
+    let mut heap = BinaryHeap::from(vec![3, 9, 4]);
+    let top = heap.pop();
+    println!(&quot;{top:?} {:?}&quot;, heap.peek());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">{1: &quot;a&quot;, 2: &quot;b&quot;, 3: &quot;c&quot;}
+[2, 3]
+Some(0) [1, 2]
+Some(9) Some(4)</code></pre></figure>
+<h2 id="your-own-types-as-keys">Your own types as keys<a class="anchor" href="#your-own-types-as-keys" aria-label="Link to section">#</a></h2>
+<p>A key needs <code>Eq</code> and <code>Hash</code>, which you get with <code>#[derive(PartialEq, Eq, Hash)]</code> (see <a href="../generics/std-traits.html">standard traits</a>). <code>BTreeMap</code> needs <code>Ord</code> instead of <code>Hash</code>. <code>f32</code> and <code>f64</code> cannot be keys: they have no <code>Eq</code> (because of <code>NaN</code>).</p>
+<aside class="callout embedded"><p class="callout-title">Collections without std</p><p>The <code>std</code> <code>HashMap</code> is not available in <code>no_std</code>. With an allocator you can use <code>alloc::collections::{BTreeMap, VecDeque, BinaryHeap}</code>; without one, the <code>heapless</code> crate offers fixed-capacity <code>FnvIndexMap</code>, <code>Deque</code> and <code>BinaryHeap</code>. For small tables (dozens of entries), a linear search over an array of pairs is often faster and more compact than any hash table.</p></aside>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../collections/strings.html"><small>← Previous</small>Strings: String and &amp;str</a><a class="next" href="../modules/index.html"><small>Next →</small>Chapter 9. Modules, crates and tests</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#an-overview-of-the-collections">An overview of the collections</a></li><li><a href="#your-own-types-as-keys">Your own types as keys</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../collections/hashmap.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>

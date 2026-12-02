@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Formatted output — Rust Language Reference</title>
+<meta name="description" content="The println!, format! and write! macros, format specifiers (width, precision, radix), the Display and Debug traits, and printing structs.">
+<link rel="alternate" hreflang="ru" href="../../library/fmt.html">
+<link rel="alternate" hreflang="en" href="../library/fmt.html">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../../assets/js/prism.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Open the table of contents" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30"><span>Rust Language Reference</span></a>
+<nav class="topnav" aria-label="Main menu"><a href="../getting-started/index.html">Start</a><a href="../ownership/index.html">Ownership</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Examples</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search the site" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents">
+<a class="home-link" href="../index.html">⌂ Home</a>
+<details class="chapter"><summary><span class="n">01</span>Getting started</summary><ul>
+<li><a href="../getting-started/index.html">Chapter overview</a></li>
+<li><a href="../getting-started/what-is-rust.html">What is Rust</a></li>
+<li><a href="../getting-started/install.html">Installing with rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">A first project with cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Language basics</summary><ul>
+<li><a href="../basics/index.html">Chapter overview</a></li>
+<li><a href="../basics/variables.html">Variables and mutability</a></li>
+<li><a href="../basics/types.html">Data types</a></li>
+<li><a href="../basics/functions.html">Functions and expressions</a></li>
+<li><a href="../basics/control-flow.html">Control flow</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Ownership and borrowing</summary><ul>
+<li><a href="../ownership/index.html">Chapter overview</a></li>
+<li><a href="../ownership/ownership.html">Ownership</a></li>
+<li><a href="../ownership/borrowing.html">References and borrowing</a></li>
+<li><a href="../ownership/slices.html">Slices</a></li>
+<li><a href="../ownership/lifetimes.html">Lifetimes</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Structs and enums</summary><ul>
+<li><a href="../data/index.html">Chapter overview</a></li>
+<li><a href="../data/structs.html">Structs</a></li>
+<li><a href="../data/enums.html">Enums</a></li>
+<li><a href="../data/match.html">match and pattern matching</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Error handling</summary><ul>
+<li><a href="../errors/index.html">Chapter overview</a></li>
+<li><a href="../errors/option.html">Option for values that may be absent</a></li>
+<li><a href="../errors/result.html">Result and the ? operator</a></li>
+<li><a href="../errors/custom-errors.html">Custom error types</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Generics and traits</summary><ul>
+<li><a href="../generics/index.html">Chapter overview</a></li>
+<li><a href="../generics/generics.html">Generics</a></li>
+<li><a href="../generics/traits.html">Traits</a></li>
+<li><a href="../generics/trait-objects.html">Trait objects (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Standard traits</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Closures and iterators</summary><ul>
+<li><a href="../functional/index.html">Chapter overview</a></li>
+<li><a href="../functional/closures.html">Closures</a></li>
+<li><a href="../functional/iterators.html">Iterators</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Collections and strings</summary><ul>
+<li><a href="../collections/index.html">Chapter overview</a></li>
+<li><a href="../collections/vec.html">Vec, the growable array</a></li>
+<li><a href="../collections/strings.html">Strings: String and &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap and other collections</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Modules, crates and tests</summary><ul>
+<li><a href="../modules/index.html">Chapter overview</a></li>
+<li><a href="../modules/modules.html">Modules and visibility</a></li>
+<li><a href="../modules/crates.html">Crates and Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Tests, clippy and rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Smart pointers and unsafe</summary><ul>
+<li><a href="../memory/index.html">Chapter overview</a></li>
+<li><a href="../memory/box.html">Box, Deref and Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak and RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe and raw pointers</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Concurrency</summary><ul>
+<li><a href="../concurrency/index.html">Chapter overview</a></li>
+<li><a href="../concurrency/threads.html">Threads</a></li>
+<li><a href="../concurrency/channels.html">Channels</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send and Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust for embedded</summary><ul>
+<li><a href="../embedded/index.html">Chapter overview</a></li>
+<li><a href="../embedded/no-std.html">no_std and firmware without an OS</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal and drivers</a></li>
+<li><a href="../embedded/tooling.html">Tooling: flashing and debugging</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">13</span>Standard library</summary><ul>
+<li><a href="../library/index.html">Chapter overview</a></li>
+<li><a href="../library/fmt.html" aria-current="page">Formatted output</a></li>
+<li><a href="../library/io-fs.html">I/O, files and arguments</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Example programs</a>
+<a href="../faq.html">FAQ and glossary</a>
+<a href="../about/index.html">About</a>
+<a href="../blog/index.html">Blog</a>
+<a href="../changelog.html">Changelog</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../library/index.html">Standard library</a><span>/</span>Formatted output</nav>
+<h1>Formatted output</h1>
+<p class="post-meta">≈ 5 min read</p><p class="lead">All formatting macros (<code>println!</code>, <code>print!</code>, <code>eprintln!</code> (to stderr), <code>format!</code> (returns a <code>String</code>), <code>write!</code>/<code>writeln!</code> (to any sink) and <code>panic!</code>) use the same mini-grammar for the format string. It is checked <strong>at compile time</strong>: a mismatched number of arguments or an unsupported type is a build error, not garbage in the output as with <code>printf</code>.</p>
+<h2 id="the-basics">The basics<a class="anchor" href="#the-basics" aria-label="Link to section">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let name = &quot;Rita&quot;;
+    let age = 21;
+
+    println!(&quot;Hello, {}!&quot;, name);               // a positional argument
+    println!(&quot;{name} is {age} years old&quot;);      // names captured from scope (since Rust 1.58)
+    println!(&quot;{0} {1} {0}&quot;, &quot;ab&quot;, &quot;cd&quot;);        // by index
+    println!(&quot;{who} loves {what}&quot;, who = &quot;He&quot;, what = &quot;Rust&quot;);
+    println!(&quot;curly braces: {{}}&quot;);             // escaping
+    let s = format!(&quot;{name}:{age}&quot;);
+    println!(&quot;{s} ({} bytes)&quot;, s.len());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">Hello, Rita!
+Rita is 21 years old
+ab cd ab
+He loves Rust
+curly braces: {}
+Rita:21 (7 bytes)</code></pre></figure>
+<p>Only <strong>identifiers</strong> can go inside <code>{name}</code>, not expressions: <code>{a + b}</code> does not work; pass the expression as an argument instead: <code>{}</code>, <code>a + b</code>.</p>
+<h2 id="specifiers">Specifiers<a class="anchor" href="#specifiers" aria-label="Link to section">#</a></h2>
+<p>The general form: <code>{[argument]:[fill][align][sign][#][0][width][.precision][type]}</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+<th>Example result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{:5}</code></td>
+<td>width 5</td>
+<td><code>"   42"</code> for numbers, <code>"ab   "</code> for strings</td>
+</tr>
+<tr>
+<td><code>{:&lt;5}</code> <code>{:^5}</code> <code>{:&gt;5}</code></td>
+<td>left, centre, right alignment</td>
+<td><code>"42   "</code>, <code>" 42  "</code>, <code>"   42"</code></td>
+</tr>
+<tr>
+<td><code>{:*^9}</code></td>
+<td>fill with <code>*</code> and centre</td>
+<td><code>***abc***</code></td>
+</tr>
+<tr>
+<td><code>{:05}</code></td>
+<td>pad with zeros</td>
+<td><code>00042</code></td>
+</tr>
+<tr>
+<td><code>{:+}</code></td>
+<td>always show the sign</td>
+<td><code>+42</code></td>
+</tr>
+<tr>
+<td><code>{:.2}</code></td>
+<td>2 digits after the decimal point (truncates strings)</td>
+<td><code>3.14</code></td>
+</tr>
+<tr>
+<td><code>{:x}</code> <code>{:X}</code></td>
+<td>hexadecimal</td>
+<td><code>ff</code>, <code>FF</code></td>
+</tr>
+<tr>
+<td><code>{:#x}</code></td>
+<td>with a prefix</td>
+<td><code>0xff</code></td>
+</tr>
+<tr>
+<td><code>{:b}</code> <code>{:o}</code></td>
+<td>binary, octal</td>
+<td><code>101</code>, <code>17</code></td>
+</tr>
+<tr>
+<td><code>{:#010b}</code></td>
+<td>prefix + zeros + width 10</td>
+<td><code>0b00000101</code></td>
+</tr>
+<tr>
+<td><code>{:e}</code></td>
+<td>scientific notation</td>
+<td><code>1.5e3</code></td>
+</tr>
+<tr>
+<td><code>{:?}</code></td>
+<td>debug output (<code>Debug</code>)</td>
+<td><code>"text"</code> with quotes</td>
+</tr>
+<tr>
+<td><code>{:#?}</code></td>
+<td>the same, pretty-printed over several lines</td>
+<td></td>
+</tr>
+<tr>
+<td><code>{:&gt;w$}</code> / <code>{:.p$}</code> / <code>{:.*}</code></td>
+<td>width and precision from arguments</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">fn main() {
+    let pi = 3.14159265;
+    let n = 255;
+
+    println!(&quot;[{:8.3}] [{:&lt;8.3}] [{:^8.3}]&quot;, pi, pi, pi);
+    println!(&quot;[{:*^9}] [{:+}] [{:05}]&quot;, &quot;abc&quot;, 42, 42);
+    println!(&quot;{n:x} {n:X} {n:#x} {n:o} {n:b} {n:#010b}&quot;);
+    println!(&quot;{:e}&quot;, 1500.0_f64);
+
+    let width = 10;
+    let prec = 2;
+    println!(&quot;[{:&gt;width$.prec$}]&quot;, pi);
+    println!(&quot;[{:&gt;1$}]&quot;, &quot;r&quot;, 4);        // the width is argument #1
+    println!(&quot;[{:.*}]&quot;, 3, pi);          // precision and value are two consecutive arguments
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">[   3.142] [3.142   ] [ 3.142  ]
+[***abc***] [+42] [00042]
+ff FF 0xff 377 11111111 0b11111111
+1.5e3
+[      3.14]
+[   r]
+[3.142]</code></pre></figure>
+<p>Note that <code>{:&gt;1$}</code> takes the width from argument number 1, while <code>{:.*}</code> consumes two arguments at once: first the precision, then the value.</p>
+<h2 id="display-and-debug">Display and Debug<a class="anchor" href="#display-and-debug" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong><code>Display</code></strong> (<code>{}</code>) is "for people". It is implemented <strong>by hand</strong>: for most types the format is not obvious.</li>
+<li><strong><code>Debug</code></strong> (<code>{:?}</code>) is "for developers", usually via <code>#[derive(Debug)]</code>.</li>
+</ul>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fmt;
+
+#[derive(Debug)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl fmt::Display for Point {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;&#x27;_&gt;) -&gt; fmt::Result {
+        write!(f, &quot;({}, {})&quot;, self.x, self.y)
+    }
+}
+
+fn main() {
+    let p = Point { x: 3, y: -4 };
+    println!(&quot;{p}&quot;);
+    println!(&quot;{p:?}&quot;);
+    println!(&quot;{p:#?}&quot;);
+    println!(&quot;[{:&gt;10}]&quot;, p.to_string()); // width for a custom Display: go through to_string
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">(3, -4)
+Point { x: 3, y: -4 }
+Point {
+    x: 3,
+    y: -4,
+}
+[   (3, -4)]</code></pre></figure>
+<p>A subtlety: the <code>{:&gt;10}</code> width is not applied automatically to your own <code>Display</code>, because <code>write!</code> inside <code>fmt</code> ignores it. If you need it, use <code>f.pad(...)</code> or convert to a string, as in the last line. And since Rust 1.93 a one-off <code>Display</code> can be built from a closure: <code>fmt::from_fn(|f| write!(f, "0x{:02X}", v))</code>.</p>
+<p>Messages for the <strong>user</strong> go through <code>Display</code>, debugging output through <code>Debug</code>. Error types implement <code>Display</code> and <code>std::error::Error</code> (more on the page about <a href="../errors/custom-errors.html">custom errors</a>).</p>
+<h2 id="write-to-an-arbitrary-sink">write! to an arbitrary sink<a class="anchor" href="#write-to-an-arbitrary-sink" aria-label="Link to section">#</a></h2>
+<p>The <code>write!</code> macro works with any value that has a <code>write_fmt</code> method: a <code>String</code> (through <code>fmt::Write</code>), files and streams (through <code>io::Write</code>):</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Checked with rustc (editions 2021 and 2024)">✓ compiles</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">use std::fmt::Write as _;
+
+fn main() {
+    let mut s = String::new();
+    write!(s, &quot;{}-{}&quot;, 1, 2).unwrap();
+    writeln!(s, &quot;!&quot;).unwrap();
+    writeln!(s, &quot;{:&gt;4}|{:&lt;4}|&quot;, &quot;a&quot;, &quot;b&quot;).unwrap();
+    print!(&quot;{s}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Program output</span></figcaption><pre><code class="language-none">1-2!
+   a|b   |</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">Formatting without std</p><p>The <code>format!</code> macro returns a <code>String</code> and therefore needs <code>alloc</code>. On an MCU you use <code>write!</code> into a fixed-capacity buffer (<code>heapless::String&lt;N&gt;</code>) or straight into a UART by implementing <code>core::fmt::Write</code> for it. The specifiers themselves (<code>{:02x}</code>, <code>{:&gt;5}</code>) are part of <code>core::fmt</code> and work everywhere. And <code>defmt</code> (see the <a href="../embedded/tooling.html">tooling</a> page) uses a similar syntax, but with types: <code>{=u8}</code>, <code>{:x}</code>.</p></aside>
+<h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to section">#</a></h2>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ does not compile</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="language-rust">struct Secret(u32);
+
+fn main() {
+    let s = Secret(7);
+    println!(&quot;{}&quot;, s);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Compiler output (rustc)</span></figcaption><pre><code class="language-none">error[E0277]: `Secret` doesn&#x27;t implement `std::fmt::Display`
+ --&gt; src/main.rs:5:20
+  |
+5 |     println!(&quot;{}&quot;, s);
+  |               --   ^ `Secret` cannot be formatted with the default formatter
+  |               |
+  |               required by this formatting parameter
+  |
+help: the trait `std::fmt::Display` is not implemented for `Secret`
+ --&gt; src/main.rs:1:1
+  |
+1 | struct Secret(u32);
+  | ^^^^^^^^^^^^^
+  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+
+For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
+<p>Printing with <code>{}</code> requires a <code>Display</code> implementation; <code>{:?}</code> requires <code>Debug</code> (<code>#[derive(Debug)]</code> is enough).</p>
+<nav class="pager" aria-label="Neighbouring pages"><a class="prev" href="../library/index.html"><small>← Previous</small>Chapter 13. Standard library</a><a class="next" href="../library/io-fs.html"><small>Next →</small>I/O, files and arguments</a></nav></article></main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-basics">The basics</a></li><li><a href="#specifiers">Specifiers</a></li><li><a href="#display-and-debug">Display and Debug</a></li><li><a href="#write-to-an-arbitrary-sink">write! to an arbitrary sink</a></li><li><a href="#common-mistakes">Common mistakes</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Rust Language Reference. Examples checked with rustc 1.100.1 (editions 2021 and 2024). Checked against Rust 1.100 and the documentation as of 2 December 2026.</p>
+<p><a href="../about/index.html">About</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">Changelog</a> · <a href="../archive/index.html">CSS version archive</a></p>
+</footer>
+<a class="lang-switch" href="../../library/fmt.html" hreflang="ru" lang="ru" aria-label="Переключить на русский" title="Русская версия" data-lang="ru"><span class="ls-ring" aria-hidden="true"></span><span class="ls-flip" aria-hidden="true"><span class="ls-face ls-front">EN</span><span class="ls-face ls-back">RU</span></span></a>
+</body>
+</html>
