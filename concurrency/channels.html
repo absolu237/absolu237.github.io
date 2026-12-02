@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Каналы — Справочник по языку Rust</title>
+<meta name="description" content="Передача сообщений между потоками через std::sync::mpsc: channel, send и recv, несколько отправителей, sync_channel и неблокирующие методы.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html" aria-current="page">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../concurrency/index.html">Многопоточность</a><span>/</span>Каналы</nav>
+<h1>Каналы</h1>
+<p class="post-meta">≈ 3 мин чтения</p><p class="lead">Девиз Go: «не общайтесь, разделяя память; разделяйте память, общаясь». В Rust это реализует модуль <code>std::sync::mpsc</code> — <strong>m</strong>ultiple <strong>p</strong>roducer, <strong>s</strong>ingle <strong>c</strong>onsumer: много отправителей и один получатель.</p>
+<figure class="diagram"><img src="../images/threads-channel.svg" alt="Три потока-отправителя пишут в общую очередь, главный поток читает из неё" loading="lazy"><figcaption>Канал mpsc: много tx, один rx</figcaption></figure>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let mut handles = Vec::new();
+
+    for id in 1..=3 {
+        let tx = tx.clone();                    // у каждого потока свой отправитель
+        handles.push(thread::spawn(move || {
+            for k in 0..2 {
+                tx.send((id, k)).unwrap();
+            }
+        }));
+    }
+    drop(tx);                                   // закрываем «свой» отправитель
+
+    for h in handles {
+        h.join().unwrap();
+    }
+
+    let mut got: Vec&lt;(i32, i32)&gt; = rx.iter().collect();   // завершится, когда все tx уничтожены
+    got.sort();                                 // порядок поступления не определён
+    println!(&quot;{got:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[(1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]</code></pre></figure>
+<p>Итерация по <code>rx</code> заканчивается, когда <strong>уничтожены все</strong> отправители. Забытый «лишний» <code>tx</code> в главном потоке — частая причина зависания: поэтому выше стоит <code>drop(tx)</code>.</p>
+<h2 id="znacheniya-peremeschayutsya">Значения перемещаются<a class="anchor" href="#znacheniya-peremeschayutsya" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>send</code> забирает владение отправляемым значением. Это защищает от одновременного доступа к данным из двух потоков:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || {
+        let s = String::from(&quot;привет&quot;);
+        tx.send(s).unwrap();
+        println!(&quot;{s}&quot;);
+    });
+    println!(&quot;{}&quot;, rx.recv().unwrap());
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0382]: borrow of moved value: `s`
+ --&gt; src/main.rs:9:20
+  |
+7 |         let s = String::from(&quot;привет&quot;);
+  |             - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+8 |         tx.send(s).unwrap();
+  |                 - value moved here
+9 |         println!(&quot;{s}&quot;);
+  |                    ^ value borrowed here after move
+
+For more information about this error, try `rustc --explain E0382`.</code></pre></figure>
+<h2 id="sposoby-priema">Способы приёма<a class="anchor" href="#sposoby-priema" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Поведение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recv()</code></td>
+<td>блокируется до сообщения; <code>Err</code>, если все отправители закрыты</td>
+</tr>
+<tr>
+<td><code>try_recv()</code></td>
+<td>не блокируется: <code>Err(Empty)</code> или <code>Err(Disconnected)</code></td>
+</tr>
+<tr>
+<td><code>recv_timeout(d)</code></td>
+<td>ждёт не дольше <code>d</code></td>
+</tr>
+<tr>
+<td><code>rx.iter()</code> / <code>for x in rx</code></td>
+<td>блокирующий итератор до закрытия канала</td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::sync::mpsc::{self, TryRecvError};
+use std::time::Duration;
+
+fn main() {
+    let (tx, rx) = mpsc::channel::&lt;u8&gt;();
+    println!(&quot;{:?}&quot;, rx.try_recv());
+    tx.send(1).unwrap();
+    println!(&quot;{:?}&quot;, rx.try_recv());
+    println!(&quot;{:?}&quot;, rx.recv_timeout(Duration::from_millis(10)));
+    drop(tx);
+    println!(&quot;{}&quot;, rx.try_recv() == Err(TryRecvError::Disconnected));
+    println!(&quot;{:?}&quot;, rx.recv());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Err(Empty)
+Ok(1)
+Err(Timeout)
+true
+Err(RecvError)</code></pre></figure>
+<h2 id="ogranichennyy-kanal">Ограниченный канал<a class="anchor" href="#ogranichennyy-kanal" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>channel()</code> неограничен: быстрый отправитель может переполнить память. <code>sync_channel(n)</code> создаёт канал с буфером на <code>n</code> сообщений: при заполнении <code>send</code> блокируется, а <code>try_send</code> возвращает ошибку.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+
+fn main() {
+    let (tx, rx) = mpsc::sync_channel::&lt;i32&gt;(2);
+    println!(&quot;{:?} {:?} {:?}&quot;, tx.try_send(1), tx.try_send(2), tx.try_send(3));
+    println!(&quot;{:?}&quot;, rx.recv());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Ok(()) Ok(()) Err(TrySendError::Full(..))
+Ok(1)</code></pre></figure>
+<p>Такое давление (<strong>backpressure</strong>) нужно, когда производитель быстрее потребителя.</p>
+<aside class="callout embedded"><p class="callout-title">Очереди между прерыванием и main</p><p>Аналог канала на МК — <strong>lock-free очередь «один писатель — один читатель»</strong>: крейт <code>heapless::spsc::Queue&lt;T, N&gt;</code> с ёмкостью в типе. Обработчик прерывания кладёт данные (например, принятые байты UART), главный цикл забирает; блокировок и кучи нет. Для обмена между задачами в Embassy есть <code>embassy_sync::channel::Channel</code>.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../concurrency/threads.html"><small>← Назад</small>Потоки</a><a class="next" href="../concurrency/mutex-arc.html"><small>Дальше →</small>Mutex, Arc, Send и Sync</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#znacheniya-peremeschayutsya">Значения перемещаются</a></li><li><a href="#sposoby-priema">Способы приёма</a></li><li><a href="#ogranichennyy-kanal">Ограниченный канал</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

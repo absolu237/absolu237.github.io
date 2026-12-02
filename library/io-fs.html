@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Ввод-вывод, файлы и аргументы — Справочник по языку Rust</title>
+<meta name="description" content="Чтение stdin, трейты Read, Write и BufRead, работа с файлами через std::fs, Path, обработка io::Error, аргументы командной строки и код возврата программы.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html" aria-current="page">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../library/index.html">Стандартная библиотека</a><span>/</span>Ввод-вывод, файлы и аргументы</nav>
+<h1>Ввод-вывод, файлы и аргументы</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Операции ввода-вывода могут завершиться ошибкой (файла нет, нет прав, диск полон), поэтому почти все функции возвращают <code>io::Result&lt;T&gt;</code> — то есть <code>Result&lt;T, io::Error&gt;</code>. Вместе с оператором <code>?</code> это даёт короткий и безопасный код.</p>
+<h2 id="chtenie-standartnogo-vvoda">Чтение стандартного ввода<a class="anchor" href="#chtenie-standartnogo-vvoda" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::io;
+
+fn main() -&gt; io::Result&lt;()&gt; {
+    let mut line = String::new();
+    io::stdin().read_line(&amp;mut line)?;           // читает вместе с символом &#x27;\n&#x27;
+    let n: i32 = line.trim().parse().unwrap_or(0);
+    println!(&quot;вы ввели {n}&quot;);
+    Ok(())
+}</code></pre></figure>
+<p><code>read_line</code> <strong>дописывает</strong> в строку, а не заменяет её. Поэтому в цикле строку надо очищать (<code>line.clear()</code>) перед каждым чтением.</p>
+<h2 id="treyty-read-write-i-bufread">Трейты Read, Write и BufRead<a class="anchor" href="#treyty-read-write-i-bufread" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li><code>Read</code> — источник байтов (файл, сокет, <code>stdin</code>);</li>
+<li><code>Write</code> — приёмник байтов (файл, <code>stdout</code>, <code>Vec&lt;u8&gt;</code>);</li>
+<li><code>BufRead</code> — буферизованное чтение с удобными <code>lines()</code> и <code>read_line()</code>.</li>
+</ul>
+<p>Они реализованы и для обычных срезов байтов, поэтому логику чтения легко <strong>тестировать без файлов</strong>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::io::{self, BufRead};
+
+fn sum_lines&lt;R: BufRead&gt;(input: R) -&gt; io::Result&lt;i64&gt; {
+    let mut total = 0;
+    for line in input.lines() {
+        let line = line?;
+        match line.trim().parse::&lt;i64&gt;() {
+            Ok(v) =&gt; total += v,
+            Err(_) =&gt; eprintln!(&quot;пропускаю {line:?}&quot;),
+        }
+    }
+    Ok(total)
+}
+
+fn main() -&gt; io::Result&lt;()&gt; {
+    let data = &quot;10\n20\nabc\n-5\n&quot;;
+    println!(&quot;{}&quot;, sum_lines(data.as_bytes())?);   // &amp;[u8] реализует BufRead
+    Ok(())
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">25</code></pre></figure>
+<p>Функция принимает <strong>любой</strong> <code>BufRead</code>: в программе ей передают <code>stdin().lock()</code> или <code>BufReader&lt;File&gt;</code>, а в тестах — строку.</p>
+<h2 id="fayly">Файлы<a class="anchor" href="#fayly" aria-label="Ссылка на раздел">#</a></h2>
+<p>Для простых случаев в <code>std::fs</code> есть функции «всё целиком»: <code>read_to_string</code>, <code>read</code>, <code>write</code>, <code>create_dir_all</code>, <code>remove_file</code>. Для потоковой обработки — <code>File</code> с <code>BufReader</code>/<code>BufWriter</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::fs::{self, File};
+use std::io::{self, BufRead, BufReader, Write};
+
+fn main() -&gt; io::Result&lt;()&gt; {
+    let path = std::env::temp_dir().join(&quot;rust-site-demo-io-fs.txt&quot;);
+
+    fs::write(&amp;path, &quot;первая\nвторая\n&quot;)?;               // создаёт или перезаписывает
+
+    let mut f = fs::OpenOptions::new().append(true).open(&amp;path)?;
+    writeln!(f, &quot;третья&quot;)?;
+    drop(f);
+
+    let text = fs::read_to_string(&amp;path)?;
+    println!(&quot;{} байт, {} строк&quot;, text.len(), text.lines().count());
+
+    let reader = BufReader::new(File::open(&amp;path)?);
+    for (i, line) in reader.lines().enumerate() {
+        println!(&quot;{}: {}&quot;, i + 1, line?);
+    }
+
+    fs::remove_file(&amp;path)?;
+    println!(&quot;существует: {}&quot;, path.exists());
+    Ok(())
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">39 байт, 3 строк
+1: первая
+2: вторая
+3: третья
+существует: false</code></pre></figure>
+<p>Файл закрывается автоматически, когда значение <code>File</code> выходит из области видимости (<code>Drop</code>), поэтому в Rust нет аналога <code>fclose</code>, который можно забыть. Ошибки при закрытии <code>Drop</code> игнорирует: если они важны (например, после записи), вызовите <code>file.sync_all()?</code>. С Rust 1.89 у <code>File</code> есть и рекомендательные блокировки <code>lock()</code>, <code>lock_shared()</code>, <code>try_lock()</code>.</p>
+<h2 id="obrabotka-oshibok-vvoda-vyvoda">Обработка ошибок ввода-вывода<a class="anchor" href="#obrabotka-oshibok-vvoda-vyvoda" aria-label="Ссылка на раздел">#</a></h2>
+<p>Тип <code>io::Error</code> содержит вид ошибки <code>ErrorKind</code>, по которому можно ветвить логику:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::fs;
+use std::io::ErrorKind;
+
+fn main() {
+    match fs::read_to_string(&quot;/такого/файла/нет.txt&quot;) {
+        Ok(s) =&gt; println!(&quot;прочитано {} байт&quot;, s.len()),
+        Err(e) if e.kind() == ErrorKind::NotFound =&gt; println!(&quot;файл не найден&quot;),
+        Err(e) =&gt; println!(&quot;другая ошибка: {e}&quot;),
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">файл не найден</code></pre></figure>
+<h2 id="puti">Пути<a class="anchor" href="#puti" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>Path</code> (как <code>&amp;str</code>) и <code>PathBuf</code> (как <code>String</code>) — переносимые обёртки над путями ОС. Собирайте путь методом <code>join</code>, а не склейкой строк со слэшами: так программа одинаково работает на Windows и Linux.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::path::{Path, PathBuf};
+
+fn main() {
+    let p: PathBuf = Path::new(&quot;data&quot;).join(&quot;logs&quot;).join(&quot;run.txt&quot;);
+    println!(&quot;{}&quot;, p.display().to_string().replace(&#x27;\\&#x27;, &quot;/&quot;));
+    println!(&quot;{:?}&quot;, p.extension());
+    println!(&quot;{:?}&quot;, p.file_stem());
+    println!(&quot;{:?}&quot;, p.with_extension(&quot;csv&quot;).file_name());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">data/logs/run.txt
+Some(&quot;txt&quot;)
+Some(&quot;run&quot;)
+Some(&quot;run.csv&quot;)</code></pre></figure>
+<h2 id="argumenty-komandnoy-stroki-i-kod-vozvrata">Аргументы командной строки и код возврата<a class="anchor" href="#argumenty-komandnoy-stroki-i-kod-vozvrata" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>std::env::args()</code> возвращает итератор, где нулевой элемент — имя программы. Код возврата задают типом <code>ExitCode</code> либо возвратом <code>Result</code> из <code>main</code>: при <code>Err</code> программа завершится с кодом 1, а ошибка выведется через <code>Debug</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::env;
+use std::process::ExitCode;
+
+fn main() -&gt; ExitCode {
+    let args: Vec&lt;String&gt; = env::args().skip(1).collect();
+    let Some(path) = args.first() else {
+        eprintln!(&quot;использование: prog &lt;файл&gt;&quot;);
+        return ExitCode::from(2);
+    };
+    match std::fs::read_to_string(path) {
+        Ok(text) =&gt; {
+            println!(&quot;{} строк&quot;, text.lines().count());
+            ExitCode::SUCCESS
+        }
+        Err(e) =&gt; {
+            eprintln!(&quot;{path}: {e}&quot;);
+            ExitCode::FAILURE
+        }
+    }
+}</code></pre></figure>
+<p>Для серьёзных утилит аргументы разбирают крейтом <code>clap</code>: он сам делает справку <code>--help</code>, проверку типов и сообщения об ошибках.</p>
+<aside class="callout note"><p class="callout-title">Кодировки</p><p><code>String</code> и <code>&amp;str</code> — всегда корректный UTF-8. Если файл может быть в другой кодировке, читайте его как байты (<code>fs::read</code>) и декодируйте отдельно, например крейтом <code>encoding_rs</code>.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../library/fmt.html"><small>← Назад</small>Форматированный вывод</a><a class="next" href="../examples/index.html"><small>Дальше →</small>Примеры программ</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#chtenie-standartnogo-vvoda">Чтение стандартного ввода</a></li><li><a href="#treyty-read-write-i-bufread">Трейты Read, Write и BufRead</a></li><li><a href="#fayly">Файлы</a></li><li><a href="#obrabotka-oshibok-vvoda-vyvoda">Обработка ошибок ввода-вывода</a></li><li><a href="#puti">Пути</a></li><li><a href="#argumenty-komandnoy-stroki-i-kod-vozvrata">Аргументы командной строки и код возврата</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

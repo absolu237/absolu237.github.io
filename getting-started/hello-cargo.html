@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Первый проект и cargo — Справочник по языку Rust</title>
+<meta name="description" content="Создание проекта командой cargo new, структура каталога, Cargo.toml, основные команды cargo и профили сборки.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter" open><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html" aria-current="page">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../getting-started/index.html">Начало</a><span>/</span>Первый проект и cargo</nav>
+<h1>Первый проект и cargo</h1>
+<p class="post-meta">≈ 3 мин чтения</p><p class="lead"><strong>Cargo</strong> — система сборки и менеджер пакетов Rust. Она создаёт проекты, скачивает зависимости, вызывает компилятор, запускает тесты и собирает документацию.</p>
+<h2 id="hello-world">Hello, world<a class="anchor" href="#hello-world" aria-label="Ссылка на раздел">#</a></h2>
+<p>Самая короткая программа на Rust — файл с функцией <code>main</code>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    println!(&quot;Привет, Rust!&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Привет, Rust!</code></pre></figure>
+<p><code>println!</code> — это <strong>макрос</strong> (восклицательный знак — признак макроса), а не функция: он разбирает строку формата на этапе компиляции.</p>
+<p>Компилировать можно и напрямую: <code>rustc main.rs</code> создаёт исполняемый файл <code>main</code>. Но для реальных проектов используют cargo.</p>
+<h2 id="novyy-proekt">Новый проект<a class="anchor" href="#novyy-proekt" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">терминал</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-bash">cargo new hello
+cd hello
+cargo run</code></pre></figure>
+<p>Команда создаёт каталог с таким содержимым:</p>
+<figure class="code"><figcaption><span class="file">текст</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-none">hello/
+├── Cargo.toml     # манифест проекта
+├── .gitignore     # target/ уже внутри
+└── src/
+    └── main.rs    # точка входа бинарного крейта</code></pre></figure>
+<p>А <code>cargo run</code> собирает проект и запускает его. Манифест выглядит так:</p>
+<figure class="code"><figcaption><span class="file">Cargo.toml</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-toml">[package]
+name = &quot;hello&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2024&quot;
+
+[dependencies]</code></pre></figure>
+<p>Для библиотеки используют <code>cargo new --lib имя</code>: вместо <code>main.rs</code> будет <code>src/lib.rs</code>. Каталог <code>target/</code> содержит результаты сборки — его не нужно коммитить. Файл <code>Cargo.lock</code> фиксирует точные версии зависимостей. <code>cargo new</code> по умолчанию предлагает хранить его в репозитории — и для программ, и для библиотек; раньше библиотекам советовали его не коммитить, сейчас <a href="https://doc.rust-lang.org/cargo/faq.html#why-have-cargolock-in-version-control">Cargo FAQ</a> оставляет это на усмотрение проекта.</p>
+<h2 id="osnovnye-komandy">Основные команды<a class="anchor" href="#osnovnye-komandy" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cargo new имя</code></td>
+<td>создаёт проект</td>
+</tr>
+<tr>
+<td><code>cargo build</code></td>
+<td>сборка в <code>target/debug/</code></td>
+</tr>
+<tr>
+<td><code>cargo build --release</code></td>
+<td>оптимизированная сборка в <code>target/release/</code></td>
+</tr>
+<tr>
+<td><code>cargo run</code></td>
+<td>сборка и запуск</td>
+</tr>
+<tr>
+<td><code>cargo check</code></td>
+<td>только проверка типов, без генерации кода — самая быстрая обратная связь</td>
+</tr>
+<tr>
+<td><code>cargo test</code></td>
+<td>запуск тестов</td>
+</tr>
+<tr>
+<td><code>cargo fmt</code></td>
+<td>форматирование кода (rustfmt)</td>
+</tr>
+<tr>
+<td><code>cargo clippy</code></td>
+<td>линтер с советами</td>
+</tr>
+<tr>
+<td><code>cargo doc --open</code></td>
+<td>документация проекта и зависимостей</td>
+</tr>
+<tr>
+<td><code>cargo add крейт</code></td>
+<td>добавляет зависимость в <code>Cargo.toml</code></td>
+</tr>
+<tr>
+<td><code>cargo clean</code></td>
+<td>удаляет <code>target/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="otladochnaya-i-reliznaya-sborka">Отладочная и релизная сборка<a class="anchor" href="#otladochnaya-i-reliznaya-sborka" aria-label="Ссылка на раздел">#</a></h2>
+<p>По умолчанию <code>cargo build</code> создаёт <strong>debug</strong>-сборку: быстрая компиляция, проверки переполнения целых, много отладочной информации — но программа заметно медленнее. Для измерений скорости и для поставки используйте <code>--release</code>.</p>
+<figure class="code"><figcaption><span class="file">Cargo.toml</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-toml">[profile.release]
+opt-level = 3      # уровень оптимизации; &quot;s&quot; и &quot;z&quot; — по размеру
+lto = true         # межмодульная оптимизация
+codegen-units = 1  # медленнее сборка, быстрее код
+panic = &quot;abort&quot;    # без раскрутки стека: меньше размер</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">Размер прошивки</p><p>Для микроконтроллеров обычно ставят <code>opt-level = "s"</code> или <code>"z"</code>, <code>lto = true</code> и <code>panic = "abort"</code> — это сильно уменьшает размер образа.</p></aside>
+<h2 id="chitaem-soobscheniya-kompilyatora">Читаем сообщения компилятора<a class="anchor" href="#chitaem-soobscheniya-kompilyatora" aria-label="Ссылка на раздел">#</a></h2>
+<p>Компилятор Rust подробно объясняет ошибки: показывает место, причину и часто — исправление.</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let x = 5;
+    x = 6;
+    println!(&quot;{x}&quot;);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0384]: cannot assign twice to immutable variable `x`
+ --&gt; src/main.rs:3:5
+  |
+2 |     let x = 5;
+  |         - first assignment to `x`
+3 |     x = 6;
+  |     ^^^^^ cannot assign twice to immutable variable
+  |
+help: consider making this binding mutable
+  |
+2 |     let mut x = 5;
+  |         +++
+
+For more information about this error, try `rustc --explain E0384`.</code></pre></figure>
+<p>Код <code>E0384</code> можно расшифровать командой <code>rustc --explain E0384</code> — это маленькая статья с примерами. Почему <code>x</code> нельзя менять — в <a href="../basics/variables.html">следующей главе</a>.</p>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../getting-started/install.html"><small>← Назад</small>Установка через rustup</a><a class="next" href="../basics/index.html"><small>Дальше →</small>Глава 2. Основы языка</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#hello-world">Hello, world</a></li><li><a href="#novyy-proekt">Новый проект</a></li><li><a href="#osnovnye-komandy">Основные команды</a></li><li><a href="#otladochnaya-i-reliznaya-sborka">Отладочная и релизная сборка</a></li><li><a href="#chitaem-soobscheniya-kompilyatora">Читаем сообщения компилятора</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Что такое Rust — Справочник по языку Rust</title>
+<meta name="description" content="Краткая история Rust, ключевые идеи языка, редакции и сравнение подхода к памяти с C и C++.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter" open><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html" aria-current="page">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../getting-started/index.html">Начало</a><span>/</span>Что такое Rust</nav>
+<h1>Что такое Rust</h1>
+<p class="post-meta">≈ 3 мин чтения</p><p class="lead">Rust — компилируемый язык программирования общего назначения со статической типизацией. Его главная идея: безопасность памяти и потоков проверяется <strong>на этапе компиляции</strong>, а не сборщиком мусора и не дисциплиной программиста. Программа на Rust работает без среды выполнения и по скорости сопоставима с C и C++.</p>
+<h2 id="korotko-ob-istorii">Коротко об истории<a class="anchor" href="#korotko-ob-istorii" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li>2006 — Грейдон Хоар начинает Rust как личный проект; с 2009 его поддерживает Mozilla.</li>
+<li>15 мая 2015 — выходит Rust 1.0 с обещанием обратной совместимости: код, собираемый сегодня, должен собираться и в новых версиях.</li>
+<li>2021 — создан независимый Rust Foundation.</li>
+<li>Новые версии компилятора выходят каждые шесть недель; изменения, ломающие совместимость, выносятся в <strong>редакции</strong> (editions): 2015, 2018, 2021 и 2024. К концу 2026 года вышла версия 1.100; более новой редакции, чем 2024, пока нет.</li>
+</ul>
+<aside class="callout note"><p class="callout-title">Редакции</p><p>Редакция задаётся в <code>Cargo.toml</code> (<code>edition = "2021"</code>) и действует на один крейт. Крейты разных редакций свободно собираются вместе. Начиная с Rust 1.85 команда <code>cargo new</code> создаёт проекты редакции 2024. Примеры на этом сайте проверены в обеих редакциях, 2021 и 2024.</p></aside>
+<h2 id="klyuchevye-idei">Ключевые идеи<a class="anchor" href="#klyuchevye-idei" aria-label="Ссылка на раздел">#</a></h2>
+<p><strong>Владение вместо сборщика мусора.</strong> У каждого значения ровно один владелец; когда он выходит из области видимости, значение уничтожается автоматически. Об этом — <a href="../ownership/index.html">отдельная глава</a>.</p>
+<p><strong>Безопасность без потери скорости.</strong> Проверки выполняются компилятором, а не в рантайме: нет разыменования нулевых указателей, использования после освобождения и гонок данных в безопасном коде.</p>
+<p><strong>Абстракции с нулевой стоимостью.</strong> Итераторы, замыкания и обобщения компилируются в тот же машинный код, что написали бы вручную.</p>
+<p><strong>Нет <code>null</code> и исключений.</strong> Отсутствие значения — это <code>Option&lt;T&gt;</code>, ошибка — <code>Result&lt;T, E&gt;</code>. Компилятор не даёт забыть об обработке.</p>
+<p><strong>Мощная система типов.</strong> Перечисления с данными, сопоставление с образцом, трейты и вывод типов.</p>
+<p><strong>Единый инструментарий.</strong> <code>cargo</code> собирает, тестирует, форматирует и публикует — без Makefile и CMake.</p>
+<h2 id="sravnenie-podhodov-k-pamyati">Сравнение подходов к памяти<a class="anchor" href="#sravnenie-podhodov-k-pamyati" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>C</th>
+<th>C++</th>
+<th>Rust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Освобождение памяти</td>
+<td>вручную (<code>free</code>)</td>
+<td>RAII, умные указатели, но <code>delete</code> возможен</td>
+<td>автоматически по владению</td>
+</tr>
+<tr>
+<td>Висячие ссылки</td>
+<td>возможны</td>
+<td>возможны</td>
+<td>проверяются компилятором</td>
+</tr>
+<tr>
+<td>Гонки данных</td>
+<td>возможны</td>
+<td>возможны</td>
+<td>невозможны в безопасном коде</td>
+</tr>
+<tr>
+<td>Нулевой указатель</td>
+<td><code>NULL</code></td>
+<td><code>nullptr</code></td>
+<td>нет; <code>Option&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>Сборщик мусора</td>
+<td>нет</td>
+<td>нет</td>
+<td>нет</td>
+</tr>
+<tr>
+<td>Сборка проектов</td>
+<td>Make, CMake и др.</td>
+<td>CMake и др.</td>
+<td><code>cargo</code></td>
+</tr>
+<tr>
+<td>Неопределённое поведение</td>
+<td>везде</td>
+<td>везде</td>
+<td>возможно только через <code>unsafe</code>-код</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout c-compare"><p class="callout-title">Если вы пришли из C</p><p>Привычное «я сам знаю, когда освобождать» заменяется правилами, которые проверяет компилятор. Сначала это кажется ограничением, но именно это позволяет компилятору отвергать целые классы ошибок: двойное освобождение, use-after-free, выход за пределы буфера в безопасном коде.</p></aside>
+<h2 id="gde-primenyaetsya">Где применяется<a class="anchor" href="#gde-primenyaetsya" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li>утилиты командной строки (<code>ripgrep</code>, <code>fd</code>, <code>bat</code>);</li>
+<li>сетевые сервисы и бэкенды;</li>
+<li>WebAssembly в браузере;</li>
+<li>системное программирование: поддержка Rust в ядре Linux появилась в версии 6.1;</li>
+<li><strong>встраиваемые системы</strong>: микроконтроллеры без ОС — этому посвящена <a href="../embedded/index.html">отдельная глава</a>.</li>
+</ul>
+<h2 id="kakie-est-minusy">Какие есть минусы<a class="anchor" href="#kakie-est-minusy" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li>Высокий порог входа: к модели владения нужно привыкнуть.</li>
+<li>Компиляция заметно медленнее, чем у C; помогают <code>cargo check</code> и инкрементальная сборка.</li>
+<li>Для некоторых микроконтроллеров и вендорских SDK экосистема беднее, чем у C.</li>
+</ul>
+<p>Дальше — <a href="../getting-started/install.html">установка тулчейна</a>.</p>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../getting-started/index.html"><small>← Назад</small>Глава 1. Начало</a><a class="next" href="../getting-started/install.html"><small>Дальше →</small>Установка через rustup</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#korotko-ob-istorii">Коротко об истории</a></li><li><a href="#klyuchevye-idei">Ключевые идеи</a></li><li><a href="#sravnenie-podhodov-k-pamyati">Сравнение подходов к памяти</a></li><li><a href="#gde-primenyaetsya">Где применяется</a></li><li><a href="#kakie-est-minusy">Какие есть минусы</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

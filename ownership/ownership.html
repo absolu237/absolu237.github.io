@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Владение — Справочник по языку Rust</title>
+<meta name="description" content="Три правила владения в Rust, перемещение и копирование значений, Clone и Copy, передача владения в функции и автоматический вызов Drop.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html" aria-current="page">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../ownership/index.html">Владение и заимствование</a><span>/</span>Владение</nav>
+<h1>Владение</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Владение — центральная идея Rust. Благодаря ей язык обходится без сборщика мусора и без ручного <code>free</code>, но при этом не допускает двойного освобождения и обращения к освобождённой памяти. Утечки памяти при этом не считаются нарушением безопасности: их можно получить и без <code>unsafe</code> (циклы <code>Rc</code>, <code>mem::forget</code>, <code>Box::leak</code>), просто случайно это происходит редко.</p>
+<h2 id="stek-i-kucha">Стек и куча<a class="anchor" href="#stek-i-kucha" aria-label="Ссылка на раздел">#</a></h2>
+<p>На <strong>стеке</strong> лежат значения фиксированного размера: числа, указатели, поля структур. Выделение и освобождение там мгновенны (сдвиг указателя стека). В <strong>куче</strong> размещают данные, размер которых неизвестен при компиляции или меняется — например, содержимое <code>String</code> и <code>Vec</code>. Для доступа туда на стеке хранится указатель.</p>
+<figure class="diagram"><img src="../images/stack-heap.svg" alt="Переменные x и flag на стеке; String хранит на стеке ptr, len, cap, а байты строки лежат в куче" loading="lazy"><figcaption>Стек и куча: у String на стеке лежит «паспорт» (ptr, len, cap), а данные — в куче</figcaption></figure>
+<h2 id="tri-pravila">Три правила<a class="anchor" href="#tri-pravila" aria-label="Ссылка на раздел">#</a></h2>
+<ol>
+<li>У каждого значения есть <strong>владелец</strong> — чаще всего переменная, но им может быть и поле структуры, элемент коллекции или временное значение.</li>
+<li>В каждый момент времени владелец только один.</li>
+<li>Когда владелец выходит из области видимости, значение <strong>уничтожается</strong> (вызывается <code>drop</code>).</li>
+</ol>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Noisy(&amp;&#x27;static str);
+
+impl Drop for Noisy {
+    fn drop(&amp;mut self) {
+        println!(&quot;drop {}&quot;, self.0);
+    }
+}
+
+fn main() {
+    let _a = Noisy(&quot;a&quot;);
+    {
+        let _b = Noisy(&quot;b&quot;);
+        println!(&quot;внутренний блок&quot;);
+    }
+    let _c = Noisy(&quot;c&quot;);
+    println!(&quot;конец main&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">внутренний блок
+drop b
+конец main
+drop c
+drop a</code></pre></figure>
+<p>Значения уничтожаются в порядке, <strong>обратном</strong> объявлению. Это основа идиомы RAII, знакомой по C++, только в Rust она работает для любых типов и проверена компилятором.</p>
+<h2 id="peremeschenie-move">Перемещение (move)<a class="anchor" href="#peremeschenie-move" aria-label="Ссылка на раздел">#</a></h2>
+<p>Присваивание или передача значения, которое владеет ресурсом, <strong>перемещает</strong> владение. Прежняя переменная становится недействительной.</p>
+<figure class="diagram"><img src="../images/ownership-move.svg" alt="Строка s1 перемещена в s2: указатель на кучу теперь у s2, а s1 недействительна" loading="lazy"><figcaption>После let s2 = s1 данные в куче не копируются — владельцем становится s2</figcaption></figure>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let s1 = String::from(&quot;hello&quot;);
+    let s2 = s1;
+    println!(&quot;{s1}, {s2}&quot;);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0382]: borrow of moved value: `s1`
+ --&gt; src/main.rs:4:16
+  |
+2 |     let s1 = String::from(&quot;hello&quot;);
+  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait
+3 |     let s2 = s1;
+  |              -- value moved here
+4 |     println!(&quot;{s1}, {s2}&quot;);
+  |                ^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let s2 = s1.clone();
+  |                ++++++++
+
+For more information about this error, try `rustc --explain E0382`.</code></pre></figure>
+<p>Если бы обе переменные остались действительными, при выходе из области видимости каждая попыталась бы освободить одну и ту же память — двойное освобождение. Rust предотвращает это правилом, а не проверкой в рантайме.</p>
+<h2 id="clone-i-copy">Clone и Copy<a class="anchor" href="#clone-i-copy" aria-label="Ссылка на раздел">#</a></h2>
+<p>Если нужна настоящая копия данных в куче, вызывают <code>clone()</code> — это явная и потенциально дорогая операция.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let s1 = String::from(&quot;hello&quot;);
+    let s2 = s1.clone();
+    println!(&quot;{s1} {s2}&quot;);
+
+    let x = 5;
+    let y = x;           // для i32 — копия, а не перемещение
+    println!(&quot;{x} {y}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">hello hello
+5 5</code></pre></figure>
+<p>Типы, которые целиком умещаются на стеке и реализуют трейт <strong><code>Copy</code></strong>, копируются при присваивании побитово: целые, <code>f32</code>/<code>f64</code>, <code>bool</code>, <code>char</code>, кортежи и массивы из <code>Copy</code>-типов, неизменяемые ссылки <code>&amp;T</code>. Тип с <code>Drop</code> или владеющий кучей <code>Copy</code> быть не может.</p>
+<h2 id="vladenie-i-funktsii">Владение и функции<a class="anchor" href="#vladenie-i-funktsii" aria-label="Ссылка на раздел">#</a></h2>
+<p>Передача значения в функцию — тоже перемещение или копирование. Владение можно вернуть обратно через результат.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn takes(s: String) {
+    println!(&quot;функция взяла: {s}&quot;);
+}
+
+fn makes() -&gt; String {
+    String::from(&quot;новая строка&quot;)
+}
+
+fn gives_back(s: String) -&gt; String {
+    s
+}
+
+fn main() {
+    let s = String::from(&quot;раз&quot;);
+    takes(s);
+    // здесь `s` уже недоступна
+
+    let t = makes();
+    let t = gives_back(t);
+    println!(&quot;{t}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">функция взяла: раз
+новая строка</code></pre></figure>
+<p>Передавать и возвращать владение туда-обратно неудобно — для этого придуманы <a href="../ownership/borrowing.html">ссылки и заимствование</a>.</p>
+<aside class="callout embedded"><p class="callout-title">Владение периферией</p><p>В embedded Rust владение применяют к железу: объект «порт GPIO» или «пин PA5» существует в программе в <strong>единственном экземпляре</strong>. Драйвер, которому вы передали пин, становится его владельцем; использовать тот же пин в двух местах компилятор не позволит. Так конфликты вида «два драйвера пишут в один регистр» исчезают на этапе компиляции.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Из C</p><p>Перемещение похоже на «передачу указателя с передачей ответственности за <code>free</code>» — только компилятор следит за ответственностью сам. В C++ похожая идея называется move-семантикой, но там «перемещённый» объект остаётся доступным; в Rust обратиться к нему просто нельзя.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../ownership/index.html"><small>← Назад</small>Глава 3. Владение и заимствование</a><a class="next" href="../ownership/borrowing.html"><small>Дальше →</small>Ссылки и заимствование</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#stek-i-kucha">Стек и куча</a></li><li><a href="#tri-pravila">Три правила</a></li><li><a href="#peremeschenie-move">Перемещение (move)</a></li><li><a href="#clone-i-copy">Clone и Copy</a></li><li><a href="#vladenie-i-funktsii">Владение и функции</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

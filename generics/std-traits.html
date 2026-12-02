@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Стандартные трейты — Справочник по языку Rust</title>
+<meta name="description" content="Самые нужные трейты стандартной библиотеки: Debug, Display, Clone, Copy, PartialEq, Ord, Hash, Default, From, Into и перегрузка операторов.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html" aria-current="page">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../generics/index.html">Обобщения и трейты</a><span>/</span>Стандартные трейты</nav>
+<h1>Стандартные трейты</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Многое в Rust — «поведение через трейты». Знакомство с основными трейтами стандартной библиотеки позволяет ваши типы встраивать в экосистему: печатать, сравнивать, класть в <code>HashMap</code>, преобразовывать.</p>
+<h2 id="derive-avtomaticheskaya-realizatsiya">Derive: автоматическая реализация<a class="anchor" href="#derive-avtomaticheskaya-realizatsiya" aria-label="Ссылка на раздел">#</a></h2>
+<p>Большинство трейтов можно получить атрибутом <code>#[derive(...)]</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Трейт</th>
+<th>Что даёт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Debug</code></td>
+<td>вывод <code>{:?}</code> для отладки</td>
+</tr>
+<tr>
+<td><code>Clone</code></td>
+<td>явное копирование <code>.clone()</code></td>
+</tr>
+<tr>
+<td><code>Copy</code></td>
+<td>неявное побитовое копирование (нужен <code>Clone</code>)</td>
+</tr>
+<tr>
+<td><code>PartialEq</code>, <code>Eq</code></td>
+<td>сравнение <code>==</code> и <code>!=</code></td>
+</tr>
+<tr>
+<td><code>PartialOrd</code>, <code>Ord</code></td>
+<td>порядок <code>&lt;</code>, <code>&gt;</code>, <code>.max()</code>, <code>.sort()</code></td>
+</tr>
+<tr>
+<td><code>Hash</code></td>
+<td>использование как ключа в <code>HashMap</code> / <code>HashSet</code></td>
+</tr>
+<tr>
+<td><code>Default</code></td>
+<td>значение по умолчанию <code>T::default()</code></td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::collections::HashSet;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+struct Version {
+    major: u8,
+    minor: u8,
+}
+
+fn main() {
+    let a = Version { major: 1, minor: 2 };
+    let b = Version { major: 1, minor: 10 };
+    println!(&quot;{}&quot;, a &lt; b);                     // сравнение по полям сверху вниз
+    println!(&quot;{:?}&quot;, a.max(b));
+    println!(&quot;{:?}&quot;, Version::default());
+
+    let set: HashSet&lt;Version&gt; = [a, b, a].into_iter().collect();
+    println!(&quot;{}&quot;, set.len());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">true
+Version { major: 1, minor: 10 }
+Version { major: 0, minor: 0 }
+2</code></pre></figure>
+<p><code>Eq</code> отличается от <code>PartialEq</code> тем, что значение равно самому себе: у <code>f64</code> есть <code>NaN != NaN</code>, поэтому <code>f64</code> — только <code>PartialEq</code> и <code>PartialOrd</code>.</p>
+<h2 id="display-from-into">Display, From, Into<a class="anchor" href="#display-from-into" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>Debug</code> предназначен для разработчика, <code>Display</code> — для пользователя. Реализация <code>From&lt;A&gt; for B</code> бесплатно даёт <code>A::into() -&gt; B</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::fmt;
+
+struct Celsius(f64);
+struct Fahrenheit(f64);
+
+impl From&lt;Celsius&gt; for Fahrenheit {
+    fn from(c: Celsius) -&gt; Self {
+        Fahrenheit(c.0 * 9.0 / 5.0 + 32.0)
+    }
+}
+
+impl fmt::Display for Celsius {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, &quot;{:.1}°C&quot;, self.0)
+    }
+}
+
+impl fmt::Display for Fahrenheit {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, &quot;{:.1}°F&quot;, self.0)
+    }
+}
+
+fn main() {
+    let c = Celsius(36.6);
+    println!(&quot;{c}&quot;);
+    let f: Fahrenheit = c.into();
+    println!(&quot;{f}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">36.6°C
+97.9°F</code></pre></figure>
+<p>Реализация <code>Display</code> автоматически даёт <code>.to_string()</code>. Для преобразований, которые могут не удаться, служит <code>TryFrom</code> / <code>TryInto</code> — они возвращают <code>Result</code>.</p>
+<h2 id="peregruzka-operatorov">Перегрузка операторов<a class="anchor" href="#peregruzka-operatorov" aria-label="Ссылка на раздел">#</a></h2>
+<p>Операторы — это трейты из <code>std::ops</code>: <code>Add</code> для <code>+</code>, <code>Mul</code> для <code>*</code>, <code>Neg</code> для унарного <code>-</code>, <code>AddAssign</code> для <code>+=</code>, <code>Index</code> для <code>[]</code> и так далее.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::ops::{Add, AddAssign, Mul, Neg};
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct V2 {
+    x: f32,
+    y: f32,
+}
+
+impl Add for V2 {
+    type Output = V2;
+    fn add(self, o: V2) -&gt; V2 {
+        V2 { x: self.x + o.x, y: self.y + o.y }
+    }
+}
+
+impl Mul&lt;f32&gt; for V2 {
+    type Output = V2;
+    fn mul(self, k: f32) -&gt; V2 {
+        V2 { x: self.x * k, y: self.y * k }
+    }
+}
+
+impl Neg for V2 {
+    type Output = V2;
+    fn neg(self) -&gt; V2 {
+        V2 { x: -self.x, y: -self.y }
+    }
+}
+
+impl AddAssign for V2 {
+    fn add_assign(&amp;mut self, o: V2) {
+        self.x += o.x;
+        self.y += o.y;
+    }
+}
+
+fn main() {
+    let a = V2 { x: 1.0, y: 2.0 };
+    let mut b = a + a * 2.0;
+    b += -a;
+    println!(&quot;{b:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">V2 { x: 2.0, y: 4.0 }</code></pre></figure>
+<p>Перегружать можно только те операторы, что есть в <code>std::ops</code>; придумывать новые нельзя.</p>
+<h2 id="drugie-vazhnye-treyty">Другие важные трейты<a class="anchor" href="#drugie-vazhnye-treyty" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li><strong><code>Drop</code></strong> — код очистки при уничтожении значения; см. <a href="../ownership/ownership.html">«Владение»</a>.</li>
+<li><strong><code>Iterator</code></strong> — перебор элементов; см. <a href="../functional/iterators.html">«Итераторы»</a>.</li>
+<li><strong><code>Deref</code></strong> — «умный» указатель, ведущий себя как ссылка; см. <a href="../memory/box.html">«Box и Deref»</a>.</li>
+<li><strong><code>AsRef</code>, <code>Borrow</code></strong> — недорогие преобразования ссылок.</li>
+<li><strong><code>Send</code> и <code>Sync</code></strong> — «можно передавать между потоками» и «можно делить между потоками»; см. <a href="../concurrency/mutex-arc.html">«Mutex и Arc»</a>.</li>
+<li><strong><code>FromStr</code></strong> — разбор из строки, на нём построен <code>str::parse</code>.</li>
+</ul>
+<aside class="callout embedded"><p class="callout-title">Что выбрать для МК</p><p>Небольшие регистровые значения (идентификаторы пинов, режимы, адреса) делают <code>Copy</code>, <code>Clone</code>, <code>PartialEq</code>, <code>Debug</code>. Для логирования на МК вместо <code>Debug</code> часто применяют <code>defmt::Format</code>: он не тянет в прошивку код форматирования строк. А для вывода в UART реализуют <code>core::fmt::Write</code>, и <code>write!</code> начинает работать с вашим портом.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../generics/trait-objects.html"><small>← Назад</small>Трейт-объекты (dyn Trait)</a><a class="next" href="../functional/index.html"><small>Дальше →</small>Глава 7. Замыкания и итераторы</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#derive-avtomaticheskaya-realizatsiya">Derive: автоматическая реализация</a></li><li><a href="#display-from-into">Display, From, Into</a></li><li><a href="#peregruzka-operatorov">Перегрузка операторов</a></li><li><a href="#drugie-vazhnye-treyty">Другие важные трейты</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

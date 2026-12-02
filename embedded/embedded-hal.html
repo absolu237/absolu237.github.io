@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>embedded-hal и драйверы — Справочник по языку Rust</title>
+<meta name="description" content="Слои экосистемы embedded Rust (PAC, HAL, BSP), трейты embedded-hal 1.0, type-state для пинов и драйвер, который тестируется на ПК без железа.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html" aria-current="page">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../embedded/index.html">Rust для embedded</a><span>/</span>embedded-hal и драйверы</nav>
+<h1>embedded-hal и драйверы</h1>
+<p class="post-meta">≈ 7 мин чтения</p><p class="lead">В C драйвер датчика обычно привязан к конкретной библиотеке производителя (<code>HAL_I2C_Mem_Read(&amp;hi2c1, ...)</code>). Перенос на другой МК — это переписывание. В Rust проблема решается <strong>трейтами</strong>: драйвер пишется для абстрактного «любого I²C», а конкретный МК даёт реализацию.</p>
+<h2 id="sloi-ekosistemy">Слои экосистемы<a class="anchor" href="#sloi-ekosistemy" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Что это</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PAC</strong> (Peripheral Access Crate)</td>
+<td>типобезопасные регистры; генерируется из SVD-файла утилитой <code>svd2rust</code></td>
+<td><code>stm32f4</code>, <code>rp2040-pac</code></td>
+</tr>
+<tr>
+<td><strong>HAL</strong></td>
+<td>удобный API периферии; реализует трейты <code>embedded-hal</code></td>
+<td><code>stm32f4xx-hal</code>, <code>rp2040-hal</code>, <code>embassy-stm32</code></td>
+</tr>
+<tr>
+<td><strong><code>embedded-hal</code></strong></td>
+<td>общий набор трейтов: <code>OutputPin</code>, <code>I2c</code>, <code>SpiDevice</code>, <code>DelayNs</code> и другие</td>
+<td><code>embedded-hal</code> 1.0</td>
+</tr>
+<tr>
+<td><strong>Драйвер устройства</strong></td>
+<td>платонезависимая логика датчика/дисплея, дженерик по трейтам</td>
+<td><code>bme280</code>, <code>ssd1306</code></td>
+</tr>
+<tr>
+<td><strong>Рантайм</strong></td>
+<td>запуск и вектор прерываний</td>
+<td><code>cortex-m-rt</code></td>
+</tr>
+<tr>
+<td><strong>Фреймворк</strong></td>
+<td>планирование задач</td>
+<td><code>RTIC</code>, <code>Embassy</code></td>
+</tr>
+<tr>
+<td><strong>BSP</strong></td>
+<td>привязка к конкретной плате</td>
+<td>крейты плат</td>
+</tr>
+</tbody>
+</table>
+<p>Версия <strong>1.0</strong> трейтов <code>embedded-hal</code> вышла в начале 2024 года и стала стабильной. Родственные крейты: <code>embedded-hal-async</code> (асинхронные версии), <code>embedded-hal-nb</code> (неблокирующий последовательный ввод-вывод), <code>embedded-io</code> (потоки байтов), <code>embedded-hal-bus</code> (разделение одной шины между несколькими устройствами).</p>
+<h2 id="osnovnye-treyty">Основные трейты<a class="anchor" href="#osnovnye-treyty" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th>Трейты</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>digital</code></td>
+<td><code>OutputPin</code>, <code>InputPin</code>, <code>StatefulOutputPin</code></td>
+<td>GPIO</td>
+</tr>
+<tr>
+<td><code>delay</code></td>
+<td><code>DelayNs</code></td>
+<td>паузы <code>delay_ms</code>, <code>delay_us</code></td>
+</tr>
+<tr>
+<td><code>i2c</code></td>
+<td><code>I2c</code></td>
+<td>шина I²C</td>
+</tr>
+<tr>
+<td><code>spi</code></td>
+<td><code>SpiBus</code>, <code>SpiDevice</code></td>
+<td>шина SPI; <code>SpiDevice</code> включает управление CS</td>
+</tr>
+<tr>
+<td><code>pwm</code></td>
+<td><code>SetDutyCycle</code></td>
+<td>ШИМ</td>
+</tr>
+</tbody>
+</table>
+<p>Все ошибки задаются ассоциированным типом <code>Error</code> (трейт <code>ErrorType</code>): драйвер сам не знает, из чего состоит ошибка шины, и просто пробрасывает её оператором <code>?</code>.</p>
+<h2 id="type-state-rezhim-pina-v-tipe">Type-state: режим пина в типе<a class="anchor" href="#type-state-rezhim-pina-v-tipe" aria-label="Ссылка на раздел">#</a></h2>
+<p>Многие HAL кодируют режим вывода (вход, выход, альтернативная функция) в <strong>типе</strong> пина. Тогда вызвать <code>set_high()</code> у пина, настроенного на вход, невозможно: такой код не компилируется. Принцип можно показать без железа:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::marker::PhantomData;
+
+struct Input;
+struct Output;
+
+struct Pin&lt;MODE&gt; {
+    n: u8,
+    _mode: PhantomData&lt;MODE&gt;,
+}
+
+impl Pin&lt;Input&gt; {
+    fn new(n: u8) -&gt; Self {
+        Pin { n, _mode: PhantomData }
+    }
+    fn is_high(&amp;self) -&gt; bool {
+        self.n % 2 == 0 // имитация чтения уровня
+    }
+    fn into_output(self) -&gt; Pin&lt;Output&gt; {
+        println!(&quot;пин {} -&gt; выход&quot;, self.n);
+        Pin { n: self.n, _mode: PhantomData }
+    }
+}
+
+impl Pin&lt;Output&gt; {
+    fn set_high(&amp;mut self) {
+        println!(&quot;пин {} = 1&quot;, self.n);
+    }
+    fn into_input(self) -&gt; Pin&lt;Input&gt; {
+        Pin { n: self.n, _mode: PhantomData }
+    }
+}
+
+fn main() {
+    let p = Pin::&lt;Input&gt;::new(5);
+    println!(&quot;{}&quot;, p.is_high());
+    let mut out = p.into_output();   // p перемещён: старого «входа» больше нет
+    out.set_high();
+    let _back = out.into_input();
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">false
+пин 5 -&gt; выход
+пин 5 = 1</code></pre></figure>
+<p><code>PhantomData&lt;MODE&gt;</code> не занимает памяти: режим существует только на этапе компиляции. А вот что случится при ошибке:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::marker::PhantomData;
+
+struct Input;
+struct Output;
+struct Pin&lt;MODE&gt; { _mode: PhantomData&lt;MODE&gt; }
+
+impl Pin&lt;Output&gt; {
+    fn set_high(&amp;mut self) {}
+}
+
+fn main() {
+    let mut p: Pin&lt;Input&gt; = Pin { _mode: PhantomData };
+    p.set_high();
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0599]: no method named `set_high` found for struct `Pin&lt;Input&gt;` in the current scope
+  --&gt; src/main.rs:13:7
+   |
+ 5 | struct Pin&lt;MODE&gt; { _mode: PhantomData&lt;MODE&gt; }
+   | ---------------- method `set_high` not found for this struct
+...
+13 |     p.set_high();
+   |       ^^^^^^^^ method not found in `Pin&lt;Input&gt;`
+   |
+   = note: the method was found for `Pin&lt;Output&gt;`
+
+For more information about this error, try `rustc --explain E0599`.</code></pre></figure>
+<p>В настоящем HAL запись выглядит так: <code>let mut led = gpioa.pa5.into_push_pull_output();</code>. Названия методов зависят от крейта и версии, смотрите документацию вашего HAL.</p>
+<h2 id="drayver-ne-zavisyaschiy-ot-platy">Драйвер, не зависящий от платы<a class="anchor" href="#drayver-ne-zavisyaschiy-ot-platy" aria-label="Ссылка на раздел">#</a></h2>
+<p>Светодиод на любом выходном пине. Структура дженерик по <code>P: OutputPin</code>, а полярность (активный низкий уровень) учтена в драйвере. Для проверки без платы пишем <strong>mock-пин</strong> и запускаем тесты на ПК:</p>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="cargo test с крейтом embedded-hal 1.0; тест выполняется на ПК">✓ cargo test</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use embedded_hal::digital::OutputPin;
+
+/// Светодиод на произвольном выходном пине.
+pub struct Led&lt;P: OutputPin&gt; {
+    pin: P,
+    active_low: bool,
+}
+
+impl&lt;P: OutputPin&gt; Led&lt;P&gt; {
+    pub fn new(pin: P, active_low: bool) -&gt; Self {
+        Led { pin, active_low }
+    }
+
+    pub fn set(&amp;mut self, on: bool) -&gt; Result&lt;(), P::Error&gt; {
+        if on ^ self.active_low {
+            self.pin.set_high()
+        } else {
+            self.pin.set_low()
+        }
+    }
+
+    pub fn release(self) -&gt; P {
+        self.pin
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use core::convert::Infallible;
+    use embedded_hal::digital::ErrorType;
+
+    struct MockPin {
+        high: bool,
+        writes: u32,
+    }
+
+    impl ErrorType for MockPin {
+        type Error = Infallible;
+    }
+
+    impl OutputPin for MockPin {
+        fn set_low(&amp;mut self) -&gt; Result&lt;(), Infallible&gt; {
+            self.high = false;
+            self.writes += 1;
+            Ok(())
+        }
+        fn set_high(&amp;mut self) -&gt; Result&lt;(), Infallible&gt; {
+            self.high = true;
+            self.writes += 1;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn active_high() {
+        let mut led = Led::new(MockPin { high: false, writes: 0 }, false);
+        led.set(true).unwrap();
+        assert!(led.release().high);
+    }
+
+    #[test]
+    fn active_low_inverts_level() {
+        let mut led = Led::new(MockPin { high: false, writes: 0 }, true);
+        led.set(true).unwrap();    // включить: пин уходит в низкий уровень
+        let pin = led.release();
+        assert!(!pin.high);
+        assert_eq!(pin.writes, 1);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод тестов</span></figcaption><pre><code class="language-none">running 2 tests
+test tests::active_high ... ok
+test tests::active_low_inverts_level ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<p>Тот же <code>Led</code> заработает на STM32, RP2040 и nRF: достаточно передать любой пин HAL, реализующий <code>OutputPin</code>.</p>
+<h2 id="drayver-po-i-c-datchik-temperatury">Драйвер по I²C: датчик температуры<a class="anchor" href="#drayver-po-i-c-datchik-temperatury" aria-label="Ссылка на раздел">#</a></h2>
+<p>Типичный датчик (в примере — формат регистра семейства TMP102: 12 бит со знаком, шаг 0,0625 °C, старший байт первым, значение выровнено по левому краю 16-битного слова). Драйвер дженерик по трейту <code>I2c</code>; для теста подменяем шину:</p>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="cargo test с крейтом embedded-hal 1.0; тест выполняется на ПК">✓ cargo test</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use embedded_hal::i2c::I2c;
+
+const ADDR: u8 = 0x48;
+const REG_TEMP: u8 = 0x00;
+
+pub struct Tmp102&lt;I2C&gt; {
+    i2c: I2C,
+}
+
+impl&lt;I2C: I2c&gt; Tmp102&lt;I2C&gt; {
+    pub fn new(i2c: I2C) -&gt; Self {
+        Tmp102 { i2c }
+    }
+
+    /// Температура в сотых долях градуса Цельсия.
+    pub fn read_centi_celsius(&amp;mut self) -&gt; Result&lt;i32, I2C::Error&gt; {
+        let mut buf = [0u8; 2];
+        self.i2c.write_read(ADDR, &amp;[REG_TEMP], &amp;mut buf)?;
+        let raw = (i16::from_be_bytes(buf) &gt;&gt; 4) as i32; // арифметический сдвиг сохраняет знак
+        Ok(raw * 100 / 16)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use core::convert::Infallible;
+    use embedded_hal::i2c::{ErrorType, Operation};
+
+    struct FakeI2c {
+        reply: [u8; 2],
+    }
+
+    impl ErrorType for FakeI2c {
+        type Error = Infallible;
+    }
+
+    impl I2c for FakeI2c {
+        fn transaction(
+            &amp;mut self,
+            _address: u8,
+            operations: &amp;mut [Operation&lt;&#x27;_&gt;],
+        ) -&gt; Result&lt;(), Self::Error&gt; {
+            for op in operations {
+                if let Operation::Read(buf) = op {
+                    buf.copy_from_slice(&amp;self.reply);
+                }
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn positive_25_degrees() {
+        let mut t = Tmp102::new(FakeI2c { reply: [0x19, 0x00] });
+        assert_eq!(t.read_centi_celsius().unwrap(), 2500);
+    }
+
+    #[test]
+    fn negative_25_degrees() {
+        let mut t = Tmp102::new(FakeI2c { reply: [0xE7, 0x00] });
+        assert_eq!(t.read_centi_celsius().unwrap(), -2500);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод тестов</span></figcaption><pre><code class="language-none">running 2 tests
+test tests::negative_25_degrees ... ok
+test tests::positive_25_degrees ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<aside class="callout c-compare"><p class="callout-title">Сравнение с C</p><p>В C аналогичную подмену обычно делают указателями на функции или <code>#ifdef</code>. Здесь подмена — обычная замена типа-параметра: ни накладных расходов (мономорфизация, как у шаблонов C++), ни макросов.</p></aside>
+<aside class="callout tip"><p class="callout-title">Своё устройство — свой драйвер</p><p>Прежде чем писать драйвер, поищите на crates.io: для большинства популярных датчиков и дисплеев он уже есть (ищите по ключу <code>embedded-hal-driver</code>).</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../embedded/no-std.html"><small>← Назад</small>no_std и прошивка без ОС</a><a class="next" href="../embedded/tooling.html"><small>Дальше →</small>Инструменты: прошивка и отладка</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#sloi-ekosistemy">Слои экосистемы</a></li><li><a href="#osnovnye-treyty">Основные трейты</a></li><li><a href="#type-state-rezhim-pina-v-tipe">Type-state: режим пина в типе</a></li><li><a href="#drayver-ne-zavisyaschiy-ot-platy">Драйвер, не зависящий от платы</a></li><li><a href="#drayver-po-i-c-datchik-temperatury">Драйвер по I²C: датчик температуры</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

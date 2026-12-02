@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Инструменты: прошивка и отладка — Справочник по языку Rust</title>
+<meta name="description" content="Целевые платформы thumbv7em-none-eabihf, rustup target, .cargo/config.toml, probe-rs, cargo embed, defmt, размер прошивки и типичный Cargo.toml для МК.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html" aria-current="page">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../embedded/index.html">Rust для embedded</a><span>/</span>Инструменты: прошивка и отладка</nav>
+<h1>Инструменты: прошивка и отладка</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Инструменты Rust для встраиваемых систем сводятся к трём действиям: <strong>собрать</strong> под нужное ядро, <strong>прошить</strong> и <strong>отладить</strong>. Все они вызываются через <code>cargo</code>.</p>
+<h2 id="tselevaya-platforma-target">Целевая платформа (target)<a class="anchor" href="#tselevaya-platforma-target" aria-label="Ссылка на раздел">#</a></h2>
+<p>Rust — кросс-компилятор по своей природе: нужную платформу просто добавляют через <code>rustup</code>.</p>
+<figure class="code"><figcaption><span class="file">терминал</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-bash">rustup target add thumbv7em-none-eabihf</code></pre></figure>
+<p>Имя платформы читается слева направо: <strong>архитектура</strong> — <strong>производитель/ОС</strong> — <strong>ABI</strong>. У <code>thumbv7em-none-eabihf</code> это Thumb-2, «без ОС» (<code>none</code>), EABI с аппаратной плавающей точкой (<code>hf</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Ядра</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thumbv6m-none-eabi</code></td>
+<td>Cortex-M0, M0+</td>
+</tr>
+<tr>
+<td><code>thumbv7m-none-eabi</code></td>
+<td>Cortex-M3</td>
+</tr>
+<tr>
+<td><code>thumbv7em-none-eabi</code></td>
+<td>Cortex-M4, M7 без FPU</td>
+</tr>
+<tr>
+<td><code>thumbv7em-none-eabihf</code></td>
+<td>Cortex-M4F, M7 с FPU</td>
+</tr>
+<tr>
+<td><code>thumbv8m.main-none-eabihf</code></td>
+<td>Cortex-M33 с FPU</td>
+</tr>
+<tr>
+<td><code>riscv32imc-unknown-none-elf</code></td>
+<td>RISC-V (например, ESP32-C3)</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout c-compare"><p class="callout-title">Сравнение с C</p><p>Вместо поиска и установки <code>arm-none-eabi-gcc</code> и ручной настройки флагов <code>-mcpu</code>, <code>-mfloat-abi</code> вы ставите одну цель через <code>rustup</code>. Линкер уже входит в состав Rust (<code>rust-lld</code>).</p></aside>
+<h2 id="cargo-toml-proshivki">Cargo.toml прошивки<a class="anchor" href="#cargo-toml-proshivki" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">Cargo.toml</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-toml">[package]
+name = &quot;blinky&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2024&quot;
+
+[dependencies]
+cortex-m = { version = &quot;0.7&quot;, features = [&quot;critical-section-single-core&quot;] }
+cortex-m-rt = &quot;0.7&quot;
+embedded-hal = &quot;1.0&quot;
+panic-halt = &quot;1.0&quot;
+
+[profile.release]
+opt-level = &quot;s&quot;     # оптимизировать размер
+lto = true
+codegen-units = 1
+debug = true        # отладочная информация не попадает во Flash
+panic = &quot;abort&quot;</code></pre></figure>
+<p>Строка <code>debug = true</code> у новичков вызывает вопрос: «раздуется ли прошивка?» Нет: символы отладки лежат в ELF-файле и не загружаются в память МК.</p>
+<h2 id="cargo-config-toml">.cargo/config.toml<a class="anchor" href="#cargo-config-toml" aria-label="Ссылка на раздел">#</a></h2>
+<p>Чтобы не писать длинные параметры при каждом запуске, их фиксируют в проекте:</p>
+<figure class="code"><figcaption><span class="file">.cargo/config.toml</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-toml">[build]
+target = &quot;thumbv7em-none-eabihf&quot;
+
+[target.thumbv7em-none-eabihf]
+runner = &quot;probe-rs run --chip STM32F411RETx&quot;
+rustflags = [&quot;-C&quot;, &quot;link-arg=-Tlink.x&quot;]</code></pre></figure>
+<p>Теперь <code>cargo run --release</code> соберёт проект, прошьёт его и запустит. Имя чипа в <code>--chip</code> замените на своё: список поддерживаемых даёт <code>probe-rs chip list</code>. Скрипт <code>link.x</code> поставляется с <code>cortex-m-rt</code> и сам подключает ваш <code>memory.x</code>.</p>
+<h2 id="probe-rs-proshivka-i-otladka">probe-rs: прошивка и отладка<a class="anchor" href="#probe-rs-proshivka-i-otladka" aria-label="Ссылка на раздел">#</a></h2>
+<p><strong>probe-rs</strong> — набор утилит на Rust для работы с отладчиками (ST-Link, J-Link, CMSIS-DAP и др.) по SWD/JTAG. Он заменяет связку OpenOCD и GDB в простых сценариях:</p>
+<figure class="code"><figcaption><span class="file">терминал</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-bash">cargo install probe-rs-tools --locked   # ставит probe-rs, cargo-flash, cargo-embed (с Cargo 1.100 --locked подразумевается)
+probe-rs list                           # какие отладчики видны
+probe-rs run --chip STM32F411RETx target/thumbv7em-none-eabihf/release/blinky
+cargo flash --release --chip STM32F411RETx
+cargo embed --release                   # прошивка + RTT-лог + (по желанию) GDB-сервер</code></pre></figure>
+<p>Сборка из исходников занимает несколько минут; проект probe-rs рекомендует готовые бинарные сборки — установочный скрипт или <code>cargo binstall probe-rs-tools</code> (<a href="https://probe.rs/docs/getting-started/installation/">инструкция</a>). Для некоторых отладчиков в Windows понадобится драйвер WinUSB (его ставят утилитой Zadig), а в Linux — правило <code>udev</code>; подробности смотрите в документации probe-rs для вашего отладчика.</p>
+<h2 id="logirovanie-defmt-i-rtt">Логирование: defmt и RTT<a class="anchor" href="#logirovanie-defmt-i-rtt" aria-label="Ссылка на раздел">#</a></h2>
+<p>Вместо <code>printf</code> через UART в Rust популярен <strong><code>defmt</code></strong>: строки форматирования остаются на ПК, а в МК передаются только индексы и значения. Данные идут через отладчик по каналу <strong>RTT</strong> (Real-Time Transfer) и не требуют настройки UART.</p>
+<figure class="code"><figcaption><span class="file">Cargo.toml (дополнение)</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-toml">[dependencies]
+defmt = &quot;1&quot;
+defmt-rtt = &quot;1&quot;
+panic-probe = { version = &quot;1.0&quot;, features = [&quot;print-defmt&quot;] }</code></pre></figure>
+<figure class="code"><figcaption><span class="file">src/main.rs (фрагмент)</span><span class="badge frag">фрагмент</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use defmt_rtt as _;      // транспорт для логов
+use panic_probe as _;    // паника печатается через defmt и останавливает ядро
+
+#[cortex_m_rt::entry]
+fn main() -&gt; ! {
+    defmt::info!(&quot;старт, версия {}&quot;, 1);
+    loop {
+        defmt::debug!(&quot;значение = {=u32}&quot;, 42);
+        cortex_m::asm::wfi();
+    }
+}</code></pre></figure>
+<p>Для <code>defmt</code> нужен ещё один скрипт компоновщика: добавьте <code>"-C", "link-arg=-Tdefmt.x"</code> в <code>rustflags</code> из <code>.cargo/config.toml</code>. Уровень вывода задаётся переменной окружения <code>DEFMT_LOG</code> (например, <code>DEFMT_LOG=debug</code>).</p>
+<h2 id="razmer-i-soderzhimoe-proshivki">Размер и содержимое прошивки<a class="anchor" href="#razmer-i-soderzhimoe-proshivki" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">терминал</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-bash">cargo install cargo-binutils
+rustup component add llvm-tools
+cargo size --release -- -A            # размер секций .text, .rodata, .data, .bss
+cargo objcopy --release -- -O binary firmware.bin   # «сырой» образ для загрузчика
+cargo objdump --release -- -d | less   # дизассемблер</code></pre></figure>
+<aside class="callout tip"><p class="callout-title">Стек и flip-link</p><p>Классическая беда МК — переполнение стека, которое молча портит <code>.data</code>/<code>.bss</code>. Линкер-обёртка <strong><code>flip-link</code></strong> переставляет секции так, что стек растёт в «пустое» место и при переполнении происходит аппаратное исключение, а не тихая порча памяти. Подключается одной строкой в <code>.cargo/config.toml</code>: <code>linker = "flip-link"</code>.</p></aside>
+<h2 id="gotovye-shablony-proekta">Готовые шаблоны проекта<a class="anchor" href="#gotovye-shablony-proekta" aria-label="Ссылка на раздел">#</a></h2>
+<p>Чтобы не собирать конфигурацию вручную, начинают с шаблона:</p>
+<ul>
+<li><code>cortex-m-quickstart</code>: минимальный шаблон для Cortex-M;</li>
+<li><code>app-template</code> проекта Knurling (<code>cargo generate --git https://github.com/knurling-rs/app-template</code>): сразу <code>defmt</code>, <code>probe-rs</code>, <code>flip-link</code> и тесты на железе;</li>
+<li>шаблоны Embassy и RTIC в их репозиториях.</li>
+</ul>
+<h2 id="tipichnye-problemy">Типичные проблемы<a class="anchor" href="#tipichnye-problemy" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>can't find crate for 'std'</code></td>
+<td>не указан <code>#![no_std]</code> или не добавлен target</td>
+</tr>
+<tr>
+<td><code>undefined symbol: _stack_start</code> или ошибки <code>memory.x</code></td>
+<td>нет <code>memory.x</code> или нет <code>-Tlink.x</code> в <code>rustflags</code></td>
+</tr>
+<tr>
+<td><code>no probe was found</code></td>
+<td>отладчик не подключён, нет драйвера или правила udev</td>
+</tr>
+<tr>
+<td>прошивка «зависла» после паники</td>
+<td>активен <code>panic-halt</code>; для диагностики подключите <code>panic-probe</code> и <code>defmt</code></td>
+</tr>
+<tr>
+<td><code>a #[panic_handler] is required</code></td>
+<td>не подключён крейт паники: <code>use panic_halt as _;</code></td>
+</tr>
+</tbody>
+</table>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../embedded/embedded-hal.html"><small>← Назад</small>embedded-hal и драйверы</a><a class="next" href="../library/index.html"><small>Дальше →</small>Глава 13. Стандартная библиотека</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#tselevaya-platforma-target">Целевая платформа (target)</a></li><li><a href="#cargo-toml-proshivki">Cargo.toml прошивки</a></li><li><a href="#cargo-config-toml">.cargo/config.toml</a></li><li><a href="#probe-rs-proshivka-i-otladka">probe-rs: прошивка и отладка</a></li><li><a href="#logirovanie-defmt-i-rtt">Логирование: defmt и RTT</a></li><li><a href="#razmer-i-soderzhimoe-proshivki">Размер и содержимое прошивки</a></li><li><a href="#gotovye-shablony-proekta">Готовые шаблоны проекта</a></li><li><a href="#tipichnye-problemy">Типичные проблемы</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

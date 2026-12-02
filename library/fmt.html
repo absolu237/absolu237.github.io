@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Форматированный вывод — Справочник по языку Rust</title>
+<meta name="description" content="Макросы println!, format!, write!, спецификаторы формата (ширина, точность, система счисления), трейты Display и Debug и вывод структур.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html" aria-current="page">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../library/index.html">Стандартная библиотека</a><span>/</span>Форматированный вывод</nav>
+<h1>Форматированный вывод</h1>
+<p class="post-meta">≈ 5 мин чтения</p><p class="lead">Все макросы форматирования — <code>println!</code>, <code>print!</code>, <code>eprintln!</code> (в stderr), <code>format!</code> (возвращает <code>String</code>), <code>write!</code>/<code>writeln!</code> (в любой приёмник) и <code>panic!</code> — используют одну и ту же мини-грамматику строки формата. Она проверяется <strong>на этапе компиляции</strong>: несовпадение числа аргументов или недопустимый тип — это ошибка сборки, а не «мусор» в выводе, как с <code>printf</code>.</p>
+<h2 id="osnovy">Основы<a class="anchor" href="#osnovy" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let name = &quot;Рита&quot;;
+    let age = 21;
+
+    println!(&quot;Привет, {}!&quot;, name);              // позиционный аргумент
+    println!(&quot;{name} - {age} года&quot;);            // имена из окружения (с Rust 1.58)
+    println!(&quot;{0} {1} {0}&quot;, &quot;ab&quot;, &quot;cd&quot;);        // по номеру
+    println!(&quot;{who} любит {what}&quot;, who = &quot;Он&quot;, what = &quot;Rust&quot;);
+    println!(&quot;фигурные скобки: {{}}&quot;);          // экранирование
+    let s = format!(&quot;{name}:{age}&quot;);
+    println!(&quot;{s} ({} байт)&quot;, s.len());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Привет, Рита!
+Рита - 21 года
+ab cd ab
+Он любит Rust
+фигурные скобки: {}
+Рита:21 (11 байт)</code></pre></figure>
+<p>В <code>{name}</code> можно использовать только <strong>идентификаторы</strong>, не выражения: <code>{a + b}</code> не сработает, выражение передают аргументом: <code>{}</code>, <code>a + b</code>.</p>
+<h2 id="spetsifikatory">Спецификаторы<a class="anchor" href="#spetsifikatory" aria-label="Ссылка на раздел">#</a></h2>
+<p>Общий вид: <code>{[аргумент]:[заполнитель][выравнивание][знак][#][0][ширина][.точность][тип]}</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Смысл</th>
+<th>Пример результата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{:5}</code></td>
+<td>ширина 5</td>
+<td><code>"   42"</code> для чисел, <code>"ab   "</code> для строк</td>
+</tr>
+<tr>
+<td><code>{:&lt;5}</code> <code>{:^5}</code> <code>{:&gt;5}</code></td>
+<td>выравнивание слева, по центру, справа</td>
+<td><code>"42   "</code>, <code>" 42  "</code>, <code>"   42"</code></td>
+</tr>
+<tr>
+<td><code>{:*^9}</code></td>
+<td>заполнитель <code>*</code> и центр</td>
+<td><code>***abc***</code></td>
+</tr>
+<tr>
+<td><code>{:05}</code></td>
+<td>дополнить нулями</td>
+<td><code>00042</code></td>
+</tr>
+<tr>
+<td><code>{:+}</code></td>
+<td>всегда показывать знак</td>
+<td><code>+42</code></td>
+</tr>
+<tr>
+<td><code>{:.2}</code></td>
+<td>2 знака после запятой (для строк — обрезать)</td>
+<td><code>3.14</code></td>
+</tr>
+<tr>
+<td><code>{:x}</code> <code>{:X}</code></td>
+<td>шестнадцатеричное</td>
+<td><code>ff</code>, <code>FF</code></td>
+</tr>
+<tr>
+<td><code>{:#x}</code></td>
+<td>с префиксом</td>
+<td><code>0xff</code></td>
+</tr>
+<tr>
+<td><code>{:b}</code> <code>{:o}</code></td>
+<td>двоичное, восьмеричное</td>
+<td><code>101</code>, <code>17</code></td>
+</tr>
+<tr>
+<td><code>{:#010b}</code></td>
+<td>префикс + нули + ширина 10</td>
+<td><code>0b00000101</code></td>
+</tr>
+<tr>
+<td><code>{:e}</code></td>
+<td>научная запись</td>
+<td><code>1.5e3</code></td>
+</tr>
+<tr>
+<td><code>{:?}</code></td>
+<td>отладочный вывод (<code>Debug</code>)</td>
+<td><code>"текст"</code> с кавычками</td>
+</tr>
+<tr>
+<td><code>{:#?}</code></td>
+<td>то же, но «красиво» в несколько строк</td>
+<td></td>
+</tr>
+<tr>
+<td><code>{:&gt;w$}</code> / <code>{:.p$}</code> / <code>{:.*}</code></td>
+<td>ширина и точность из аргументов</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let pi = 3.14159265;
+    let n = 255;
+
+    println!(&quot;[{:8.3}] [{:&lt;8.3}] [{:^8.3}]&quot;, pi, pi, pi);
+    println!(&quot;[{:*^9}] [{:+}] [{:05}]&quot;, &quot;abc&quot;, 42, 42);
+    println!(&quot;{n:x} {n:X} {n:#x} {n:o} {n:b} {n:#010b}&quot;);
+    println!(&quot;{:e}&quot;, 1500.0_f64);
+
+    let width = 10;
+    let prec = 2;
+    println!(&quot;[{:&gt;width$.prec$}]&quot;, pi);
+    println!(&quot;[{:&gt;1$}]&quot;, &quot;r&quot;, 4);        // ширина — аргумент №1
+    println!(&quot;[{:.*}]&quot;, 3, pi);          // точность и значение — два аргумента подряд
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[   3.142] [3.142   ] [ 3.142  ]
+[***abc***] [+42] [00042]
+ff FF 0xff 377 11111111 0b11111111
+1.5e3
+[      3.14]
+[   r]
+[3.142]</code></pre></figure>
+<p>Обратите внимание: <code>{:&gt;1$}</code> берёт ширину из аргумента с номером 1, а <code>{:.*}</code> потребляет сразу два аргумента — сначала точность, затем значение.</p>
+<h2 id="display-i-debug">Display и Debug<a class="anchor" href="#display-i-debug" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li><strong><code>Display</code></strong> (<code>{}</code>) — «для людей». Реализуется <strong>вручную</strong>: у большинства типов формат не очевиден.</li>
+<li><strong><code>Debug</code></strong> (<code>{:?}</code>) — «для разработчиков». Обычно через <code>#[derive(Debug)]</code>.</li>
+</ul>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::fmt;
+
+#[derive(Debug)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl fmt::Display for Point {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;&#x27;_&gt;) -&gt; fmt::Result {
+        write!(f, &quot;({}, {})&quot;, self.x, self.y)
+    }
+}
+
+fn main() {
+    let p = Point { x: 3, y: -4 };
+    println!(&quot;{p}&quot;);
+    println!(&quot;{p:?}&quot;);
+    println!(&quot;{p:#?}&quot;);
+    println!(&quot;[{:&gt;10}]&quot;, p.to_string()); // ширина для своего Display: через to_string
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">(3, -4)
+Point { x: 3, y: -4 }
+Point {
+    x: 3,
+    y: -4,
+}
+[   (3, -4)]</code></pre></figure>
+<p>Нюанс: ширина <code>{:&gt;10}</code> у собственного <code>Display</code> сама не применится — <code>write!</code> внутри <code>fmt</code> её игнорирует. Если нужно, используйте <code>f.pad(...)</code> либо превращайте в строку, как в последней строке. А с Rust 1.93 «одноразовый» <code>Display</code> можно собрать из замыкания: <code>fmt::from_fn(|f| write!(f, "0x{:02X}", v))</code>.</p>
+<p>Сообщения для <strong>пользователя</strong> выводят через <code>Display</code>, отладочные — через <code>Debug</code>. Типы ошибок реализуют <code>Display</code> и <code>std::error::Error</code> (подробнее в главе <a href="../errors/custom-errors.html">про собственные ошибки</a>).</p>
+<h2 id="write-v-proizvolnyy-priemnik">write! в произвольный приёмник<a class="anchor" href="#write-v-proizvolnyy-priemnik" aria-label="Ссылка на раздел">#</a></h2>
+<p>Макрос <code>write!</code> работает с любым значением, у которого есть метод <code>write_fmt</code>: то есть с <code>String</code> (через <code>fmt::Write</code>), с файлами и потоками (через <code>io::Write</code>):</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::fmt::Write as _;
+
+fn main() {
+    let mut s = String::new();
+    write!(s, &quot;{}-{}&quot;, 1, 2).unwrap();
+    writeln!(s, &quot;!&quot;).unwrap();
+    writeln!(s, &quot;{:&gt;4}|{:&lt;4}|&quot;, &quot;a&quot;, &quot;b&quot;).unwrap();
+    print!(&quot;{s}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">1-2!
+   a|b   |</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">Форматирование без std</p><p>Макрос <code>format!</code> возвращает <code>String</code>, а значит требует <code>alloc</code>. На МК используют <code>write!</code> в буфер фиксированной ёмкости (<code>heapless::String&lt;N&gt;</code>) или напрямую в UART, реализовав для него <code>core::fmt::Write</code>. Сами спецификаторы (<code>{:02x}</code>, <code>{:&gt;5}</code>) — часть <code>core::fmt</code> и работают везде. А <code>defmt</code> (см. главу про <a href="../embedded/tooling.html">инструменты</a>) использует похожий синтаксис, но с типами: <code>{=u8}</code>, <code>{:x}</code>.</p></aside>
+<h2 id="tipichnye-oshibki">Типичные ошибки<a class="anchor" href="#tipichnye-oshibki" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Secret(u32);
+
+fn main() {
+    let s = Secret(7);
+    println!(&quot;{}&quot;, s);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0277]: `Secret` doesn&#x27;t implement `std::fmt::Display`
+ --&gt; src/main.rs:5:20
+  |
+5 |     println!(&quot;{}&quot;, s);
+  |               --   ^ `Secret` cannot be formatted with the default formatter
+  |               |
+  |               required by this formatting parameter
+  |
+help: the trait `std::fmt::Display` is not implemented for `Secret`
+ --&gt; src/main.rs:1:1
+  |
+1 | struct Secret(u32);
+  | ^^^^^^^^^^^^^
+  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+
+For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
+<p>Для вывода через <code>{}</code> нужна реализация <code>Display</code>; для <code>{:?}</code> — <code>Debug</code> (достаточно <code>#[derive(Debug)]</code>).</p>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../library/index.html"><small>← Назад</small>Глава 13. Стандартная библиотека</a><a class="next" href="../library/io-fs.html"><small>Дальше →</small>Ввод-вывод, файлы и аргументы</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#osnovy">Основы</a></li><li><a href="#spetsifikatory">Спецификаторы</a></li><li><a href="#display-i-debug">Display и Debug</a></li><li><a href="#write-v-proizvolnyy-priemnik">write! в произвольный приёмник</a></li><li><a href="#tipichnye-oshibki">Типичные ошибки</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

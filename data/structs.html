@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Структуры — Справочник по языку Rust</title>
+<meta name="description" content="Именованные структуры, кортежные и unit-структуры, методы и ассоциированные функции, derive(Debug), синтаксис обновления.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html" aria-current="page">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../data/index.html">Структуры и перечисления</a><span>/</span>Структуры</nav>
+<h1>Структуры</h1>
+<p class="post-meta">≈ 3 мин чтения</p><p class="lead"><strong>Структура</strong> группирует связанные значения под одним именем. Поля структуры <strong>владеют</strong> своими данными, поэтому структура с <code>String</code> внутри не <code>Copy</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">#[derive(Debug, Clone)]
+struct User {
+    name: String,
+    active: bool,
+    logins: u32,
+}
+
+fn build_user(name: String) -&gt; User {
+    User { name, active: true, logins: 1 }   // сокращённая запись: name вместо name: name
+}
+
+fn main() {
+    let u1 = build_user(String::from(&quot;anna&quot;));
+    let u2 = User { name: String::from(&quot;boris&quot;), ..u1.clone() };  // остальные поля из u1
+    println!(&quot;{u1:?}&quot;);
+    println!(&quot;{u2:#?}&quot;);
+    println!(&quot;{} вошёл {} раз, активен: {}&quot;, u2.name, u2.logins, u2.active);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">User { name: &quot;anna&quot;, active: true, logins: 1 }
+User {
+    name: &quot;boris&quot;,
+    active: true,
+    logins: 1,
+}
+boris вошёл 1 раз, активен: true</code></pre></figure>
+<p><code>#[derive(Debug)]</code> генерирует реализацию трейта <code>Debug</code>: она нужна для печати через <code>{:?}</code> (в одну строку) и <code>{:#?}</code> (с отступами). Без неё или без <code>Display</code> печать структуры не скомпилируется:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct P {
+    x: i32,
+}
+
+fn main() {
+    let p = P { x: 1 };
+    println!(&quot;{p}&quot;);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0277]: `P` doesn&#x27;t implement `std::fmt::Display`
+ --&gt; src/main.rs:7:15
+  |
+7 |     println!(&quot;{p}&quot;);
+  |               ^^^ `P` cannot be formatted with the default formatter
+  |
+help: the trait `std::fmt::Display` is not implemented for `P`
+ --&gt; src/main.rs:1:1
+  |
+1 | struct P {
+  | ^^^^^^^^
+  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+
+For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
+<h2 id="metody-i-assotsiirovannye-funktsii">Методы и ассоциированные функции<a class="anchor" href="#metody-i-assotsiirovannye-funktsii" aria-label="Ссылка на раздел">#</a></h2>
+<p>Методы объявляют в блоке <code>impl</code>. Первый параметр — <code>self</code> в одной из форм:</p>
+<table>
+<thead>
+<tr>
+<th>Форма</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;self</code></td>
+<td>читает экземпляр (самый частый случай)</td>
+</tr>
+<tr>
+<td><code>&amp;mut self</code></td>
+<td>изменяет экземпляр</td>
+</tr>
+<tr>
+<td><code>self</code></td>
+<td>забирает владение (например, для преобразования в другой тип)</td>
+</tr>
+</tbody>
+</table>
+<p>Функции без <code>self</code> называются <strong>ассоциированными</strong> и вызываются через <code>Тип::имя()</code>; по соглашению конструктор называется <code>new</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">#[derive(Debug)]
+struct Rect {
+    w: u32,
+    h: u32,
+}
+
+impl Rect {
+    fn new(w: u32, h: u32) -&gt; Self {
+        Self { w, h }
+    }
+
+    fn square(side: u32) -&gt; Self {
+        Self::new(side, side)
+    }
+
+    fn area(&amp;self) -&gt; u32 {
+        self.w * self.h
+    }
+
+    fn can_hold(&amp;self, other: &amp;Rect) -&gt; bool {
+        self.w &gt; other.w &amp;&amp; self.h &gt; other.h
+    }
+
+    fn scale(&amp;mut self, k: u32) {
+        self.w *= k;
+        self.h *= k;
+    }
+}
+
+fn main() {
+    let mut r = Rect::new(30, 50);
+    println!(&quot;{}&quot;, r.area());
+    r.scale(2);
+    println!(&quot;{r:?}&quot;);
+    println!(&quot;{}&quot;, Rect::square(10).can_hold(&amp;Rect::new(5, 5)));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">1500
+Rect { w: 60, h: 100 }
+true</code></pre></figure>
+<p>Вызов <code>r.area()</code> — это сокращение для <code>Rect::area(&amp;r)</code>: компилятор сам подставляет <code>&amp;</code>, <code>&amp;mut</code> или <code>*</code> (автоматическая ссылка и разыменование).</p>
+<h2 id="kortezhnye-i-unit-struktury">Кортежные и unit-структуры<a class="anchor" href="#kortezhnye-i-unit-struktury" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Meters(f64);          // кортежная структура: «новый тип» (newtype)
+struct Seconds(f64);
+struct Marker;               // unit-структура без полей
+
+fn speed(d: Meters, t: Seconds) -&gt; f64 {
+    d.0 / t.0
+}
+
+fn main() {
+    let _m = Marker;
+    println!(&quot;{}&quot;, speed(Meters(100.0), Seconds(9.58)));
+    // speed(Seconds(1.0), Meters(2.0)); // ошибка: перепутаны типы
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">10.438413361169102</code></pre></figure>
+<p>Паттерн <strong>newtype</strong> не добавляет накладных расходов в рантайме, но не даёт перепутать метры с секундами на уровне типов.</p>
+<aside class="callout embedded"><p class="callout-title">Типы вместо комментариев</p><p>В embedded-коде newtype используют для единиц (<code>Hertz(u32)</code>, <code>Millivolts(u16)</code>), а структуры без полей — как «маркеры состояния» (type-state): пин <code>Pin&lt;Output&gt;</code> и пин <code>Pin&lt;Input&gt;</code> — разные типы, и вызвать <code>set_high()</code> на входе не получится. Подробнее — в разделе <a href="../embedded/embedded-hal.html">embedded-hal</a>.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Из C</p><p>Структура Rust — аналог <code>struct</code> в C, но порядок полей и их размещение в памяти <strong>не гарантированы</strong>: компилятор вправе переставлять поля, чтобы уменьшить размер. Для совместимости с C (например, для регистров и протоколов) используют <code>#[repr(C)]</code>.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../data/index.html"><small>← Назад</small>Глава 4. Структуры и перечисления</a><a class="next" href="../data/enums.html"><small>Дальше →</small>Перечисления</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#metody-i-assotsiirovannye-funktsii">Методы и ассоциированные функции</a></li><li><a href="#kortezhnye-i-unit-struktury">Кортежные и unit-структуры</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

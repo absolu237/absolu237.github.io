@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>unsafe и сырые указатели — Справочник по языку Rust</title>
+<meta name="description" content="Что разрешает unsafe в Rust, сырые указатели, безопасные обёртки над небезопасным кодом, FFI, volatile для регистров и правила написания unsafe.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html" aria-current="page">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../memory/index.html">Умные указатели и unsafe</a><span>/</span>unsafe и сырые указатели</nav>
+<h1>unsafe и сырые указатели</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Компилятор Rust консервативен: иногда безопасная программа отвергается, потому что компилятор не может доказать её корректность. А для работы с железом, ОС и C-библиотеками нужны операции, которые доказать вообще нельзя. Для этого есть блок <code>unsafe</code>: он <strong>не отключает</strong> проверки (владение, типы и времена жизни работают как обычно), а лишь разрешает пять дополнительных действий:</p>
+<ol>
+<li>разыменовывать сырые указатели <code>*const T</code> и <code>*mut T</code>;</li>
+<li>вызывать <code>unsafe</code>-функции (включая внешние, из C);</li>
+<li>читать и изменять изменяемые <code>static mut</code> переменные;</li>
+<li>реализовывать <code>unsafe</code>-трейты (например, <code>Send</code>, <code>Sync</code>);</li>
+<li>читать поля объединений <code>union</code>.</li>
+</ol>
+<p>За корректность этих действий отвечает <strong>программист</strong>: нарушение даёт неопределённое поведение, как в C.</p>
+<h2 id="syrye-ukazateli">Сырые указатели<a class="anchor" href="#syrye-ukazateli" aria-label="Ссылка на раздел">#</a></h2>
+<p>В отличие от ссылок, сырые указатели могут быть нулевыми, не обязаны указывать на действительные данные и не подчиняются правилам заимствования. <strong>Создавать</strong> их можно в безопасном коде, <strong>разыменовывать</strong> — только в <code>unsafe</code>:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let x = 1;
+    let p = &amp;raw const x;
+    println!(&quot;{}&quot;, *p);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+ --&gt; src/main.rs:4:20
+  |
+4 |     println!(&quot;{}&quot;, *p);
+  |                    ^^ dereference of raw pointer
+  |
+  = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.</code></pre></figure>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut num = 5;
+    let r1 = &amp;raw const num;
+    let r2 = &amp;raw mut num;
+    unsafe {
+        *r2 += 1;
+        println!(&quot;{} {}&quot;, *r1, *r2);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">6 6</code></pre></figure>
+<h2 id="bezopasnaya-obertka-vokrug-unsafe">Безопасная обёртка вокруг unsafe<a class="anchor" href="#bezopasnaya-obertka-vokrug-unsafe" aria-label="Ссылка на раздел">#</a></h2>
+<p>Хорошая практика — спрятать <code>unsafe</code> внутрь небольшой функции с безопасным интерфейсом. Так устроена и стандартная библиотека. Пример — <code>split_at_mut</code>: две изменяемые части одного среза, которые компилятор сам не сможет признать непересекающимися:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::slice;
+
+fn my_split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+    let len = values.len();
+    let ptr = values.as_mut_ptr();
+    assert!(mid &lt;= len);
+    // SAFETY: mid &lt;= len, поэтому срезы не пересекаются и оба лежат внутри values,
+    // а времена жизни результатов привязаны к values.
+    unsafe {
+        (
+            slice::from_raw_parts_mut(ptr, mid),
+            slice::from_raw_parts_mut(ptr.add(mid), len - mid),
+        )
+    }
+}
+
+fn main() {
+    let mut v = [1, 2, 3, 4, 5];
+    let (a, b) = my_split_at_mut(&amp;mut v, 2);
+    a[0] = 10;
+    b[0] = 30;
+    println!(&quot;{v:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[10, 2, 30, 4, 5]</code></pre></figure>
+<p>Договорённость: перед каждым <code>unsafe</code>-блоком пишут комментарий <code>// SAFETY: …</code> — почему инварианты выполнены.</p>
+<h2 id="vyzov-funktsiy-c-ffi">Вызов функций C (FFI)<a class="anchor" href="#vyzov-funktsiy-c-ffi" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">unsafe extern &quot;C&quot; {
+    fn abs(x: i32) -&gt; i32;      // из libc
+}
+
+fn main() {
+    // SAFETY: abs — чистая функция, принимает любое i32 (кроме i32::MIN, дающего неопределённость)
+    println!(&quot;{}&quot;, unsafe { abs(-7) });
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">7</code></pre></figure>
+<p>Для типов, которые пересекают границу с C, используют <code>#[repr(C)]</code>: он фиксирует порядок и выравнивание полей, как в C. Запись <code>unsafe extern</code> стабильна с Rust 1.82 и обязательна в редакции 2024.</p>
+<h2 id="globalnoe-sostoyanie">Глобальное состояние<a class="anchor" href="#globalnoe-sostoyanie" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>static mut</code> — источник неопределённого поведения при гонках, и в редакции 2024 ссылки на него запрещены по умолчанию. Вместо него используйте атомики, <code>Mutex</code> или <code>OnceLock</code>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::sync::atomic::{AtomicU32, Ordering};
+
+static COUNTER: AtomicU32 = AtomicU32::new(0);
+
+fn main() {
+    COUNTER.fetch_add(1, Ordering::Relaxed);
+    COUNTER.fetch_add(2, Ordering::Relaxed);
+    println!(&quot;{}&quot;, COUNTER.load(Ordering::Relaxed));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">3</code></pre></figure>
+<h2 id="volatile-dostup-k-registram">Volatile-доступ к регистрам<a class="anchor" href="#volatile-dostup-k-registram" aria-label="Ссылка на раздел">#</a></h2>
+<p>Обращения к регистрам периферии нельзя оптимизировать (убирать повторные чтения, менять порядок). Для этого служат <code>read_volatile</code> и <code>write_volatile</code>. Ниже вместо настоящего регистра — обычная переменная:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use core::ptr::{read_volatile, write_volatile};
+
+fn main() {
+    let mut fake_reg: u32 = 0;             // имитация регистра
+    let reg = &amp;raw mut fake_reg;
+    unsafe {
+        write_volatile(reg, 0b1010);
+        let v = read_volatile(reg);
+        println!(&quot;{v:#06b}&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">0b1010</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">Как embedded Rust прячет unsafe</p><p>На МК адрес регистра — это константа: <code>0x4002_0C14 as *mut u32</code>. Крейт <strong>PAC</strong> (генерируется утилитой <code>svd2rust</code> из SVD-описания чипа) оборачивает такие обращения в безопасные методы вида <code>gpioa.odr().modify(|_, w| w.odr5().set_bit())</code> (с svd2rust 0.31 регистры — методы, а не поля), так что в прикладном коде <code>unsafe</code> не нужен. Он сосредоточен в нескольких проверяемых местах: PAC, HAL и несколько операций (<code>Peripherals::steal()</code>, запись «сырых» битов, критические секции). Обычный <code>Peripherals::take()</code> безопасен: повторный вызов просто вернёт <code>None</code>.</p></aside>
+<h2 id="pravila-horoshego-unsafe">Правила хорошего unsafe<a class="anchor" href="#pravila-horoshego-unsafe" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li>Держите блоки маленькими и избегайте <code>unsafe</code> в публичном API без необходимости.</li>
+<li>Документируйте условия корректности (<code># Safety</code> для <code>unsafe fn</code>, <code>// SAFETY:</code> для блоков).</li>
+<li>Проверяйте код инструментом <strong>Miri</strong> (<code>cargo +nightly miri test</code>): он находит многие виды неопределённого поведения при выполнении тестов.</li>
+<li>Прежде чем писать <code>unsafe</code>, проверьте, нет ли готового безопасного решения в <code>std</code> или у проверенного крейта.</li>
+</ul>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../memory/rc-refcell.html"><small>← Назад</small>Rc, Weak и RefCell</a><a class="next" href="../concurrency/index.html"><small>Дальше →</small>Глава 11. Многопоточность</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#syrye-ukazateli">Сырые указатели</a></li><li><a href="#bezopasnaya-obertka-vokrug-unsafe">Безопасная обёртка вокруг unsafe</a></li><li><a href="#vyzov-funktsiy-c-ffi">Вызов функций C (FFI)</a></li><li><a href="#globalnoe-sostoyanie">Глобальное состояние</a></li><li><a href="#volatile-dostup-k-registram">Volatile-доступ к регистрам</a></li><li><a href="#pravila-horoshego-unsafe">Правила хорошего unsafe</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

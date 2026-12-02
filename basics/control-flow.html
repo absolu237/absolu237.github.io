@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Управление потоком — Справочник по языку Rust</title>
+<meta name="description" content="Ветвления if и else, циклы loop, while и for, диапазоны, метки циклов и возврат значения из loop.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html" aria-current="page">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../basics/index.html">Основы языка</a><span>/</span>Управление потоком</nav>
+<h1>Управление потоком</h1>
+<p class="post-meta">≈ 3 мин чтения</p><h2 id="if">if<a class="anchor" href="#if" aria-label="Ссылка на раздел">#</a></h2>
+<p>Условие обязано иметь тип <code>bool</code> — числа и указатели к логическому типу не приводятся. Сам <code>if</code> — <strong>выражение</strong>, поэтому тернарного оператора в Rust нет.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let n = 7;
+    if n &lt; 0 {
+        println!(&quot;отрицательное&quot;);
+    } else if n % 2 == 0 {
+        println!(&quot;чётное&quot;);
+    } else {
+        println!(&quot;нечётное&quot;);
+    }
+
+    let label = if n &gt; 5 { &quot;много&quot; } else { &quot;мало&quot; };
+    println!(&quot;{label}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">нечётное
+много</code></pre></figure>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let x = 1;
+    if x {
+        println!(&quot;истина&quot;);
+    }
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0308]: mismatched types
+ --&gt; src/main.rs:3:8
+  |
+3 |     if x {
+  |        ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.</code></pre></figure>
+<h2 id="loop-while-for">loop, while, for<a class="anchor" href="#loop-while-for" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>loop</code> — бесконечный цикл; из него выходят через <code>break</code>, причём <code>break</code> может вернуть значение. <code>while</code> проверяет условие. <code>for</code> перебирает <strong>итератор</strong> и безопаснее индексного цикла.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut counter = 0;
+    let result = loop {
+        counter += 1;
+        if counter == 10 {
+            break counter * 2;     // значение всего loop
+        }
+    };
+    println!(&quot;{result}&quot;);
+
+    let mut n = 3;
+    while n &gt; 0 {
+        print!(&quot;{n}… &quot;);
+        n -= 1;
+    }
+    println!(&quot;пуск!&quot;);
+
+    for i in 1..=3 {              // 1, 2, 3
+        print!(&quot;{i} &quot;);
+    }
+    println!();
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">20
+3… 2… 1… пуск!
+1 2 3 </code></pre></figure>
+<h2 id="diapazony-i-perebor">Диапазоны и перебор<a class="anchor" href="#diapazony-i-perebor" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Что даёт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0..5</code></td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td><code>0..=5</code></td>
+<td>0, 1, 2, 3, 4, 5</td>
+</tr>
+<tr>
+<td><code>(0..5).rev()</code></td>
+<td>4, 3, 2, 1, 0</td>
+</tr>
+<tr>
+<td><code>(0..10).step_by(3)</code></td>
+<td>0, 3, 6, 9</td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let a = [10, 20, 30];
+    for x in &amp;a {
+        print!(&quot;{x} &quot;);
+    }
+    println!();
+    for (i, x) in a.iter().enumerate() {
+        print!(&quot;[{i}]={x} &quot;);
+    }
+    println!();
+    for i in (0..10).step_by(3) {
+        print!(&quot;{i} &quot;);
+    }
+    println!();
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">10 20 30 
+[0]=10 [1]=20 [2]=30 
+0 3 6 9 </code></pre></figure>
+<h2 id="metki-tsiklov">Метки циклов<a class="anchor" href="#metki-tsiklov" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>break</code> и <code>continue</code> относятся к ближайшему циклу; чтобы выйти из внешнего, ставят метку <code>'имя:</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    &#x27;outer: for i in 1..=3 {
+        for j in 1..=3 {
+            if i * j == 4 {
+                println!(&quot;нашли {i}×{j}&quot;);
+                break &#x27;outer;
+            }
+            println!(&quot;{i}×{j} = {}&quot;, i * j);
+        }
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">1×1 = 1
+1×2 = 2
+1×3 = 3
+2×1 = 2
+нашли 2×2</code></pre></figure>
+<aside class="callout c-compare"><p class="callout-title">Из C</p><p>Нет цикла <code>do … while</code> (его заменяет <code>loop</code> с <code>break</code>) и нет <code>goto</code>. Цикл <code>for</code> — не «инициализация; условие; шаг», а перебор итератора, поэтому ошибок на единицу в границах почти не бывает.</p></aside>
+<p>Ветвление по значению с проверкой полноты — оператор <a href="../data/match.html"><code>match</code></a>.</p>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../basics/functions.html"><small>← Назад</small>Функции и выражения</a><a class="next" href="../ownership/index.html"><small>Дальше →</small>Глава 3. Владение и заимствование</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#if">if</a></li><li><a href="#loop-while-for">loop, while, for</a></li><li><a href="#diapazony-i-perebor">Диапазоны и перебор</a></li><li><a href="#metki-tsiklov">Метки циклов</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

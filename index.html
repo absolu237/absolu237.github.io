@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Справочник по языку Rust</title>
+<meta name="description" content="Справочник по языку Rust на русском: установка, владение и заимствование, трейты, итераторы, многопоточность и Rust для микроконтроллеров. Все примеры проверены компилятором.">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/js/prism.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body class="home" data-root="">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="getting-started/index.html">Начало</a><a href="ownership/index.html">Владение</a><a href="embedded/index.html">Embedded</a><a href="examples/index.html">Примеры</a><a href="faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="index.html" aria-current="page">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="getting-started/index.html">Обзор главы</a></li>
+<li><a href="getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="getting-started/install.html">Установка через rustup</a></li>
+<li><a href="getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="basics/index.html">Обзор главы</a></li>
+<li><a href="basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="basics/types.html">Типы данных</a></li>
+<li><a href="basics/functions.html">Функции и выражения</a></li>
+<li><a href="basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="ownership/index.html">Обзор главы</a></li>
+<li><a href="ownership/ownership.html">Владение</a></li>
+<li><a href="ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="ownership/slices.html">Срезы</a></li>
+<li><a href="ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="data/index.html">Обзор главы</a></li>
+<li><a href="data/structs.html">Структуры</a></li>
+<li><a href="data/enums.html">Перечисления</a></li>
+<li><a href="data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="errors/index.html">Обзор главы</a></li>
+<li><a href="errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="errors/result.html">Result и оператор ?</a></li>
+<li><a href="errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="generics/index.html">Обзор главы</a></li>
+<li><a href="generics/generics.html">Обобщения</a></li>
+<li><a href="generics/traits.html">Трейты</a></li>
+<li><a href="generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="functional/index.html">Обзор главы</a></li>
+<li><a href="functional/closures.html">Замыкания</a></li>
+<li><a href="functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="collections/index.html">Обзор главы</a></li>
+<li><a href="collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="modules/index.html">Обзор главы</a></li>
+<li><a href="modules/modules.html">Модули и видимость</a></li>
+<li><a href="modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="memory/index.html">Обзор главы</a></li>
+<li><a href="memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="concurrency/index.html">Обзор главы</a></li>
+<li><a href="concurrency/threads.html">Потоки</a></li>
+<li><a href="concurrency/channels.html">Каналы</a></li>
+<li><a href="concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="embedded/index.html">Обзор главы</a></li>
+<li><a href="embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="library/index.html">Обзор главы</a></li>
+<li><a href="library/fmt.html">Форматированный вывод</a></li>
+<li><a href="library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="examples/index.html">Примеры программ</a>
+<a href="faq.html">FAQ и глоссарий</a>
+<a href="about/index.html">О сайте</a>
+<a href="blog/index.html">Блог</a>
+<a href="changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<section class="hero"><img src="image.jpg" alt="Баннер сайта: шестерёнка и фрагменты кода на Rust" width="1600" height="600"><div class="hero-text"><h1>Справочник по языку Rust</h1><p>Владение, трейты, многопоточность и Rust для микроконтроллеров.</p></div></section><div class="cta"><a class="btn primary" href="getting-started/index.html">Начать с установки</a><a class="btn" href="ownership/index.html">Сразу к владению</a><a class="btn" href="examples/index.html">Примеры программ</a></div>
+<p class="lead">Конспект по языку <strong>Rust</strong> для тех, кто хочет понять не только синтаксис, но и причины, по которым язык устроен именно так. От установки через <code>rustup</code> до владения, трейтов, потоков и прошивок для микроконтроллеров. Каждый пример на страницах собран компилятором <code>rustc</code>, а вывод программ взят из реального запуска.</p>
+<div class="facts"><div class="fact"><b>13</b><span>глав от установки до embedded</span></div><div class="fact"><b>61</b><span>страниц на сайте</span></div><div class="fact"><b>169</b><span>фрагментов кода проверено rustc</span></div><div class="fact"><b>8</b><span>SVG-диаграмм</span></div></div>
+<h2 id="glavy-spravochnika">Главы справочника<a class="anchor" href="#glavy-spravochnika" aria-label="Ссылка на раздел">#</a></h2>
+<ul class="chapters"><li><a class="card" href="getting-started/index.html"><span class="num">01</span><b>Начало</b><span class="d">Что такое Rust, как поставить тулчейн через rustup и собрать первый проект командой cargo.</span><span class="cnt">3 страницы</span></a></li><li><a class="card" href="basics/index.html"><span class="num">02</span><b>Основы языка</b><span class="d">Переменные и неизменяемость, типы данных, функции и выражения, ветвления и циклы.</span><span class="cnt">4 страницы</span></a></li><li><a class="card" href="ownership/index.html"><span class="num">03</span><b>Владение и заимствование</b><span class="d">Главная идея Rust: владение, перемещение, ссылки, срезы и времена жизни.</span><span class="cnt">4 страницы</span></a></li><li><a class="card" href="data/index.html"><span class="num">04</span><b>Структуры и перечисления</b><span class="d">Собственные типы: struct, enum с данными, match и сопоставление с образцом.</span><span class="cnt">3 страницы</span></a></li><li><a class="card" href="errors/index.html"><span class="num">05</span><b>Обработка ошибок</b><span class="d">Option и Result, оператор ?, собственные типы ошибок и Box&lt;dyn Error&gt;.</span><span class="cnt">3 страницы</span></a></li><li><a class="card" href="generics/index.html"><span class="num">06</span><b>Обобщения и трейты</b><span class="d">Обобщённые функции и типы, трейты, трейт-объекты и стандартные трейты.</span><span class="cnt">4 страницы</span></a></li><li><a class="card" href="functional/index.html"><span class="num">07</span><b>Замыкания и итераторы</b><span class="d">Замыкания, трейты Fn/FnMut/FnOnce, итераторы и их адаптеры.</span><span class="cnt">2 страницы</span></a></li><li><a class="card" href="collections/index.html"><span class="num">08</span><b>Коллекции и строки</b><span class="d">Vec, String и &amp;str, HashMap и другие коллекции стандартной библиотеки.</span><span class="cnt">3 страницы</span></a></li><li><a class="card" href="modules/index.html"><span class="num">09</span><b>Модули, крейты и тесты</b><span class="d">Модули и видимость, крейты и Cargo.toml, юнит-тесты, doc-тесты, clippy и rustfmt.</span><span class="cnt">3 страницы</span></a></li><li><a class="card" href="memory/index.html"><span class="num">10</span><b>Умные указатели и unsafe</b><span class="d">Box, Deref и Drop, Rc и RefCell, а также unsafe и сырые указатели.</span><span class="cnt">3 страницы</span></a></li><li><a class="card" href="concurrency/index.html"><span class="num">11</span><b>Многопоточность</b><span class="d">Потоки, каналы, Mutex и Arc, трейты Send и Sync.</span><span class="cnt">3 страницы</span></a></li><li><a class="card embedded" href="embedded/index.html"><span class="num">12</span><b>Rust для embedded</b><span class="d">no_std, экосистема embedded-hal, PAC и HAL, инструменты прошивки и отладки.</span><span class="cnt">3 страницы</span></a></li><li><a class="card" href="library/index.html"><span class="num">13</span><b>Стандартная библиотека</b><span class="d">Форматированный вывод и макросы fmt, ввод-вывод, файлы, аргументы командной строки.</span><span class="cnt">2 страницы</span></a></li></ul>
+<h2 id="rust-za-minutu">Rust за минуту<a class="anchor" href="#rust-za-minutu" aria-label="Ссылка на раздел">#</a></h2>
+<p>Перечисление с данными, <code>match</code>, итератор и форматированный вывод — вся программа проверяется компилятором целиком: забытая ветка <code>match</code> не соберётся.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">#[derive(Debug)]
+enum Shape {
+    Circle(f64),
+    Rect { w: f64, h: f64 },
+}
+
+fn area(s: &amp;Shape) -&gt; f64 {
+    match s {
+        Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,
+        Shape::Rect { w, h } =&gt; w * h,
+    }
+}
+
+fn main() {
+    let shapes = vec![Shape::Circle(1.5), Shape::Rect { w: 2.0, h: 3.0 }];
+    let total: f64 = shapes.iter().map(area).sum();
+    for s in &amp;shapes {
+        println!(&quot;{s:?} -&gt; {:.2}&quot;, area(s));
+    }
+    println!(&quot;сумма площадей: {total:.2}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Circle(1.5) -&gt; 7.07
+Rect { w: 2.0, h: 3.0 } -&gt; 6.00
+сумма площадей: 13.07</code></pre></figure>
+<h2 id="dlya-teh-kto-pishet-na-c">Для тех, кто пишет на C<a class="anchor" href="#dlya-teh-kto-pishet-na-c" aria-label="Ссылка на раздел">#</a></h2>
+<aside class="callout embedded"><p class="callout-title">Rust и микроконтроллеры</p><p>Если вы привыкли к C на микроконтроллерах, в главе <a href="embedded/index.html">«Rust для embedded»</a> разобрано, как выглядит <code>no_std</code>, откуда берутся PAC и HAL и как драйверы пишутся один раз для любых плат через трейты <code>embedded-hal</code>. Перед ней стоит прочитать главу про <a href="ownership/index.html">владение</a>: без неё сообщения компилятора будут непонятны.</p></aside>
+<h2 id="kak-polzovatsya-spravochnikom">Как пользоваться справочником<a class="anchor" href="#kak-polzovatsya-spravochnikom" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li>Оглавление слева разворачивает главы; на узком экране оно открывается кнопкой ☰.</li>
+<li>Поиск вверху ищет по всем страницам; клавиша <kbd>/</kbd> переводит фокус на него.</li>
+<li>Бейдж <strong>✓ собирается</strong> над кодом означает, что фрагмент скомпилирован <code>rustc</code> в обеих редакциях, 2021 и 2024. Бейдж <strong>✓ собирается (2024)</strong> — код, допустимый только в редакции 2024 (например, цепочки <code>let</code>). Бейдж <strong>✕ не компилируется</strong> — учебный пример ошибки; ниже приведён настоящий ответ компилятора.</li>
+<li>Готовые программы из раздела <a href="examples/index.html">«Примеры»</a> можно скачать как отдельные <code>.rs</code>-файлы.</li>
+</ul>
+</article></main>
+<aside class="toc" aria-hidden="true"></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="about/index.html">О сайте</a> · <a href="faq.html">FAQ</a> · <a href="changelog.html">История изменений</a> · <a href="archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

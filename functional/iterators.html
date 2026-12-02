@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Итераторы — Справочник по языку Rust</title>
+<meta name="description" content="Трейт Iterator, ленивость, адаптеры map, filter, zip, take, методы-потребители sum, collect, fold и собственный итератор.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html" aria-current="page">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../functional/index.html">Замыкания и итераторы</a><span>/</span>Итераторы</nav>
+<h1>Итераторы</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead"><strong>Итератор</strong> — любой тип, реализующий трейт <code>Iterator</code>: у него один обязательный метод <code>next()</code>, возвращающий <code>Option&lt;Item&gt;</code>. Цикл <code>for</code> — это просто вызов <code>next()</code>, пока не придёт <code>None</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge frag">фрагмент</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">trait Iterator {
+    type Item;
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;
+    // … десятки методов с реализацией по умолчанию
+}</code></pre></figure>
+<h2 id="tri-sposoba-poluchit-iterator-ot-kollektsii">Три способа получить итератор от коллекции<a class="anchor" href="#tri-sposoba-poluchit-iterator-ot-kollektsii" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Элементы</th>
+<th>Исходная коллекция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.iter()</code></td>
+<td><code>&amp;T</code></td>
+<td>остаётся доступной</td>
+</tr>
+<tr>
+<td><code>.iter_mut()</code></td>
+<td><code>&amp;mut T</code></td>
+<td>остаётся, но изменяется</td>
+</tr>
+<tr>
+<td><code>.into_iter()</code></td>
+<td><code>T</code></td>
+<td>потребляется (перемещается)</td>
+</tr>
+</tbody>
+</table>
+<p>Цикл <code>for x in &amp;v</code> вызывает <code>iter()</code>, <code>for x in &amp;mut v</code> — <code>iter_mut()</code>, а <code>for x in v</code> — <code>into_iter()</code>.</p>
+<h2 id="lenivost">Ленивость<a class="anchor" href="#lenivost" aria-label="Ссылка на раздел">#</a></h2>
+<p>Адаптеры (<code>map</code>, <code>filter</code> и др.) <strong>ничего не делают</strong>, пока итератор не будут потреблять:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let v = [1, 2, 3];
+    let it = v.iter().map(|x| {
+        println!(&quot;map {x}&quot;);
+        x * 2
+    });
+    println!(&quot;создан, но ничего не выполнено&quot;);
+    let r: Vec&lt;_&gt; = it.collect();      // потребитель запускает вычисления
+    println!(&quot;{r:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">создан, но ничего не выполнено
+map 1
+map 2
+map 3
+[2, 4, 6]</code></pre></figure>
+<h2 id="adaptery-i-potrebiteli">Адаптеры и потребители<a class="anchor" href="#adaptery-i-potrebiteli" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let v = vec![1, 2, 3, 4, 5, 6];
+
+    let evens_squared: Vec&lt;i32&gt; = v.iter().filter(|&amp;&amp;x| x % 2 == 0).map(|x| x * x).collect();
+    println!(&quot;{evens_squared:?}&quot;);
+
+    let sum: i32 = v.iter().sum();
+    let product: i64 = v.iter().map(|&amp;x| x as i64).product();
+    println!(&quot;{sum} {product}&quot;);
+
+    println!(&quot;{:?}&quot;, v.iter().position(|&amp;x| x == 4));
+    println!(&quot;{} {}&quot;, v.iter().any(|&amp;x| x &gt; 5), v.iter().all(|&amp;x| x &gt; 1));
+    println!(&quot;{:?} {:?}&quot;, v.iter().max(), v.iter().min_by_key(|&amp;&amp;x| (x - 4).abs()));
+
+    let folded = v.iter().fold(String::new(), |acc, x| format!(&quot;{acc}{x}-&quot;));
+    println!(&quot;{folded}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[4, 16, 36]
+21 720
+Some(3)
+true false
+Some(6) Some(4)
+1-2-3-4-5-6-</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Адаптеры (возвращают итератор)</th>
+<th>Потребители (возвращают результат)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code>, <code>filter</code>, <code>filter_map</code></td>
+<td><code>collect</code>, <code>sum</code>, <code>product</code>, <code>count</code></td>
+</tr>
+<tr>
+<td><code>enumerate</code>, <code>zip</code>, <code>chain</code></td>
+<td><code>fold</code>, <code>reduce</code>, <code>for_each</code></td>
+</tr>
+<tr>
+<td><code>take</code>, <code>skip</code>, <code>step_by</code></td>
+<td><code>min</code>, <code>max</code>, <code>min_by_key</code></td>
+</tr>
+<tr>
+<td><code>take_while</code>, <code>skip_while</code></td>
+<td><code>any</code>, <code>all</code>, <code>find</code>, <code>position</code></td>
+</tr>
+<tr>
+<td><code>flat_map</code>, <code>flatten</code>, <code>rev</code>, <code>peekable</code></td>
+<td><code>last</code>, <code>nth</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="kombinirovanie-posledovatelnostey">Комбинирование последовательностей<a class="anchor" href="#kombinirovanie-posledovatelnostey" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let names = [&quot;анна&quot;, &quot;борис&quot;, &quot;вера&quot;];
+    let ages = [31, 25, 40];
+    for (i, (n, a)) in names.iter().zip(ages.iter()).enumerate() {
+        println!(&quot;{i}: {n} {a}&quot;);
+    }
+
+    let all: Vec&lt;i32&gt; = (1..=3).chain(10..=12).collect();
+    println!(&quot;{all:?}&quot;);
+
+    let nums = [1, 3, 5, 6, 7, 9];
+    let head: Vec&lt;_&gt; = nums.iter().take_while(|&amp;&amp;x| x % 2 == 1).collect();
+    println!(&quot;{head:?}&quot;);
+    println!(&quot;{:?}&quot;, nums.windows(2).map(|w| w[1] - w[0]).collect::&lt;Vec&lt;_&gt;&gt;());
+    println!(&quot;{:?}&quot;, nums.chunks(4).map(|c| c.len()).collect::&lt;Vec&lt;_&gt;&gt;());
+
+    let text = &quot;раз два три&quot;;
+    let lens: Vec&lt;(usize, &amp;str)&gt; = text.split(&#x27; &#x27;).map(|w| (w.chars().count(), w)).collect();
+    println!(&quot;{lens:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">0: анна 31
+1: борис 25
+2: вера 40
+[1, 2, 3, 10, 11, 12]
+[1, 3, 5]
+[2, 2, 1, 1, 2]
+[4, 2]
+[(3, &quot;раз&quot;), (3, &quot;два&quot;), (3, &quot;три&quot;)]</code></pre></figure>
+<h2 id="collect-v-raznye-tipy">collect в разные типы<a class="anchor" href="#collect-v-raznye-tipy" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>collect()</code> умеет собирать итератор в <code>Vec</code>, <code>String</code>, <code>HashMap</code>, <code>HashSet</code>, а также в <code>Result&lt;Vec&lt;_&gt;, _&gt;</code> и <code>Option&lt;Vec&lt;_&gt;&gt;</code>: сборка прерывается на первой ошибке.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let s: String = [&#x27;р&#x27;, &#x27;а&#x27;, &#x27;з&#x27;].iter().collect();
+    let m: HashMap&lt;&amp;str, usize&gt; = [&quot;a&quot;, &quot;bb&quot;, &quot;ccc&quot;].iter().map(|w| (*w, w.len())).collect();
+    let mut pairs: Vec&lt;_&gt; = m.iter().collect();
+    pairs.sort();
+    println!(&quot;{s} {pairs:?}&quot;);
+
+    let ok: Result&lt;Vec&lt;i32&gt;, _&gt; = [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;].iter().map(|s| s.parse::&lt;i32&gt;()).collect();
+    let bad: Result&lt;Vec&lt;i32&gt;, _&gt; = [&quot;1&quot;, &quot;x&quot;, &quot;3&quot;].iter().map(|s| s.parse::&lt;i32&gt;()).collect();
+    println!(&quot;{ok:?}&quot;);
+    println!(&quot;{}&quot;, bad.is_err());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">раз [(&quot;a&quot;, 1), (&quot;bb&quot;, 2), (&quot;ccc&quot;, 3)]
+Ok([1, 2, 3])
+true</code></pre></figure>
+<h2 id="svoy-iterator">Свой итератор<a class="anchor" href="#svoy-iterator" aria-label="Ссылка на раздел">#</a></h2>
+<p>Достаточно реализовать <code>next()</code> — остальные методы получите бесплатно.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Fib {
+    a: u64,
+    b: u64,
+}
+
+impl Iterator for Fib {
+    type Item = u64;
+
+    fn next(&amp;mut self) -&gt; Option&lt;u64&gt; {
+        let r = self.a;
+        self.a = self.b;
+        self.b += r;
+        Some(r)
+    }
+}
+
+fn main() {
+    let v: Vec&lt;u64&gt; = Fib { a: 0, b: 1 }
+        .take_while(|&amp;x| x &lt; 100)
+        .filter(|x| x % 2 == 0)
+        .collect();
+    println!(&quot;{v:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[0, 2, 8, 34]</code></pre></figure>
+<p>Этот итератор бесконечный, но благодаря ленивости <code>take_while</code> останавливает его вовремя.</p>
+<h2 id="proizvoditelnost">Производительность<a class="anchor" href="#proizvoditelnost" aria-label="Ссылка на раздел">#</a></h2>
+<p>Цепочки итераторов — <strong>абстракция с нулевой стоимостью</strong>: компилятор разворачивает их в тот же цикл, что вы написали бы вручную, а проверки границ при этом обычно исчезают. Не нужно жертвовать читаемостью ради скорости.</p>
+<aside class="callout embedded"><p class="callout-title">Обработка буферов</p><p>Итераторы по срезам (<code>chunks_exact</code>, <code>windows</code>, <code>iter().zip()</code>) — естественный способ обработать буфер АЦП, разобрать пакет или посчитать контрольную сумму без индексов и без ошибок на границах. Все они работают в <code>no_std</code>: итераторы живут в <code>core</code>. Для кусков фиксированной длины появились методы, отдающие массивы вместо срезов: <code>as_chunks::&lt;N&gt;()</code> (Rust 1.88) и <code>array_windows::&lt;N&gt;()</code> (Rust 1.94) — размер известен при компиляции, и проверок границ внутри цикла меньше.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../functional/closures.html"><small>← Назад</small>Замыкания</a><a class="next" href="../collections/index.html"><small>Дальше →</small>Глава 8. Коллекции и строки</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#tri-sposoba-poluchit-iterator-ot-kollektsii">Три способа получить итератор от коллекции</a></li><li><a href="#lenivost">Ленивость</a></li><li><a href="#adaptery-i-potrebiteli">Адаптеры и потребители</a></li><li><a href="#kombinirovanie-posledovatelnostey">Комбинирование последовательностей</a></li><li><a href="#collect-v-raznye-tipy">collect в разные типы</a></li><li><a href="#svoy-iterator">Свой итератор</a></li><li><a href="#proizvoditelnost">Производительность</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

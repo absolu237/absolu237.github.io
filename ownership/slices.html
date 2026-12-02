@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Срезы — Справочник по языку Rust</title>
+<meta name="description" content="Срезы &amp;str и &amp;[T], диапазоны индексов, толстые указатели, границы символов UTF-8 и изменяемые срезы.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html" aria-current="page">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../ownership/index.html">Владение и заимствование</a><span>/</span>Срезы</nav>
+<h1>Срезы</h1>
+<p class="post-meta">≈ 3 мин чтения</p><p class="lead"><strong>Срез</strong> (slice) — ссылка на непрерывный участок последовательности. Он не владеет данными и состоит из указателя и длины. Срезы бывают строковые (<code>&amp;str</code>) и обычные (<code>&amp;[T]</code>).</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn first_word(s: &amp;str) -&gt; &amp;str {
+    s.split_whitespace().next().unwrap_or(&quot;&quot;)
+}
+
+fn main() {
+    let text = String::from(&quot;hello wide world&quot;);
+    println!(&quot;{}&quot;, first_word(&amp;text));
+    println!(&quot;{}&quot;, first_word(&quot;литерал тоже подходит&quot;));
+
+    let a = [1, 2, 3, 4, 5];
+    let s = &amp;a[1..4];            // элементы с индексами 1, 2, 3
+    println!(&quot;{s:?}, длина {}&quot;, s.len());
+    println!(&quot;{:?} {:?}&quot;, &amp;a[..2], &amp;a[3..]);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">hello
+литерал
+[2, 3, 4], длина 3
+[1, 2] [4, 5]</code></pre></figure>
+<p>Диапазоны: <code>a..b</code> (без <code>b</code>), <code>a..=b</code> (с <code>b</code>), <code>..b</code>, <code>a..</code>, <code>..</code>.</p>
+<p>Строковые литералы имеют тип <code>&amp;'static str</code> — это срез, указывающий на данные внутри самого исполняемого файла.</p>
+<h2 id="srezy-i-bezopasnost">Срезы и безопасность<a class="anchor" href="#srezy-i-bezopasnost" aria-label="Ссылка на раздел">#</a></h2>
+<p>Пока существует срез, исходную строку или массив нельзя изменить — иначе срез мог бы указывать на изменившиеся данные:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut s = String::from(&quot;hello world&quot;);
+    let word = &amp;s[0..5];
+    s.clear();
+    println!(&quot;{word}&quot;);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0502]: cannot borrow `s` as mutable because it is also borrowed as immutable
+ --&gt; src/main.rs:4:5
+  |
+3 |     let word = &amp;s[0..5];
+  |                 - immutable borrow occurs here
+4 |     s.clear();
+  |     ^^^^^^^^^ mutable borrow occurs here
+5 |     println!(&quot;{word}&quot;);
+  |                ---- immutable borrow later used here
+
+For more information about this error, try `rustc --explain E0502`.</code></pre></figure>
+<h2 id="stroki-i-utf-8">Строки и UTF-8<a class="anchor" href="#stroki-i-utf-8" aria-label="Ссылка на раздел">#</a></h2>
+<p>Строки в Rust — всегда корректный UTF-8. Срез строки задаётся в <strong>байтах</strong> и обязан попадать на границы символов, иначе — паника:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let s = String::from(&quot;привет&quot;);
+    let part = &amp;s[0..3];   // буква «п» занимает байты 0..2
+    println!(&quot;{part}&quot;);
+}</code></pre></figure><figure class="code out err"><figcaption><span class="file">Паника (stderr)</span></figcaption><pre><code class="language-none">thread &#x27;main&#x27; (…) panicked at src/main.rs:3:18:
+end byte index 3 is not a char boundary; it is inside &#x27;р&#x27; (bytes 2..4 of string)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</code></pre></figure>
+<p>Для работы с символами используют итераторы: <code>s.chars()</code>, <code>s.char_indices()</code>; подробнее — в разделе <a href="../collections/strings.html">«Строки»</a>.</p>
+<h2 id="izmenyaemye-srezy">Изменяемые срезы<a class="anchor" href="#izmenyaemye-srezy" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>&amp;mut [T]</code> позволяет менять элементы, не меняя длину:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut a = [5, 3, 8, 1];
+    a[..3].sort();                 // сортируем только первые три
+    println!(&quot;{a:?}&quot;);
+
+    let (left, right) = a.split_at_mut(2);   // две непересекающиеся изменяемые части
+    left[0] = right[0];
+    println!(&quot;{a:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[3, 5, 8, 1]
+[8, 5, 8, 1]</code></pre></figure>
+<p><code>split_at_mut</code> — способ получить две <code>&amp;mut</code> на разные части одного массива: компилятор не может сам убедиться, что они не пересекаются, но стандартная библиотека гарантирует это внутри <code>unsafe</code>. С Rust 1.86 для произвольных элементов есть <code>get_disjoint_mut</code>: он возвращает несколько <code>&amp;mut</code> по разным индексам или ошибку, если индексы совпадают или выходят за границы.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut v = vec![10, 20, 30, 40];
+    if let Ok([a, b]) = v.get_disjoint_mut([0, 3]) {
+        std::mem::swap(a, b);       // две &amp;mut на разные элементы
+    }
+    println!(&quot;{v:?}&quot;);
+    println!(&quot;{}&quot;, v.get_disjoint_mut([1, 1]).is_err());   // одинаковые индексы — ошибка
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[40, 20, 30, 10]
+true</code></pre></figure>
+<h2 id="razmer-sreza">Размер среза<a class="anchor" href="#razmer-sreza" aria-label="Ссылка на раздел">#</a></h2>
+<p>Ссылка на срез — «толстый указатель»: два машинных слова (адрес и длина). Обычная ссылка <code>&amp;T</code> занимает одно.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    use std::mem::size_of;
+    println!(&quot;&amp;u8:   {}&quot;, size_of::&lt;&amp;u8&gt;());
+    println!(&quot;&amp;[u8]: {}&quot;, size_of::&lt;&amp;[u8]&gt;());
+    println!(&quot;&amp;str:  {}&quot;, size_of::&lt;&amp;str&gt;());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">&amp;u8:   8
+&amp;[u8]: 16
+&amp;str:  16</code></pre></figure>
+<p>(Значения на 64-битной платформе; на 32-битном МК будет 4 и 8.)</p>
+<aside class="callout embedded"><p class="callout-title">Буферы без копирования</p><p>Срезы — основной способ передавать буферы в драйверы: <code>fn write(&amp;mut self, data: &amp;[u8])</code>, <code>fn read(&amp;mut self, buf: &amp;mut [u8])</code>. Длина идёт вместе с указателем, поэтому драйверу не нужен отдельный параметр <code>len</code>, а выход за границы буфера невозможен.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../ownership/borrowing.html"><small>← Назад</small>Ссылки и заимствование</a><a class="next" href="../ownership/lifetimes.html"><small>Дальше →</small>Времена жизни</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#srezy-i-bezopasnost">Срезы и безопасность</a></li><li><a href="#stroki-i-utf-8">Строки и UTF-8</a></li><li><a href="#izmenyaemye-srezy">Изменяемые срезы</a></li><li><a href="#razmer-sreza">Размер среза</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

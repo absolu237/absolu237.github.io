@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>match и сопоставление с образцом — Справочник по языку Rust</title>
+<meta name="description" content="Оператор match, исчерпывающая проверка, образцы (диапазоны, guard, @, деструктуризация), if let, let else и while let.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html" aria-current="page">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../data/index.html">Структуры и перечисления</a><span>/</span>match и сопоставление с образцом</nav>
+<h1>match и сопоставление с образцом</h1>
+<p class="post-meta">≈ 5 мин чтения</p><p class="lead"><code>match</code> сравнивает значение с <strong>образцами</strong> по порядку и выполняет ветку первого совпавшего. Главное свойство: компилятор проверяет, что покрыты <strong>все</strong> возможные значения.</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">enum Dir {
+    N,
+    E,
+    S,
+    W,
+}
+
+fn name(d: Dir) -&gt; &amp;&#x27;static str {
+    match d {
+        Dir::N =&gt; &quot;север&quot;,
+        Dir::E =&gt; &quot;восток&quot;,
+        Dir::S =&gt; &quot;юг&quot;,
+    }
+}
+
+fn main() {
+    println!(&quot;{}&quot;, name(Dir::W));
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0004]: non-exhaustive patterns: `Dir::W` not covered
+  --&gt; src/main.rs:9:11
+   |
+ 9 |     match d {
+   |           ^ pattern `Dir::W` not covered
+   |
+note: `Dir` defined here
+  --&gt; src/main.rs:1:6
+   |
+ 1 | enum Dir {
+   |      ^^^
+...
+ 5 |     W,
+   |     - not covered
+   = note: the matched value is of type `Dir`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+12 ~         Dir::S =&gt; &quot;юг&quot;,
+13 ~         Dir::W =&gt; todo!(),
+   |
+
+For more information about this error, try `rustc --explain E0004`.</code></pre></figure>
+<p>Сам <code>match</code> — выражение: все его ветки должны возвращать значение одного типа.</p>
+<h2 id="vidy-obraztsov">Виды образцов<a class="anchor" href="#vidy-obraztsov" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn classify(n: i32) -&gt; &amp;&#x27;static str {
+    match n {
+        i32::MIN..=-1 =&gt; &quot;отрицательное&quot;,
+        0 =&gt; &quot;ноль&quot;,
+        1 | 2 | 3 =&gt; &quot;малое&quot;,
+        x if x % 2 == 0 =&gt; &quot;чётное большое&quot;,   // guard: дополнительное условие
+        _ =&gt; &quot;нечётное большое&quot;,              // «все остальные»
+    }
+}
+
+fn main() {
+    for n in [-5, 0, 2, 10, 11] {
+        println!(&quot;{n}: {}&quot;, classify(n));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">-5: отрицательное
+0: ноль
+2: малое
+10: чётное большое
+11: нечётное большое</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Образец</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>литерал</td>
+<td><code>0</code>, <code>'a'</code>, <code>true</code></td>
+</tr>
+<tr>
+<td>диапазон</td>
+<td><code>1..=5</code>, <code>'a'..='z'</code></td>
+</tr>
+<tr>
+<td>несколько</td>
+<td><code>1 | 2 | 3</code></td>
+</tr>
+<tr>
+<td>привязка</td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td>подстановка</td>
+<td><code>_</code> (любое), <code>..</code> (остальные поля)</td>
+</tr>
+<tr>
+<td>с условием (guard)</td>
+<td><code>x if x &gt; 5</code>, с Rust 1.95 и <code>Some(s) if let Ok(n) = s.parse::&lt;i32&gt;()</code></td>
+</tr>
+<tr>
+<td>привязка с проверкой</td>
+<td><code>n @ 13..=19</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="destrukturizatsiya">Деструктуризация<a class="anchor" href="#destrukturizatsiya" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn main() {
+    let p = Point { x: 0, y: 7 };
+    match p {
+        Point { x: 0, y } =&gt; println!(&quot;на оси Y, y = {y}&quot;),
+        Point { x, y: 0 } =&gt; println!(&quot;на оси X, x = {x}&quot;),
+        Point { x, y } =&gt; println!(&quot;({x}, {y})&quot;),
+    }
+
+    let age = 15;
+    match age {
+        n @ 13..=19 =&gt; println!(&quot;подросток: {n}&quot;),
+        n =&gt; println!(&quot;другое: {n}&quot;),
+    }
+
+    let pair = (3, -3);
+    match pair {
+        (a, b) if a + b == 0 =&gt; println!(&quot;противоположные&quot;),
+        (a, _) if a % 2 == 1 =&gt; println!(&quot;первое нечётное&quot;),
+        _ =&gt; println!(&quot;ничего&quot;),
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">на оси Y, y = 7
+подросток: 15
+противоположные</code></pre></figure>
+<h2 id="if-let-let-else-i-while-let">if let, let else и while let<a class="anchor" href="#if-let-let-else-i-while-let" aria-label="Ссылка на раздел">#</a></h2>
+<p>Если интересует один вариант, полный <code>match</code> избыточен.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn parse(s: &amp;str) -&gt; Option&lt;u32&gt; {
+    let Some(rest) = s.strip_prefix(&quot;id=&quot;) else {
+        return None;               // ветка else обязана «выйти»
+    };
+    rest.parse().ok()
+}
+
+fn main() {
+    let v = Some(3);
+    if let Some(x) = v {
+        println!(&quot;значение {x}&quot;);
+    }
+
+    println!(&quot;{:?} {:?} {:?}&quot;, parse(&quot;id=42&quot;), parse(&quot;x=1&quot;), parse(&quot;id=zz&quot;));
+
+    let mut stack = vec![1, 2, 3];
+    while let Some(top) = stack.pop() {
+        print!(&quot;{top} &quot;);
+    }
+    println!();
+
+    println!(&quot;{}&quot;, matches!(v, Some(n) if n &gt; 2));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">значение 3
+Some(42) None None
+3 2 1 
+true</code></pre></figure>
+<ul>
+<li><code>if let</code> — одна ветка плюс необязательный <code>else</code>.</li>
+<li><code>let … else</code> — «извлеки или выйди»: удобно для ранних возвратов.</li>
+<li><code>while let</code> — цикл, пока образец совпадает.</li>
+<li><code>matches!</code> — проверка «подходит ли значение образцу» без привязки.</li>
+</ul>
+<h2 id="novoe-v-rust-1-88-i-1-95">Новое в Rust 1.88 и 1.95<a class="anchor" href="#novoe-v-rust-1-88-i-1-95" aria-label="Ссылка на раздел">#</a></h2>
+<p><strong>Цепочки <code>let</code></strong> (let chains, Rust 1.88) объединяют несколько <code>if let</code> и обычных условий через <code>&amp;&amp;</code>. Они доступны <strong>только в редакции 2024</strong>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc, только edition 2024">✓ собирается (2024)</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let input = Some(&quot;42&quot;);
+    if let Some(s) = input &amp;&amp; let Ok(n) = s.parse::&lt;i32&gt;() &amp;&amp; n &gt; 0 {
+        println!(&quot;положительное число {n}&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">положительное число 42</code></pre></figure>
+<p><strong><code>if let</code> в guard</strong> ветки <code>match</code> (Rust 1.95): условие ветки может само сопоставлять образец и вводить новые имена. Работает во всех редакциях:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn describe(v: Option&lt;&amp;str&gt;) -&gt; String {
+    match v {
+        Some(s) if let Ok(n) = s.parse::&lt;i32&gt;() =&gt; format!(&quot;число {n}&quot;),
+        Some(s) =&gt; format!(&quot;текст «{s}»&quot;),
+        None =&gt; &quot;пусто&quot;.to_string(),
+    }
+}
+
+fn main() {
+    for v in [Some(&quot;7&quot;), Some(&quot;семь&quot;), None] {
+        println!(&quot;{}&quot;, describe(v));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">число 7
+текст «семь»
+пусто</code></pre></figure>
+<p>Образцы встречаются не только в <code>match</code>: ими пользуются <code>let (a, b) = …</code>, параметры функций и замыканий, <code>for (i, x) in …</code>.</p>
+<aside class="callout embedded"><p class="callout-title">Исчерпывающая проверка на практике</p><p>Обработчик команд протокола или разбор регистра состояния — типичное применение: добавили новый код команды в enum — компилятор покажет все <code>match</code>, которые его не учли. В C такое замечают только по предупреждению <code>-Wswitch</code> и то если нет <code>default:</code>.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Из C</p><p><code>match</code> похож на <code>switch</code>, но не «проваливается» из ветки в ветку (нет <code>break</code>), умеет диапазоны, деструктуризацию и всегда проверяет полноту.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../data/enums.html"><small>← Назад</small>Перечисления</a><a class="next" href="../errors/index.html"><small>Дальше →</small>Глава 5. Обработка ошибок</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#vidy-obraztsov">Виды образцов</a></li><li><a href="#destrukturizatsiya">Деструктуризация</a></li><li><a href="#if-let-let-else-i-while-let">if let, let else и while let</a></li><li><a href="#novoe-v-rust-1-88-i-1-95">Новое в Rust 1.88 и 1.95</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

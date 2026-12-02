@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Обобщения — Справочник по языку Rust</title>
+<meta name="description" content="Обобщённые функции, структуры и методы, ограничения типов, константные обобщения и мономорфизация в Rust.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html" aria-current="page">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../generics/index.html">Обобщения и трейты</a><span>/</span>Обобщения</nav>
+<h1>Обобщения</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead"><strong>Обобщения</strong> (generics) позволяют написать код один раз для множества типов. Тип-параметр записывают в угловых скобках: <code>&lt;T&gt;</code>.</p>
+<h2 id="obobschennaya-funktsiya">Обобщённая функция<a class="anchor" href="#obobschennaya-funktsiya" aria-label="Ссылка на раздел">#</a></h2>
+<p>Без ограничений на <code>T</code> компилятор не знает, что с этим типом можно делать, — например, сравнивать:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn largest&lt;T&gt;(list: &amp;[T]) -&gt; &amp;T {
+    let mut largest = &amp;list[0];
+    for item in list {
+        if item &gt; largest {
+            largest = item;
+        }
+    }
+    largest
+}
+
+fn main() {
+    println!(&quot;{}&quot;, largest(&amp;[1, 5, 2]));
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0369]: binary operation `&gt;` cannot be applied to type `&amp;T`
+ --&gt; src/main.rs:4:17
+  |
+4 |         if item &gt; largest {
+  |            ---- ^ ------- &amp;T
+  |            |
+  |            &amp;T
+  |
+help: consider restricting type parameter `T` with trait `PartialOrd`
+  |
+1 | fn largest&lt;T: std::cmp::PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+  |             ++++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0369`.</code></pre></figure>
+<p>Ограничение (<strong>trait bound</strong>) <code>T: PartialOrd</code> сообщает, что тип умеет сравниваться:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn largest&lt;T: PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+    let mut largest = &amp;list[0];
+    for item in list {
+        if item &gt; largest {
+            largest = item;
+        }
+    }
+    largest
+}
+
+struct Point&lt;T&gt; {
+    x: T,
+    y: T,
+}
+
+impl&lt;T&gt; Point&lt;T&gt; {
+    fn x(&amp;self) -&gt; &amp;T {
+        &amp;self.x
+    }
+}
+
+impl Point&lt;f64&gt; {
+    // метод только для Point&lt;f64&gt;
+    fn dist(&amp;self) -&gt; f64 {
+        (self.x * self.x + self.y * self.y).sqrt()
+    }
+}
+
+fn main() {
+    println!(&quot;{} {} {}&quot;, largest(&amp;[34, 50, 25]), largest(&amp;[1.5, 0.2]), largest(&amp;[&#x27;a&#x27;, &#x27;z&#x27;, &#x27;c&#x27;]));
+
+    let p = Point { x: 3.0, y: 4.0 };
+    println!(&quot;{} {}&quot;, p.x(), p.dist());
+    let q = Point { x: 1, y: 2 };
+    println!(&quot;{}&quot;, q.x());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">50 1.5 z
+3 5
+1</code></pre></figure>
+<p>Обобщёнными бывают функции, структуры, перечисления (<code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>) и методы. Блок <code>impl&lt;T&gt; Point&lt;T&gt;</code> — для любого <code>T</code>, а <code>impl Point&lt;f64&gt;</code> — только для конкретного.</p>
+<h2 id="ogranicheniya-where-i-impl-trait">Ограничения: where и impl Trait<a class="anchor" href="#ogranicheniya-where-i-impl-trait" aria-label="Ссылка на раздел">#</a></h2>
+<p>Несколько ограничений записывают через <code>+</code>; если их много, список выносят в <code>where</code>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::fmt::{Debug, Display};
+
+fn show&lt;T: Display + Clone&gt;(x: &amp;T) -&gt; String {
+    format!(&quot;&lt;{}&gt;&quot;, x.clone())
+}
+
+fn compare&lt;T, U&gt;(a: T, b: U) -&gt; String
+where
+    T: Display + PartialOrd&lt;T&gt;,
+    U: Debug,
+{
+    format!(&quot;{a} / {b:?}&quot;)
+}
+
+fn print_all(items: &amp;[impl Display]) {         // «любой тип с Display»
+    for i in items {
+        print!(&quot;{i} &quot;);
+    }
+    println!();
+}
+
+fn main() {
+    println!(&quot;{}&quot;, show(&amp;42));
+    println!(&quot;{}&quot;, compare(1.5, &quot;x&quot;));
+    print_all(&amp;[&quot;a&quot;, &quot;b&quot;]);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">&lt;42&gt;
+1.5 / &quot;x&quot;
+a b </code></pre></figure>
+<h2 id="konstantnye-obobscheniya">Константные обобщения<a class="anchor" href="#konstantnye-obobscheniya" aria-label="Ссылка на раздел">#</a></h2>
+<p>Параметром может быть и <strong>значение</strong>, например длина массива. Это основа типобезопасных буферов фиксированного размера.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn sum&lt;const N: usize&gt;(a: [i32; N]) -&gt; i32 {
+    a.iter().sum()
+}
+
+struct Buffer&lt;const N: usize&gt; {
+    data: [u8; N],
+    len: usize,
+}
+
+impl&lt;const N: usize&gt; Buffer&lt;N&gt; {
+    fn new() -&gt; Self {
+        Buffer { data: [0; N], len: 0 }
+    }
+
+    fn push(&amp;mut self, b: u8) -&gt; Result&lt;(), u8&gt; {
+        if self.len == N {
+            return Err(b);
+        }
+        self.data[self.len] = b;
+        self.len += 1;
+        Ok(())
+    }
+}
+
+fn main() {
+    println!(&quot;{}&quot;, sum([1, 2, 3]));
+    let mut buf = Buffer::&lt;2&gt;::new();
+    println!(&quot;{:?} {:?} {:?}&quot;, buf.push(1), buf.push(2), buf.push(3));
+    println!(&quot;{}&quot;, buf.data.len());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">6
+Ok(()) Ok(()) Err(3)
+2</code></pre></figure>
+<h2 id="monomorfizatsiya">Мономорфизация<a class="anchor" href="#monomorfizatsiya" aria-label="Ссылка на раздел">#</a></h2>
+<p>Обобщённый код <strong>не</strong> выполняется «универсально»: для каждого набора типов компилятор создаёт отдельную специализированную копию функции. Поэтому вызов <code>largest::&lt;i32&gt;</code> быстр, как ручная версия для <code>i32</code>, — <strong>абстракция с нулевой стоимостью</strong>. Цена — размер бинарника: много разных <code>T</code> — много копий.</p>
+<aside class="callout embedded"><p class="callout-title">Буферы без кучи</p><p>Константные обобщения позволяют обойтись без аллокатора: крейт <code>heapless</code> предоставляет <code>Vec&lt;T, N&gt;</code>, <code>String&lt;N&gt;</code> и очереди фиксированной ёмкости — тип которых содержит ёмкость. Но помните о мономорфизации: слишком много разных <code>N</code> и <code>T</code> раздувает размер прошивки.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Из C и C++</p><p>Обобщения Rust — аналог шаблонов C++, но с обязательными ограничениями (trait bounds): ошибка видна в самом обобщённом коде, а не в километровом сообщении при инстанцировании. В C то же делают макросами и <code>void *</code>, теряя проверку типов.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../generics/index.html"><small>← Назад</small>Глава 6. Обобщения и трейты</a><a class="next" href="../generics/traits.html"><small>Дальше →</small>Трейты</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#obobschennaya-funktsiya">Обобщённая функция</a></li><li><a href="#ogranicheniya-where-i-impl-trait">Ограничения: where и impl Trait</a></li><li><a href="#konstantnye-obobscheniya">Константные обобщения</a></li><li><a href="#monomorfizatsiya">Мономорфизация</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Rc, Weak и RefCell — Справочник по языку Rust</title>
+<meta name="description" content="Rc&lt;T&gt; для разделяемого владения, Weak против циклов, RefCell&lt;T&gt; и Cell&lt;T&gt; для внутренней изменяемости и паттерн Rc&lt;RefCell&lt;T&gt;&gt;.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html" aria-current="page">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../memory/index.html">Умные указатели и unsafe</a><span>/</span>Rc, Weak и RefCell</nav>
+<h1>Rc, Weak и RefCell</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Обычно у значения один владелец, но иногда их по-настоящему несколько: узел графа, на который ссылаются много рёбер. Для этого есть <strong><code>Rc&lt;T&gt;</code></strong> (reference counted) — счётчик ссылок. Значение уничтожается, когда счётчик падает до нуля.</p>
+<figure class="diagram"><img src="../images/rc-count.svg" alt="Три переменные a, b, c указывают на один блок Rc со счётчиком strong, равным 3, и слабой ссылкой Weak" loading="lazy"><figcaption>Rc считает владельцев; Weak не удерживает значение</figcaption></figure>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::rc::Rc;
+
+fn main() {
+    let a = Rc::new(String::from(&quot;общие данные&quot;));
+    println!(&quot;{}&quot;, Rc::strong_count(&amp;a));
+
+    let b = Rc::clone(&amp;a);                    // копируется только указатель, данные — нет
+    {
+        let c = Rc::clone(&amp;a);
+        println!(&quot;{} {}&quot;, Rc::strong_count(&amp;a), c.len());
+    }
+    println!(&quot;{} {b}&quot;, Rc::strong_count(&amp;a));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">1
+3 23
+2 общие данные</code></pre></figure>
+<p><code>Rc::clone</code> дёшев: он лишь увеличивает счётчик. Через <code>Rc</code> данные доступны только <strong>для чтения</strong> — иначе нарушились бы правила заимствования:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::rc::Rc;
+
+fn main() {
+    let a = Rc::new(vec![1]);
+    a.push(2);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0596]: cannot borrow data in an `Rc` as mutable
+ --&gt; src/main.rs:5:5
+  |
+5 |     a.push(2);
+  |     ^ cannot borrow as mutable
+  |
+  = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Rc&lt;Vec&lt;i32&gt;&gt;`
+
+For more information about this error, try `rustc --explain E0596`.</code></pre></figure>
+<p><code>Rc</code> предназначен для <strong>одного потока</strong>. Для многопоточного кода есть <code>Arc</code> — см. <a href="../concurrency/mutex-arc.html">«Mutex и Arc»</a>.</p>
+<h2 id="vnutrennyaya-izmenyaemost-refcell-i-cell">Внутренняя изменяемость: RefCell и Cell<a class="anchor" href="#vnutrennyaya-izmenyaemost-refcell-i-cell" aria-label="Ссылка на раздел">#</a></h2>
+<p>Иногда изменять данные нужно, имея лишь разделяемую ссылку. <strong><code>RefCell&lt;T&gt;</code></strong> переносит проверку правил заимствования с этапа компиляции на <strong>время выполнения</strong>: <code>borrow()</code> и <code>borrow_mut()</code> выдают временные «охранники», а при нарушении правил (две <code>&amp;mut</code> сразу) программа паникует. <strong><code>Cell&lt;T&gt;</code></strong> проще: работает копированием значений (<code>get</code>/<code>set</code>) и не выдаёт ссылок.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+
+fn main() {
+    let shared = Rc::new(RefCell::new(vec![1, 2]));
+    let other = Rc::clone(&amp;shared);
+    other.borrow_mut().push(3);
+    shared.borrow_mut().push(4);
+    println!(&quot;{:?}&quot;, shared.borrow());
+
+    let counter = Cell::new(0);
+    counter.set(counter.get() + 1);
+    println!(&quot;{}&quot;, counter.get());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[1, 2, 3, 4]
+1</code></pre></figure>
+<p>Комбинация <code>Rc&lt;RefCell&lt;T&gt;&gt;</code> — «разделяемые изменяемые данные в одном потоке». Нарушение правил проявится паникой, а не гонкой данных:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::cell::RefCell;
+
+fn main() {
+    let c = RefCell::new(5);
+    let _r1 = c.borrow_mut();
+    let _r2 = c.borrow_mut();
+}</code></pre></figure><figure class="code out err"><figcaption><span class="file">Паника (stderr)</span></figcaption><pre><code class="language-none">thread &#x27;main&#x27; (…) panicked at src/main.rs:6:17:
+RefCell already borrowed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</code></pre></figure>
+<p>Чтобы не паниковать, используют <code>try_borrow()</code> и <code>try_borrow_mut()</code>, возвращающие <code>Result</code>.</p>
+<h2 id="weak-tsikly-i-roditelskie-ssylki">Weak: циклы и родительские ссылки<a class="anchor" href="#weak-tsikly-i-roditelskie-ssylki" aria-label="Ссылка на раздел">#</a></h2>
+<p>Если два <code>Rc</code> ссылаются друг на друга, счётчики никогда не обнулятся — <strong>утечка памяти</strong>. Решение — <strong><code>Weak&lt;T&gt;</code></strong>: слабая ссылка не увеличивает «сильный» счётчик и не удерживает значение; получить доступ можно через <code>upgrade()</code>, возвращающий <code>Option&lt;Rc&lt;T&gt;&gt;</code>. Типичный пример — дерево: родитель владеет детьми (<code>Rc</code>), дети знают родителя слабо (<code>Weak</code>).</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+
+struct Node {
+    name: String,
+    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+}
+
+fn main() {
+    let leaf = Rc::new(Node {
+        name: &quot;лист&quot;.into(),
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![]),
+    });
+    println!(&quot;родитель: {:?}&quot;, leaf.parent.borrow().upgrade().map(|p| p.name.clone()));
+
+    let branch = Rc::new(Node {
+        name: &quot;ветка&quot;.into(),
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+    });
+    *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+
+    println!(&quot;родитель: {:?}&quot;, leaf.parent.borrow().upgrade().map(|p| p.name.clone()));
+    println!(&quot;strong={} weak={}&quot;, Rc::strong_count(&amp;branch), Rc::weak_count(&amp;branch));
+    println!(&quot;детей: {}, у листа: {}&quot;, branch.children.borrow().len(), leaf.name);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">родитель: None
+родитель: Some(&quot;ветка&quot;)
+strong=1 weak=1
+детей: 1, у листа: лист</code></pre></figure>
+<h2 id="kogda-chto-vybirat">Когда что выбирать<a class="anchor" href="#kogda-chto-vybirat" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Нужно</th>
+<th>Берите</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>один владелец</td>
+<td><code>Box&lt;T&gt;</code> или просто значение</td>
+</tr>
+<tr>
+<td>несколько владельцев, один поток</td>
+<td><code>Rc&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>несколько владельцев, несколько потоков</td>
+<td><code>Arc&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>изменять через <code>&amp;</code>, один поток</td>
+<td><code>RefCell&lt;T&gt;</code> (или <code>Cell&lt;T&gt;</code> для <code>Copy</code>)</td>
+</tr>
+<tr>
+<td>изменять через <code>&amp;</code>, несколько потоков</td>
+<td><code>Mutex&lt;T&gt;</code>, <code>RwLock&lt;T&gt;</code>, атомики</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note"><p class="callout-title">Не злоупотребляйте</p><p><code>Rc&lt;RefCell&lt;T&gt;&gt;</code> — «запасной выход», когда структура данных действительно требует общего владения. Чаще проблему решает другая архитектура: индексы вместо ссылок, передача владения, разделение данных на части.</p></aside>
+<aside class="callout embedded"><p class="callout-title">Interior mutability в прерываниях</p><p>Паттерн «изменяемое глобальное состояние, доступное из <code>main</code> и обработчика прерывания» оформляют как <code>static</code> с <code>Mutex&lt;RefCell&lt;Option&lt;T&gt;&gt;&gt;</code> из крейта <code>critical-section</code> (или <code>cortex-m</code>): доступ возможен только внутри критической секции. Это та же идея внутренней изменяемости, но с защитой от прерываний вместо защиты от потоков.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../memory/box.html"><small>← Назад</small>Box, Deref и Drop</a><a class="next" href="../memory/unsafe.html"><small>Дальше →</small>unsafe и сырые указатели</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#vnutrennyaya-izmenyaemost-refcell-i-cell">Внутренняя изменяемость: RefCell и Cell</a></li><li><a href="#weak-tsikly-i-roditelskie-ssylki">Weak: циклы и родительские ссылки</a></li><li><a href="#kogda-chto-vybirat">Когда что выбирать</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Типы данных — Справочник по языку Rust</title>
+<meta name="description" content="Скалярные типы Rust (целые, числа с плавающей точкой, bool, char), кортежи и массивы, приведение типов и поведение при переполнении.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html" aria-current="page">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../basics/index.html">Основы языка</a><span>/</span>Типы данных</nav>
+<h1>Типы данных</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Rust — язык со статической типизацией: тип каждого значения известен при компиляции. Неявных преобразований между числовыми типами нет — каждое приводится явно.</p>
+<h2 id="tselye-chisla">Целые числа<a class="anchor" href="#tselye-chisla" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Размер</th>
+<th>Знаковые</th>
+<th>Беззнаковые</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 бит</td>
+<td><code>i8</code></td>
+<td><code>u8</code></td>
+</tr>
+<tr>
+<td>16 бит</td>
+<td><code>i16</code></td>
+<td><code>u16</code></td>
+</tr>
+<tr>
+<td>32 бита</td>
+<td><code>i32</code></td>
+<td><code>u32</code></td>
+</tr>
+<tr>
+<td>64 бита</td>
+<td><code>i64</code></td>
+<td><code>u64</code></td>
+</tr>
+<tr>
+<td>128 бит</td>
+<td><code>i128</code></td>
+<td><code>u128</code></td>
+</tr>
+<tr>
+<td>как указатель</td>
+<td><code>isize</code></td>
+<td><code>usize</code></td>
+</tr>
+</tbody>
+</table>
+<p>По умолчанию целочисленный литерал имеет тип <code>i32</code>. <code>usize</code> и <code>isize</code> зависят от платформы (32 или 64 бита) и используются для индексов и размеров.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    println!(&quot;i8:  {}..={}&quot;, i8::MIN, i8::MAX);
+    println!(&quot;u8:  0..={}&quot;, u8::MAX);
+    println!(&quot;i32: {}..={}&quot;, i32::MIN, i32::MAX);
+    println!(&quot;char занимает {} байта&quot;, std::mem::size_of::&lt;char&gt;());
+
+    let a = 1_000_000;       // разделитель разрядов
+    let b = 0xff;            // 255
+    let c = 0o77;            // 63
+    let d = 0b1010_1010u8;   // двоичный литерал с суффиксом типа
+    let e = b&#x27;A&#x27;;            // байт: u8
+    println!(&quot;{a} {b} {c} {d} {e}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">i8:  -128..=127
+u8:  0..=255
+i32: -2147483648..=2147483647
+char занимает 4 байта
+1000000 255 63 170 65</code></pre></figure>
+<h2 id="chisla-s-plavayuschey-tochkoy-bool-char">Числа с плавающей точкой, bool, char<a class="anchor" href="#chisla-s-plavayuschey-tochkoy-bool-char" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li><code>f32</code> и <code>f64</code> (по умолчанию <code>f64</code>), по стандарту IEEE 754.</li>
+<li><code>bool</code> — <code>true</code> или <code>false</code>, один байт.</li>
+<li><code>char</code> — <strong>скалярное значение Юникода</strong>, 4 байта; пишется в одинарных кавычках: <code>'a'</code>, <code>'я'</code>, <code>'🦀'</code>. Это не <code>u8</code>, как в C.</li>
+</ul>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let x = 2.0;          // f64
+    let y: f32 = 3.0;
+    let t = true;
+    let heart = &#x27;♥&#x27;;
+    println!(&quot;{} {} {t} {heart}&quot;, x / 3.0, y / 3.0);
+    println!(&quot;{}&quot;, 7 / 2);      // целочисленное деление
+    println!(&quot;{}&quot;, -7 % 3);     // остаток со знаком делимого
+    println!(&quot;{}&quot;, 7.0 / 2.0);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">0.6666666666666666 1 true ♥
+3
+-1
+3.5</code></pre></figure>
+<h2 id="privedenie-tipov">Приведение типов<a class="anchor" href="#privedenie-tipov" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let x = 300_i32;
+    println!(&quot;{}&quot;, x as u8);          // усечение: 300 mod 256
+    println!(&quot;{}&quot;, -1_i32 as u32);    // переинтерпретация бит
+    println!(&quot;{}&quot;, 3.99_f64 as i32);  // отбрасывание дробной части
+    println!(&quot;{}&quot;, &#x27;A&#x27; as u32);
+    println!(&quot;{}&quot;, 66u8 as char);
+
+    println!(&quot;{}&quot;, f64::from(7_i32));          // без потерь: From
+    println!(&quot;{}&quot;, u8::try_from(300_i32).is_err()); // с проверкой: TryFrom
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">44
+4294967295
+3
+65
+B
+7
+true</code></pre></figure>
+<p><code>as</code> молча усекает значения, поэтому для преобразований, которые могут потерять данные, лучше использовать <code>TryFrom</code>/<code>try_into()</code>, а для безопасных — <code>From</code>/<code>into()</code>.</p>
+<h2 id="perepolnenie">Переполнение<a class="anchor" href="#perepolnenie" aria-label="Ссылка на раздел">#</a></h2>
+<p>В <strong>debug</strong>-сборке арифметическое переполнение вызывает панику, в <strong>release</strong> — по умолчанию «заворачивается» (two's complement). Поведение можно выбрать явно:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let a: u8 = 250;
+    println!(&quot;{:?}&quot;, a.checked_add(10));      // None при переполнении
+    println!(&quot;{}&quot;, a.wrapping_add(10));       // заворачивание
+    println!(&quot;{}&quot;, a.saturating_add(10));     // упирание в максимум
+    println!(&quot;{:?}&quot;, a.overflowing_add(10));  // результат и флаг переполнения
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">None
+4
+255
+(4, true)</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">Арифметика на МК</p><p>В прошивках обычно либо используют <code>wrapping_*</code> (счётчики таймеров, хеши), либо <code>saturating_*</code> (регулировка яркости, ЦАП), либо <code>checked_*</code>, если переполнение — ошибка. Выбор делается явно в коде, а не флагами компилятора.</p></aside>
+<h2 id="kortezhi-i-massivy">Кортежи и массивы<a class="anchor" href="#kortezhi-i-massivy" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let t: (i32, f64, char) = (500, 6.4, &#x27;z&#x27;);
+    let (a, b, c) = t;                // деструктуризация
+    println!(&quot;{a} {b} {c}, первое поле: {}&quot;, t.0);
+
+    let arr = [1, 2, 3, 4, 5];        // [i32; 5]
+    let zeros = [0u8; 4];             // четыре нуля
+    println!(&quot;{} {:?} {:?}&quot;, arr[2], zeros, &amp;arr[1..3]);
+
+    let unit = ();                    // пустой кортеж: «ничего»
+    println!(&quot;{unit:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">500 6.4 z, первое поле: 500
+3 [0, 0, 0, 0] [2, 3]
+()</code></pre></figure>
+<p>Массив <code>[T; N]</code> имеет длину, известную при компиляции, и лежит целиком на стеке. Индекс проверяется в <strong>рантайме</strong>; выход за границы приводит не к повреждению памяти, а к панике:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let a = [1, 2, 3];
+    let i = std::env::args().count() + 5; // 6 — известно только при запуске
+    println!(&quot;{}&quot;, a[i]);
+}</code></pre></figure><figure class="code out err"><figcaption><span class="file">Паника (stderr)</span></figcaption><pre><code class="language-none">thread &#x27;main&#x27; (…) panicked at src/main.rs:4:20:
+index out of bounds: the len is 3 but the index is 6
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</code></pre></figure>
+<aside class="callout c-compare"><p class="callout-title">Из C и C++</p><p>Индексация за пределами массива в C — неопределённое поведение. В Rust проверка границ добавляется компилятором; в оптимизированном коде её часто удаётся убрать, а при итерации через итераторы она вообще не нужна.</p></aside>
+<p>Динамические массивы (<code>Vec</code>) и строки — в главе <a href="../collections/index.html">«Коллекции»</a>.</p>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../basics/variables.html"><small>← Назад</small>Переменные и неизменяемость</a><a class="next" href="../basics/functions.html"><small>Дальше →</small>Функции и выражения</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#tselye-chisla">Целые числа</a></li><li><a href="#chisla-s-plavayuschey-tochkoy-bool-char">Числа с плавающей точкой, bool, char</a></li><li><a href="#privedenie-tipov">Приведение типов</a></li><li><a href="#perepolnenie">Переполнение</a></li><li><a href="#kortezhi-i-massivy">Кортежи и массивы</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

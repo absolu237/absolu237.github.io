@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Примеры программ — Справочник по языку Rust</title>
+<meta name="description" content="Готовые программы на Rust: FizzBuzz, подсчёт слов, трейт-объекты, собственные ошибки, потоки, конечный автомат и CRC-8. Каждую можно скачать одним файлом .rs.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html" aria-current="page">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html" aria-current="page">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span>Примеры программ</nav>
+<h1>Примеры программ</h1>
+<p class="lead">Здесь собраны законченные программы. Каждая собрана компилятором <code>rustc</code> в редакциях 2021 и 2024, а вывод под кодом — настоящий результат запуска. Скачайте файл и запустите:</p>
+<figure class="code"><figcaption><span class="file">терминал</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-bash">rustc --edition 2021 fizzbuzz.rs
+./fizzbuzz          # в Windows: fizzbuzz.exe</code></pre></figure>
+<p>Или положите код в <code>src/main.rs</code> проекта <code>cargo new</code>. В каждом заголовке есть ссылка на файл <code>.rs</code>.</p>
+<h2 id="hello">1. Hello, Rust<a class="anchor" href="#hello" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/hello.rs">Скачать hello.rs</a>. Минимум: функция <code>main</code>, макрос <code>println!</code>, переменная и форматирование.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let lang = &quot;Rust&quot;;
+    let year = 2015; // год выхода версии 1.0
+    println!(&quot;Привет, {lang}!&quot;);
+    println!(&quot;Стабильный релиз вышел в {year} году, а сейчас {} лет.&quot;, 2026 - year);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Привет, Rust!
+Стабильный релиз вышел в 2015 году, а сейчас 11 лет.</code></pre></figure>
+<h2 id="fizzbuzz">2. FizzBuzz<a class="anchor" href="#fizzbuzz" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/fizzbuzz.rs">Скачать fizzbuzz.rs</a>. Диапазон, <code>match</code> по кортежу и <code>collect</code> в строку.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn fizzbuzz(n: u32) -&gt; String {
+    match (n % 3, n % 5) {
+        (0, 0) =&gt; &quot;FizzBuzz&quot;.to_string(),
+        (0, _) =&gt; &quot;Fizz&quot;.to_string(),
+        (_, 0) =&gt; &quot;Buzz&quot;.to_string(),
+        _ =&gt; n.to_string(),
+    }
+}
+
+fn main() {
+    let line: Vec&lt;String&gt; = (1..=15).map(fizzbuzz).collect();
+    println!(&quot;{}&quot;, line.join(&quot; &quot;));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</code></pre></figure>
+<h2 id="temperature">3. Таблица температур<a class="anchor" href="#temperature" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/temperature.rs">Скачать temperature.rs</a>. Форматирование ширины и точности, диапазон с шагом.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn c_to_f(c: f64) -&gt; f64 {
+    c * 9.0 / 5.0 + 32.0
+}
+
+fn main() {
+    println!(&quot;{:&gt;6} | {:&gt;7}&quot;, &quot;°C&quot;, &quot;°F&quot;);
+    println!(&quot;{:-&lt;6}-+-{:-&lt;7}&quot;, &quot;&quot;, &quot;&quot;);
+    for c in (-20..=40).step_by(20) {
+        let c = c as f64;
+        println!(&quot;{:&gt;6.1} | {:&gt;7.1}&quot;, c, c_to_f(c));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">    °C |      °F
+-------+--------
+ -20.0 |    -4.0
+   0.0 |    32.0
+  20.0 |    68.0
+  40.0 |   104.0</code></pre></figure>
+<h2 id="word-count">4. Частота слов<a class="anchor" href="#word-count" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/word_count.rs">Скачать word_count.rs</a>. <code>BTreeMap</code> (ключи в порядке сортировки), метод <code>entry</code> и сортировка пар.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::collections::BTreeMap;
+
+fn main() {
+    let text = &quot;to be or not to be that is the question to be&quot;;
+    let mut freq: BTreeMap&lt;&amp;str, u32&gt; = BTreeMap::new();
+    for word in text.split_whitespace() {
+        *freq.entry(word).or_insert(0) += 1;
+    }
+
+    let mut pairs: Vec&lt;(&amp;str, u32)&gt; = freq.into_iter().collect();
+    pairs.sort_by(|a, b| b.1.cmp(&amp;a.1).then(a.0.cmp(b.0)));
+    for (word, n) in pairs.iter().take(3) {
+        println!(&quot;{word:&lt;10} {n}&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">be         3
+to         3
+is         1</code></pre></figure>
+<h2 id="fibonacci">5. Числа Фибоначчи как итератор<a class="anchor" href="#fibonacci" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/fibonacci.rs">Скачать fibonacci.rs</a>. Собственная структура реализует <code>Iterator</code>, а все адаптеры (<code>take</code>, <code>filter</code>, <code>sum</code>) работают «бесплатно».</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Fib {
+    a: u64,
+    b: u64,
+}
+
+impl Iterator for Fib {
+    type Item = u64;
+
+    fn next(&amp;mut self) -&gt; Option&lt;u64&gt; {
+        let r = self.a;
+        let next = self.a.checked_add(self.b)?; // при переполнении u64 итератор заканчивается
+        self.a = self.b;
+        self.b = next;
+        Some(r)
+    }
+}
+
+fn main() {
+    let first: Vec&lt;u64&gt; = Fib { a: 0, b: 1 }.take(10).collect();
+    println!(&quot;{first:?}&quot;);
+
+    let even_sum: u64 = Fib { a: 0, b: 1 }
+        .take_while(|&amp;x| x &lt; 4_000_000)
+        .filter(|x| x % 2 == 0)
+        .sum();
+    println!(&quot;сумма чётных до 4 млн: {even_sum}&quot;);
+    println!(&quot;чисел до переполнения u64: {}&quot;, Fib { a: 0, b: 1 }.count());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+сумма чётных до 4 млн: 4613732
+чисел до переполнения u64: 92</code></pre></figure>
+<h2 id="shapes">6. Фигуры и трейт-объекты<a class="anchor" href="#shapes" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/shapes.rs">Скачать shapes.rs</a>. Один трейт, разные типы в одном <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::f64::consts::PI;
+
+trait Shape {
+    fn name(&amp;self) -&gt; &amp;str;
+    fn area(&amp;self) -&gt; f64;
+}
+
+struct Circle(f64);
+struct Rect {
+    w: f64,
+    h: f64,
+}
+
+impl Shape for Circle {
+    fn name(&amp;self) -&gt; &amp;str {
+        &quot;круг&quot;
+    }
+    fn area(&amp;self) -&gt; f64 {
+        PI * self.0 * self.0
+    }
+}
+
+impl Shape for Rect {
+    fn name(&amp;self) -&gt; &amp;str {
+        &quot;прямоугольник&quot;
+    }
+    fn area(&amp;self) -&gt; f64 {
+        self.w * self.h
+    }
+}
+
+fn main() {
+    let shapes: Vec&lt;Box&lt;dyn Shape&gt;&gt; = vec![Box::new(Circle(1.0)), Box::new(Rect { w: 2.0, h: 3.5 })];
+    for s in &amp;shapes {
+        println!(&quot;{:&lt;14} {:&gt;6.2}&quot;, s.name(), s.area());
+    }
+    let biggest = shapes
+        .iter()
+        .max_by(|a, b| a.area().total_cmp(&amp;b.area()))
+        .map(|s| s.name());
+    println!(&quot;больше всех: {biggest:?}&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">круг             3.14
+прямоугольник    7.00
+больше всех: Some(&quot;прямоугольник&quot;)</code></pre></figure>
+<h2 id="stack">7. Обобщённый стек<a class="anchor" href="#stack" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/stack.rs">Скачать stack.rs</a>. Дженерик <code>Stack&lt;T&gt;</code>, <code>Option</code> вместо «магических» значений и проверка скобок.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Stack&lt;T&gt; {
+    items: Vec&lt;T&gt;,
+}
+
+impl&lt;T&gt; Stack&lt;T&gt; {
+    fn new() -&gt; Self {
+        Stack { items: Vec::new() }
+    }
+    fn push(&amp;mut self, x: T) {
+        self.items.push(x);
+    }
+    fn pop(&amp;mut self) -&gt; Option&lt;T&gt; {
+        self.items.pop()
+    }
+    fn is_empty(&amp;self) -&gt; bool {
+        self.items.is_empty()
+    }
+}
+
+fn balanced(s: &amp;str) -&gt; bool {
+    let mut st = Stack::new();
+    for ch in s.chars() {
+        match ch {
+            &#x27;(&#x27; | &#x27;[&#x27; | &#x27;{&#x27; =&gt; st.push(ch),
+            &#x27;)&#x27; | &#x27;]&#x27; | &#x27;}&#x27; =&gt; {
+                let open = match st.pop() {
+                    Some(c) =&gt; c,
+                    None =&gt; return false,
+                };
+                let ok = matches!((open, ch), (&#x27;(&#x27;, &#x27;)&#x27;) | (&#x27;[&#x27;, &#x27;]&#x27;) | (&#x27;{&#x27;, &#x27;}&#x27;));
+                if !ok {
+                    return false;
+                }
+            }
+            _ =&gt; {}
+        }
+    }
+    st.is_empty()
+}
+
+fn main() {
+    for s in [&quot;{[()]}&quot;, &quot;([)]&quot;, &quot;((&quot;, &quot;a(b)c&quot;] {
+        println!(&quot;{s:&lt;8} -&gt; {}&quot;, balanced(s));
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">{[()]}   -&gt; true
+([)]     -&gt; false
+((       -&gt; false
+a(b)c    -&gt; true</code></pre></figure>
+<h2 id="config">8. Разбор конфигурации с ошибками<a class="anchor" href="#config" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/config.rs">Скачать config.rs</a>. Собственный тип ошибки, <code>impl Display</code>, <code>From</code> и оператор <code>?</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::fmt;
+use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum ConfigError {
+    MissingEq(String),
+    BadNumber { key: String, source: ParseIntError },
+    Unknown(String),
+}
+
+impl fmt::Display for ConfigError {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;&#x27;_&gt;) -&gt; fmt::Result {
+        match self {
+            ConfigError::MissingEq(l) =&gt; write!(f, &quot;в строке {l:?} нет знака &#x27;=&#x27;&quot;),
+            ConfigError::BadNumber { key, source } =&gt; write!(f, &quot;ключ {key}: {source}&quot;),
+            ConfigError::Unknown(k) =&gt; write!(f, &quot;неизвестный ключ {k}&quot;),
+        }
+    }
+}
+
+impl std::error::Error for ConfigError {}
+
+#[derive(Debug, Default)]
+struct Config {
+    baud: u32,
+    retries: u8,
+}
+
+fn parse(text: &amp;str) -&gt; Result&lt;Config, ConfigError&gt; {
+    let mut cfg = Config::default();
+    for line in text.lines().filter(|l| !l.trim().is_empty()) {
+        let (key, value) = line
+            .split_once(&#x27;=&#x27;)
+            .ok_or_else(|| ConfigError::MissingEq(line.to_string()))?;
+        let (key, value) = (key.trim(), value.trim());
+        match key {
+            &quot;baud&quot; =&gt; {
+                cfg.baud = value
+                    .parse()
+                    .map_err(|e| ConfigError::BadNumber { key: key.into(), source: e })?
+            }
+            &quot;retries&quot; =&gt; {
+                cfg.retries = value
+                    .parse()
+                    .map_err(|e| ConfigError::BadNumber { key: key.into(), source: e })?
+            }
+            other =&gt; return Err(ConfigError::Unknown(other.to_string())),
+        }
+    }
+    Ok(cfg)
+}
+
+fn main() {
+    let inputs = [&quot;baud = 115200\nretries = 3&quot;, &quot;baud = fast&quot;, &quot;speed = 1&quot;, &quot;baud 9600&quot;];
+    for text in inputs {
+        match parse(text) {
+            Ok(cfg) =&gt; println!(&quot;ok: {cfg:?}&quot;),
+            Err(e) =&gt; println!(&quot;ошибка: {e}&quot;),
+        }
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">ok: Config { baud: 115200, retries: 3 }
+ошибка: ключ baud: invalid digit found in string
+ошибка: неизвестный ключ speed
+ошибка: в строке &quot;baud 9600&quot; нет знака &#x27;=&#x27;</code></pre></figure>
+<h2 id="matrix">9. Транспонирование матрицы<a class="anchor" href="#matrix" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/matrix.rs">Скачать matrix.rs</a>. Константные дженерики: размеры матриц входят в тип, поэтому умножение несовместимых матриц не скомпилируется.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">type Matrix&lt;const R: usize, const C: usize&gt; = [[i32; C]; R];
+
+fn transpose&lt;const R: usize, const C: usize&gt;(m: &amp;Matrix&lt;R, C&gt;) -&gt; Matrix&lt;C, R&gt; {
+    let mut t = [[0; R]; C];
+    for i in 0..R {
+        for j in 0..C {
+            t[j][i] = m[i][j];
+        }
+    }
+    t
+}
+
+fn mul&lt;const R: usize, const K: usize, const C: usize&gt;(a: &amp;Matrix&lt;R, K&gt;, b: &amp;Matrix&lt;K, C&gt;) -&gt; Matrix&lt;R, C&gt; {
+    let mut out = [[0; C]; R];
+    for i in 0..R {
+        for j in 0..C {
+            out[i][j] = (0..K).map(|k| a[i][k] * b[k][j]).sum();
+        }
+    }
+    out
+}
+
+fn main() {
+    let a: Matrix&lt;2, 3&gt; = [[1, 2, 3], [4, 5, 6]];
+    let t = transpose(&amp;a);
+    println!(&quot;{t:?}&quot;);
+    println!(&quot;{:?}&quot;, mul(&amp;a, &amp;t));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[[1, 4], [2, 5], [3, 6]]
+[[14, 32], [32, 77]]</code></pre></figure>
+<h2 id="primes">10. Решето Эратосфена<a class="anchor" href="#primes" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/primes.rs">Скачать primes.rs</a>. Срезы, итераторы и <code>enumerate</code>/<code>filter_map</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn sieve(limit: usize) -&gt; Vec&lt;usize&gt; {
+    let mut is_prime = vec![true; limit + 1];
+    is_prime[0] = false;
+    if limit &gt;= 1 {
+        is_prime[1] = false;
+    }
+    let mut i = 2;
+    while i * i &lt;= limit {
+        if is_prime[i] {
+            for m in (i * i..=limit).step_by(i) {
+                is_prime[m] = false;
+            }
+        }
+        i += 1;
+    }
+    is_prime
+        .iter()
+        .enumerate()
+        .filter_map(|(n, &amp;p)| p.then_some(n))
+        .collect()
+}
+
+fn main() {
+    let primes = sieve(100);
+    println!(&quot;до 100 найдено {} простых чисел&quot;, primes.len());
+    println!(&quot;{:?}&quot;, &amp;primes[..10]);
+    println!(&quot;последнее: {:?}&quot;, primes.last());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">до 100 найдено 25 простых чисел
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+последнее: Some(97)</code></pre></figure>
+<h2 id="bank">11. Банковский счёт<a class="anchor" href="#bank" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/bank.rs">Скачать bank.rs</a>. Методы с <code>&amp;mut self</code>, <code>Result</code> с осмысленными ошибками и проверка переполнения.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">#[derive(Debug, PartialEq)]
+enum TxError {
+    Insufficient { need: u64, have: u64 },
+    Overflow,
+}
+
+struct Account {
+    balance: u64,
+}
+
+impl Account {
+    fn deposit(&amp;mut self, amount: u64) -&gt; Result&lt;(), TxError&gt; {
+        self.balance = self.balance.checked_add(amount).ok_or(TxError::Overflow)?;
+        Ok(())
+    }
+
+    fn withdraw(&amp;mut self, amount: u64) -&gt; Result&lt;(), TxError&gt; {
+        if amount &gt; self.balance {
+            return Err(TxError::Insufficient { need: amount, have: self.balance });
+        }
+        self.balance -= amount;
+        Ok(())
+    }
+}
+
+fn main() {
+    let mut acc = Account { balance: 100 };
+    println!(&quot;{:?}&quot;, acc.deposit(50));
+    println!(&quot;{:?}&quot;, acc.withdraw(500));
+    println!(&quot;{:?}&quot;, acc.withdraw(120));
+    println!(&quot;{:?}&quot;, acc.deposit(u64::MAX));
+    println!(&quot;баланс: {}&quot;, acc.balance);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Ok(())
+Err(Insufficient { need: 500, have: 150 })
+Ok(())
+Err(Overflow)
+баланс: 30</code></pre></figure>
+<h2 id="workers">12. Рабочие потоки и канал<a class="anchor" href="#workers" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/workers.rs">Скачать workers.rs</a>. Несколько потоков считают части задачи и присылают результаты в канал; итог не зависит от порядка прихода.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::sync::mpsc;
+use std::thread;
+
+fn is_prime(n: u32) -&gt; bool {
+    n &gt;= 2 &amp;&amp; (2..).take_while(|d| d * d &lt;= n).all(|d| n % d != 0)
+}
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let ranges = [(1, 2500), (2501, 5000), (5001, 7500), (7501, 10_000)];
+
+    for (id, (from, to)) in ranges.into_iter().enumerate() {
+        let tx = tx.clone();
+        thread::spawn(move || {
+            let count = (from..=to).filter(|&amp;n| is_prime(n)).count();
+            tx.send((id, count)).unwrap();
+        });
+    }
+    drop(tx);
+
+    let mut results: Vec&lt;(usize, usize)&gt; = rx.iter().collect();
+    results.sort();
+    for (id, count) in &amp;results {
+        println!(&quot;поток {id}: {count}&quot;);
+    }
+    println!(&quot;всего простых до 10000: {}&quot;, results.iter().map(|r| r.1).sum::&lt;usize&gt;());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">поток 0: 367
+поток 1: 302
+поток 2: 281
+поток 3: 279
+всего простых до 10000: 1229</code></pre></figure>
+<h2 id="state-machine">13. Конечный автомат<a class="anchor" href="#state-machine" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/button.rs">Скачать button.rs</a>. Перечисление состояний и <code>match</code> — стандартный приём в прошивках. Здесь антидребезг кнопки: нажатие засчитывается после трёх одинаковых отсчётов подряд.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">#[derive(Debug, Clone, Copy, PartialEq)]
+enum State {
+    Released,
+    Pressing(u8),
+    Pressed,
+    Releasing(u8),
+}
+
+const THRESHOLD: u8 = 3;
+
+fn step(state: State, raw_pressed: bool) -&gt; State {
+    use State::*;
+    match (state, raw_pressed) {
+        (Released, true) =&gt; Pressing(1),
+        (Released, false) =&gt; Released,
+        (Pressing(n), true) if n + 1 &gt;= THRESHOLD =&gt; Pressed,
+        (Pressing(n), true) =&gt; Pressing(n + 1),
+        (Pressing(_), false) =&gt; Released, // дребезг: начинаем заново
+        (Pressed, true) =&gt; Pressed,
+        (Pressed, false) =&gt; Releasing(1),
+        (Releasing(n), false) if n + 1 &gt;= THRESHOLD =&gt; Released,
+        (Releasing(n), false) =&gt; Releasing(n + 1),
+        (Releasing(_), true) =&gt; Pressed,
+    }
+}
+
+fn main() {
+    // имитация сигнала с дребезгом: 1 = нажато
+    let samples = [0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0];
+    let mut s = State::Released;
+    for raw in samples {
+        s = step(s, raw == 1);
+        println!(&quot;вход {raw} -&gt; {s:?}&quot;);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">вход 0 -&gt; Released
+вход 1 -&gt; Pressing(1)
+вход 0 -&gt; Released
+вход 1 -&gt; Pressing(1)
+вход 1 -&gt; Pressing(2)
+вход 1 -&gt; Pressed
+вход 1 -&gt; Pressed
+вход 0 -&gt; Releasing(1)
+вход 1 -&gt; Pressed
+вход 0 -&gt; Releasing(1)
+вход 0 -&gt; Releasing(2)
+вход 0 -&gt; Released</code></pre></figure>
+<h2 id="crc8">14. CRC-8 для протокола<a class="anchor" href="#crc8" aria-label="Ссылка на раздел">#</a></h2>
+<p><a href="code/crc8.rs">Скачать crc8.rs</a>. Контрольная сумма, как в протоколах датчиков, плюс упаковка кадра «данные + CRC» и его проверка.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn crc8(data: &amp;[u8]) -&gt; u8 {
+    let mut crc = 0u8;
+    for &amp;b in data {
+        crc ^= b;
+        for _ in 0..8 {
+            crc = if crc &amp; 0x80 != 0 { (crc &lt;&lt; 1) ^ 0x07 } else { crc &lt;&lt; 1 };
+        }
+    }
+    crc
+}
+
+fn make_frame(payload: &amp;[u8]) -&gt; Vec&lt;u8&gt; {
+    let mut f = payload.to_vec();
+    f.push(crc8(payload));
+    f
+}
+
+fn check_frame(frame: &amp;[u8]) -&gt; Option&lt;&amp;[u8]&gt; {
+    let (&amp;crc, payload) = frame.split_last()?;
+    (crc8(payload) == crc).then_some(payload)
+}
+
+fn main() {
+    println!(&quot;CRC-8(\&quot;123456789\&quot;) = {:#04x}&quot;, crc8(b&quot;123456789&quot;));
+
+    let frame = make_frame(&amp;[0x01, 0x02, 0x03]);
+    println!(&quot;кадр: {frame:02x?}&quot;);
+    println!(&quot;проверка: {:?}&quot;, check_frame(&amp;frame));
+
+    let mut bad = frame.clone();
+    bad[1] ^= 0x10; // один испорченный бит
+    println!(&quot;испорченный: {:?}&quot;, check_frame(&amp;bad));
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">CRC-8(&quot;123456789&quot;) = 0xf4
+кадр: [01, 02, 03, 48]
+проверка: Some([1, 2, 3])
+испорченный: None</code></pre></figure>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../library/io-fs.html"><small>← Назад</small>Ввод-вывод, файлы и аргументы</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#hello">1. Hello, Rust</a></li><li><a href="#fizzbuzz">2. FizzBuzz</a></li><li><a href="#temperature">3. Таблица температур</a></li><li><a href="#word-count">4. Частота слов</a></li><li><a href="#fibonacci">5. Числа Фибоначчи как итератор</a></li><li><a href="#shapes">6. Фигуры и трейт-объекты</a></li><li><a href="#stack">7. Обобщённый стек</a></li><li><a href="#config">8. Разбор конфигурации с ошибками</a></li><li><a href="#matrix">9. Транспонирование матрицы</a></li><li><a href="#primes">10. Решето Эратосфена</a></li><li><a href="#bank">11. Банковский счёт</a></li><li><a href="#workers">12. Рабочие потоки и канал</a></li><li><a href="#state-machine">13. Конечный автомат</a></li><li><a href="#crc8">14. CRC-8 для протокола</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

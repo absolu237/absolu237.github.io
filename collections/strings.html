@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Строки: String и &amp;str — Справочник по языку Rust</title>
+<meta name="description" content="Различие String и &amp;str, UTF-8, символы и байты, основные методы, конкатенация, форматирование и форматирование в буфер без кучи.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html" aria-current="page">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../collections/index.html">Коллекции и строки</a><span>/</span>Строки: String и &amp;str</nav>
+<h1>Строки: String и &amp;str</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">В Rust два основных строковых типа:</p>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Что это</th>
+<th>Где данные</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>String</code></td>
+<td>владеющая, растущая строка</td>
+<td>куча</td>
+</tr>
+<tr>
+<td><code>&amp;str</code></td>
+<td>срез строки: ссылка на чужие данные</td>
+<td>куча, стек или статическая память</td>
+</tr>
+</tbody>
+</table>
+<p>Оба всегда хранят <strong>корректный UTF-8</strong>. Литерал <code>"привет"</code> имеет тип <code>&amp;'static str</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let mut s = String::from(&quot;Привет&quot;);
+    s.push_str(&quot;, мир&quot;);
+    s.push(&#x27;!&#x27;);
+    println!(&quot;{s} — {} байт, {} символов&quot;, s.len(), s.chars().count());
+
+    let a = String::from(&quot;раз&quot;);
+    let b = String::from(&quot;два&quot;);
+    let c = a + &quot;-&quot; + &amp;b;                  // a перемещена в результат
+    println!(&quot;{c} {}&quot;, format!(&quot;{c}/{b}&quot;));   // format! ничего не перемещает
+
+    println!(&quot;{}&quot;, s.to_uppercase());
+    println!(&quot;{:?}&quot;, s.find(&quot;мир&quot;));       // позиция в БАЙТАХ
+    println!(&quot;{:?}&quot;, &quot;a, b ,c&quot;.split(&#x27;,&#x27;).map(str::trim).collect::&lt;Vec&lt;_&gt;&gt;());
+    println!(&quot;[{}]&quot;, &quot;  отступы  &quot;.trim());
+    println!(&quot;{}&quot;, s.replace(&quot;мир&quot;, &quot;Rust&quot;));
+
+    for (i, ch) in &quot;аб&quot;.char_indices() {
+        print!(&quot;{i}:{ch} &quot;);
+    }
+    println!();
+
+    for line in &quot;one\ntwo\nthree&quot;.lines() {
+        print!(&quot;[{line}] &quot;);
+    }
+    println!();
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Привет, мир! — 21 байт, 12 символов
+раз-два раз-два/два
+ПРИВЕТ, МИР!
+Some(14)
+[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+[отступы]
+Привет, Rust!
+0:а 2:б 
+[one] [two] [three] </code></pre></figure>
+<h2 id="pochemu-nelzya-s-0">Почему нельзя s[0]<a class="anchor" href="#pochemu-nelzya-s-0" aria-label="Ссылка на раздел">#</a></h2>
+<p>Один символ в UTF-8 занимает от одного до четырёх байт, поэтому индекс по номеру символа — это не O(1), а индекс по байту — не обязательно символ. Rust не разрешает ни того, ни другого:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let s = String::from(&quot;привет&quot;);
+    let c = s[0];
+    println!(&quot;{c}&quot;);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0277]: the type `str` cannot be indexed by `{integer}`
+ --&gt; src/main.rs:3:15
+  |
+3 |     let c = s[0];
+  |               ^ string indices are ranges of `usize`
+  |
+  = help: the trait `SliceIndex&lt;str&gt;` is not implemented for `{integer}`
+  = note: you can use `.chars().nth()` or `.bytes().nth()`
+          for more information, see chapter 8 in The Book: &lt;https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings&gt;
+help: `usize` implements trait `SliceIndex&lt;T&gt;`
+ --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/slice/index.rs:179:0
+  |
+  = note: `SliceIndex&lt;[T]&gt;`
+ --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/bstr/traits.rs:201:0
+  |
+  = note: `SliceIndex&lt;ByteStr&gt;`
+  = note: required for `String` to implement `Index&lt;{integer}&gt;`
+
+For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
+<p>Выбирайте явно, что вам нужно:</p>
+<ul>
+<li><code>s.chars()</code> — итератор по <strong>символам</strong> (скалярным значениям Юникода);</li>
+<li><code>s.bytes()</code> или <code>s.as_bytes()</code> — по байтам;</li>
+<li><code>&amp;s[a..b]</code> — срез по байтам (паника, если граница не на границе символа);</li>
+<li><code>s.char_indices()</code> — пары «байтовая позиция, символ».</li>
+</ul>
+<p>Помните, что «символ» для пользователя (графема, например «é» из двух кодовых точек) может состоять из нескольких <code>char</code>; для этого есть сторонний крейт <code>unicode-segmentation</code>.</p>
+<h2 id="osnovnye-metody">Основные методы<a class="anchor" href="#osnovnye-metody" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>len()</code>, <code>is_empty()</code></td>
+<td>длина в байтах, пустая ли</td>
+</tr>
+<tr>
+<td><code>push</code>, <code>push_str</code>, <code>insert</code></td>
+<td>добавление</td>
+</tr>
+<tr>
+<td><code>contains</code>, <code>starts_with</code>, <code>ends_with</code>, <code>find</code></td>
+<td>поиск</td>
+</tr>
+<tr>
+<td><code>split</code>, <code>split_whitespace</code>, <code>lines</code>, <code>split_once</code></td>
+<td>разбиение</td>
+</tr>
+<tr>
+<td><code>trim</code>, <code>trim_start</code>, <code>trim_end</code></td>
+<td>обрезка пробелов</td>
+</tr>
+<tr>
+<td><code>to_uppercase</code>, <code>to_lowercase</code>, <code>replace</code></td>
+<td>преобразования (создают новую <code>String</code>)</td>
+</tr>
+<tr>
+<td><code>parse::&lt;T&gt;()</code></td>
+<td>разбор числа или другого значения</td>
+</tr>
+<tr>
+<td><code>repeat(n)</code>, <code>chars().rev()</code></td>
+<td>повтор, разворот</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kakoy-tip-brat-v-api">Какой тип брать в API<a class="anchor" href="#kakoy-tip-brat-v-api" aria-label="Ссылка на раздел">#</a></h2>
+<ul>
+<li>Параметр, который только читается, — <code>&amp;str</code>.</li>
+<li>Результат, которым вызывающая сторона будет владеть, — <code>String</code>.</li>
+<li>Когда нужно принять и то и другое без лишних копий — <code>impl AsRef&lt;str&gt;</code> или <code>impl Into&lt;String&gt;</code>.</li>
+</ul>
+<h2 id="formatirovanie-v-fiksirovannyy-bufer">Форматирование в фиксированный буфер<a class="anchor" href="#formatirovanie-v-fiksirovannyy-bufer" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>format!</code> создаёт <code>String</code> в куче. Если кучи нет, реализуют трейт <code>core::fmt::Write</code> для своего буфера, и макрос <code>write!</code> начинает писать прямо в массив:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use core::fmt::Write;
+
+struct Buf {
+    data: [u8; 16],
+    len: usize,
+}
+
+impl Write for Buf {
+    fn write_str(&amp;mut self, s: &amp;str) -&gt; core::fmt::Result {
+        let bytes = s.as_bytes();
+        if self.len + bytes.len() &gt; self.data.len() {
+            return Err(core::fmt::Error);          // не поместилось
+        }
+        self.data[self.len..self.len + bytes.len()].copy_from_slice(bytes);
+        self.len += bytes.len();
+        Ok(())
+    }
+}
+
+fn main() {
+    let mut buf = Buf { data: [0; 16], len: 0 };
+    write!(buf, &quot;T={}C&quot;, 25).unwrap();
+    println!(&quot;{}&quot;, core::str::from_utf8(&amp;buf.data[..buf.len]).unwrap());
+    println!(&quot;{}&quot;, write!(buf, &quot;слишком длинная строка&quot;).is_err());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">T=25C
+true</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">Строки в no_std</p><p><code>&amp;'static str</code> лежат во Flash и доступны всегда. <code>String</code> требует <code>alloc</code>; без кучи используют <code>heapless::String&lt;N&gt;</code> (строка фиксированной ёмкости) либо свой буфер с <code>core::fmt::Write</code>, как выше. Для логов вместо форматирования строк на МК часто применяют <code>defmt</code>: он передаёт на хост только индекс строки и аргументы.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Из C</p><p><code>&amp;str</code> — это <code>(const char *, size_t)</code> вместе в одном значении: длина всегда известна, нулевой терминатор не нужен, а <code>strlen</code> не нужен вовсе. Строки Rust могут содержать нулевые байты; для общения с C-API есть <code>CStr</code> и <code>CString</code>.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../collections/vec.html"><small>← Назад</small>Vec — динамический массив</a><a class="next" href="../collections/hashmap.html"><small>Дальше →</small>HashMap и другие коллекции</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#pochemu-nelzya-s-0">Почему нельзя s[0]</a></li><li><a href="#osnovnye-metody">Основные методы</a></li><li><a href="#kakoy-tip-brat-v-api">Какой тип брать в API</a></li><li><a href="#formatirovanie-v-fiksirovannyy-bufer">Форматирование в фиксированный буфер</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>FAQ и глоссарий — Справочник по языку Rust</title>
+<meta name="description" content="Ответы на частые вопросы о Rust: установка, cargo, borrow checker, unwrap, строки, Rust и C, STM32 и микроконтроллеры, плюс глоссарий терминов.">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/js/prism.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="getting-started/index.html">Начало</a><a href="ownership/index.html">Владение</a><a href="embedded/index.html">Embedded</a><a href="examples/index.html">Примеры</a><a href="faq.html" aria-current="page">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="getting-started/index.html">Обзор главы</a></li>
+<li><a href="getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="getting-started/install.html">Установка через rustup</a></li>
+<li><a href="getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="basics/index.html">Обзор главы</a></li>
+<li><a href="basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="basics/types.html">Типы данных</a></li>
+<li><a href="basics/functions.html">Функции и выражения</a></li>
+<li><a href="basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="ownership/index.html">Обзор главы</a></li>
+<li><a href="ownership/ownership.html">Владение</a></li>
+<li><a href="ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="ownership/slices.html">Срезы</a></li>
+<li><a href="ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="data/index.html">Обзор главы</a></li>
+<li><a href="data/structs.html">Структуры</a></li>
+<li><a href="data/enums.html">Перечисления</a></li>
+<li><a href="data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="errors/index.html">Обзор главы</a></li>
+<li><a href="errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="errors/result.html">Result и оператор ?</a></li>
+<li><a href="errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="generics/index.html">Обзор главы</a></li>
+<li><a href="generics/generics.html">Обобщения</a></li>
+<li><a href="generics/traits.html">Трейты</a></li>
+<li><a href="generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="functional/index.html">Обзор главы</a></li>
+<li><a href="functional/closures.html">Замыкания</a></li>
+<li><a href="functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="collections/index.html">Обзор главы</a></li>
+<li><a href="collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="modules/index.html">Обзор главы</a></li>
+<li><a href="modules/modules.html">Модули и видимость</a></li>
+<li><a href="modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="memory/index.html">Обзор главы</a></li>
+<li><a href="memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="concurrency/index.html">Обзор главы</a></li>
+<li><a href="concurrency/threads.html">Потоки</a></li>
+<li><a href="concurrency/channels.html">Каналы</a></li>
+<li><a href="concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="embedded/index.html">Обзор главы</a></li>
+<li><a href="embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="library/index.html">Обзор главы</a></li>
+<li><a href="library/fmt.html">Форматированный вывод</a></li>
+<li><a href="library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="examples/index.html">Примеры программ</a>
+<a href="faq.html" aria-current="page">FAQ и глоссарий</a>
+<a href="about/index.html">О сайте</a>
+<a href="blog/index.html">Блог</a>
+<a href="changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="index.html">Главная</a><span>/</span>FAQ и глоссарий</nav>
+<h1>FAQ и глоссарий</h1>
+<p class="lead">Вопросы, которые чаще всего возникают у тех, кто приходит в Rust из C, C++ или Python. Нажмите на вопрос, чтобы раскрыть ответ.</p>
+<h2 id="obschie-voprosy">Общие вопросы<a class="anchor" href="#obschie-voprosy" aria-label="Ссылка на раздел">#</a></h2>
+<details class="faq"><summary>Чем Rust принципиально отличается от C и C++?</summary><p>Rust даёт тот же контроль над памятью и ту же скорость, но <strong>проверяет безопасность на этапе компиляции</strong>: у каждого значения один владелец, ссылки живут не дольше данных, а гонки данных невозможны. Результат — нет висячих указателей, двойного освобождения и выхода за границы массива без <code>unsafe</code>. Платой служит более строгий компилятор. Подробнее: <a href="ownership/ownership.html">владение</a>.</p></details>
+<details class="faq"><summary>Rust медленнее C?</summary><p>Обычно нет: оба языка компилируются в машинный код (Rust — через LLVM, как и Clang) и не используют сборщик мусора. Проверки границ индексов стоят дёшево, и их часто убирают оптимизации; итераторы и дженерики разворачиваются без накладных расходов (zero-cost abstractions). Где скорость критична, помогает <code>get_unchecked</code> в <code>unsafe</code>, но к нему обращаются редко.</p></details>
+<details class="faq"><summary>Есть ли в Rust сборщик мусора?</summary><p>Нет. Память освобождается детерминированно в момент выхода владельца из области видимости (трейт <code>Drop</code>, принцип RAII). Если нужно разделяемое владение, используют <code>Rc</code> или <code>Arc</code> (счётчик ссылок). См. <a href="memory/index.html">умные указатели</a>.</p></details>
+<details class="faq"><summary>Что такое «редакция» (edition) — 2018, 2021, 2024?</summary><p>Это набор несовместимых по синтаксису изменений, которые включаются <strong>отдельно для каждого крейта</strong> в поле <code>edition</code> файла <code>Cargo.toml</code>. Крейты разных редакций свободно работают вместе, потому что редакции меняют только фронтенд языка. Новые проекты стоит создавать в самой свежей редакции (<code>cargo new</code> подставит её сам). Примеры на этом сайте проверены в двух: 2021 и 2024.</p></details>
+<h2 id="instrumenty">Инструменты<a class="anchor" href="#instrumenty" aria-label="Ссылка на раздел">#</a></h2>
+<details class="faq"><summary>В чём разница между rustc, cargo и rustup?</summary><p><code>rustup</code> — установщик и менеджер версий (toolchain, target, компоненты). <code>rustc</code> — сам компилятор. <code>cargo</code> — менеджер проектов и зависимостей: вызывает <code>rustc</code>, скачивает крейты с crates.io, запускает тесты. Руками <code>rustc</code> вызывают только для одного файла, а в проектах всегда <code>cargo</code>. См. <a href="getting-started/install.html">установка</a> и <a href="getting-started/hello-cargo.html">Cargo</a>.</p></details>
+<details class="faq"><summary>В Windows ошибка: linker <code>link.exe</code> not found</summary><p>Для целевой платформы <code>x86_64-pc-windows-msvc</code> нужен компоновщик Microsoft. Установите <strong>Visual Studio Build Tools</strong> с компонентом «Разработка классических приложений на C++» (MSVC и Windows SDK) и перезапустите терминал. Альтернатива — GNU-toolchain (<code>rustup default stable-x86_64-pc-windows-gnu</code>), но MSVC считается основным.</p></details>
+<details class="faq"><summary>Какие инструменты ставить сразу?</summary><p><code>rustfmt</code> (форматирование: <code>cargo fmt</code>), <code>clippy</code> (подсказки: <code>cargo clippy</code>) идут вместе со стандартной установкой через <code>rustup</code>. Для редактора поставьте <code>rust-analyzer</code>: подсказки типов, переход к определению, запуск тестов из VS Code.</p></details>
+<details class="faq"><summary>Как запустить примеры с этого сайта?</summary><p>Скачайте файл со страницы <a href="examples/index.html">примеров</a> и выполните <code>rustc имя.rs &amp;&amp; ./имя</code>. Фрагменты из глав можно вставить в <code>src/main.rs</code> проекта <code>cargo new demo</code> и запустить <code>cargo run</code>. Бейдж <strong>✓ собирается</strong> означает, что именно этот код компилировался; <strong>«фрагмент»</strong> — это кусок без <code>main</code>, показанный для иллюстрации.</p></details>
+<h2 id="yazyk">Язык<a class="anchor" href="#yazyk" aria-label="Ссылка на раздел">#</a></h2>
+<details class="faq"><summary>Почему компилятор «не даёт» использовать переменную после передачи?</summary><p>Значение перемещено (move): владение перешло к другой переменной или функции. Это защищает от двойного освобождения. Исправления: передать ссылку <code>&amp;x</code>, клонировать <code>x.clone()</code> (если копия действительно нужна) или вернуть значение обратно. Разбор с примерами: <a href="ownership/borrowing.html">борроу-чекер</a>.</p></details>
+<details class="faq"><summary>Когда можно использовать unwrap()?</summary><p>В примерах, тестах и прототипах, а также когда <strong>инвариант гарантирует</strong> успех (тогда лучше <code>expect("почему тут всегда Some")</code>). В остальном используйте <code>?</code>, <code>match</code>, <code>unwrap_or</code>, <code>ok_or</code>. Паника на <code>unwrap</code> — не «ошибка обработки», а аварийное завершение. См. <a href="errors/option.html">Option</a> и <a href="errors/result.html">Result</a>.</p></details>
+<details class="faq"><summary>Почему есть и String, и &amp;str?</summary><p><code>String</code> владеет буфером в куче и может расти. <code>&amp;str</code> — «окно» в чужие UTF-8 данные (литерал, часть <code>String</code>). В параметрах функций принимайте <code>&amp;str</code>: туда подходят оба. Индексировать строку по номеру символа нельзя, потому что UTF-8 имеет переменную длину, и байтовый индекс может попасть в середину символа. Подробнее: <a href="collections/strings.html">строки</a>.</p></details>
+<details class="faq"><summary>Что значит &#x27;a в сигнатуре функции?</summary><p>Это <strong>параметр времени жизни</strong>: способ сказать компилятору, как связаны сроки жизни ссылок на входе и на выходе. Он ничего не меняет в выполнении программы, а только описывает связь, которую проверяет компилятор. В простых случаях метки можно опустить благодаря правилам elision. См. <a href="ownership/lifetimes.html">времена жизни</a>.</p></details>
+<details class="faq"><summary>Чем отличаются Box, Rc, Arc, RefCell и Mutex?</summary><p><code>Box&lt;T&gt;</code> — единственный владелец в куче. <code>Rc&lt;T&gt;</code> — несколько владельцев в одном потоке. <code>Arc&lt;T&gt;</code> — то же между потоками. <code>RefCell&lt;T&gt;</code> — изменяемость при общей ссылке с проверкой во время выполнения (один поток). <code>Mutex&lt;T&gt;</code> — то же между потоками с блокировкой. Типичные сочетания: <code>Rc&lt;RefCell&lt;T&gt;&gt;</code> и <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>.</p></details>
+<details class="faq"><summary>Можно ли из Rust вызывать C и наоборот?</summary><p>Да, через FFI: <code>extern "C"</code>, типы из <code>core::ffi</code>/<code>libc</code>, атрибут <code>#[no_mangle]</code> (в редакции 2024 — <code>#[unsafe(no_mangle)]</code>). Вызов внешней C-функции — это <code>unsafe</code>: компилятор не может проверить чужой код. Для автоматической генерации привязок используют <code>bindgen</code> и <code>cbindgen</code>. Пример: <a href="memory/unsafe.html">unsafe и FFI</a>.</p></details>
+<h2 id="rust-i-mikrokontrollery">Rust и микроконтроллеры<a class="anchor" href="#rust-i-mikrokontrollery" aria-label="Ссылка на раздел">#</a></h2>
+<details class="faq"><summary>Можно ли писать на Rust для STM32, ESP32, RP2040?</summary><p>Да. Для Cortex-M (STM32, nRF, RP2040) поддержка зрелая: компилятор, <code>cortex-m-rt</code>, HAL-крейты и инструменты <code>probe-rs</code>. ESP32 поддерживается набором крейтов Espressif (<code>esp-hal</code> 1.x): чипы на RISC-V (ESP32-C3, C6) собираются обычным компилятором, а для Xtensa (ESP32, S3) нужна сборка Rust от Espressif, которую ставит <code>espup</code>. С чего начать: <a href="embedded/no-std.html">no_std</a>, затем <a href="embedded/embedded-hal.html">embedded-hal</a> и <a href="embedded/tooling.html">инструменты</a>.</p></details>
+<details class="faq"><summary>Нужна ли в прошивке куча и аллокатор?</summary><p>Не обязательно. Обычно работают с <code>core</code> и структурами фиксированной ёмкости (<code>heapless</code>). Куча подключается по желанию через <code>alloc</code> и <code>#[global_allocator]</code>.</p></details>
+<details class="faq"><summary>Что лучше — Embassy или RTIC?</summary><p>Это разные подходы к конкурентности. <strong>RTIC</strong> строится вокруг аппаратных приоритетов прерываний и даёт статически проверенные ресурсы без блокировок. <strong>Embassy</strong> использует <code>async</code>/<code>await</code>: задачи кооперативно уступают управление, и есть готовые драйверы и HAL для многих чипов. Для первого проекта подойдёт любой; выбирайте по тому, какой стиль вам ближе.</p></details>
+<h2 id="pro-etot-sayt">Про этот сайт<a class="anchor" href="#pro-etot-sayt" aria-label="Ссылка на раздел">#</a></h2>
+<details class="faq"><summary>Как сайт связан с лабораторной по CDN?</summary><p>Сайт статический и служит Origin-сервером на GitHub Pages: за ним настраивают DNS и проксирование (Cloudflare), проверяют кеширование (<code>CF-Cache-Status</code>, <code>Age</code>, <code>Cache-Control</code>), сброс кеша и правила безопасности. Какие именно файлы подходят для каких экспериментов, описано на странице <a href="about/index.html">«О сайте»</a>.</p></details>
+<details class="faq"><summary>Откуда берутся выводы программ и сообщения об ошибках?</summary><p>Сайт собирается скриптом на Python, который при каждой сборке компилирует <strong>каждый</strong> пример (<code>rustc</code>, редакции 2021 и 2024) и подставляет настоящий вывод. Если пример не собирается — сборка падает, и неработающий код на сайт не попадёт.</p></details>
+<h2 id="glossariy">Глоссарий<a class="anchor" href="#glossariy" aria-label="Ссылка на раздел">#</a></h2>
+<dl class="glossary">
+<dt>Borrow checker</dt>
+<dd>Часть компилятора, проверяющая правила владения и заимствования: одно изменяемое <strong>или</strong> несколько неизменяемых заимствований одновременно.</dd>
+<dt>Cargo</dt>
+<dd>Менеджер пакетов и система сборки Rust.</dd>
+<dt>Crate (крейт)</dt>
+<dd>Единица компиляции и распространения: бинарная программа или библиотека. Публикуются на crates.io.</dd>
+<dt>Drop</dt>
+<dd>Трейт с методом <code>drop</code>, вызываемым автоматически при уничтожении значения (аналог деструктора).</dd>
+<dt>Edition</dt>
+<dd>Редакция языка (2015, 2018, 2021, 2024), включаемая в <code>Cargo.toml</code> для каждого крейта отдельно.</dd>
+<dt>FFI</dt>
+<dd>Foreign Function Interface: вызов функций на другом языке, обычно C.</dd>
+<dt>HAL</dt>
+<dd>Hardware Abstraction Layer: крейт с удобным API периферии конкретного МК, реализующий трейты <code>embedded-hal</code>.</dd>
+<dt>Lifetime (время жизни)</dt>
+<dd>Область программы, в которой ссылка допустима. Обозначается <code>'a</code>.</dd>
+<dt>Move (перемещение)</dt>
+<dd>Передача владения значением. После перемещения прежнюю переменную использовать нельзя.</dd>
+<dt>no_std</dt>
+<dd>Режим без стандартной библиотеки: доступен только <code>core</code> (и по желанию <code>alloc</code>).</dd>
+<dt>Option</dt>
+<dd>Перечисление <code>Some(T)</code> или <code>None</code>: значение, которого может не быть.</dd>
+<dt>Ownership (владение)</dt>
+<dd>Правило: у каждого значения ровно один владелец, при его выходе из области значение освобождается.</dd>
+<dt>PAC</dt>
+<dd>Peripheral Access Crate: автоматически сгенерированный доступ к регистрам МК по SVD-описанию.</dd>
+<dt>Result</dt>
+<dd>Перечисление <code>Ok(T)</code> или <code>Err(E)</code> для операций, которые могут завершиться ошибкой.</dd>
+<dt>rustup</dt>
+<dd>Установщик и менеджер версий компилятора Rust.</dd>
+<dt>Send</dt>
+<dd>Трейт-маркер: значение можно безопасно передать в другой поток.</dd>
+<dt>Sync</dt>
+<dd>Трейт-маркер: на значение можно безопасно ссылаться из нескольких потоков.</dd>
+<dt>Trait (трейт)</dt>
+<dd>Набор методов, которые тип обязуется реализовать. Похож на интерфейс; основа полиморфизма и обобщённого кода.</dd>
+<dt>Type-state</dt>
+<dd>Приём проектирования: состояние объекта кодируется в его типе, и недопустимые переходы не компилируются.</dd>
+<dt>Unsafe</dt>
+<dd>Блок или функция, где программист берёт на себя проверки, которые не может сделать компилятор.</dd>
+<dt>Zero-cost abstraction</dt>
+<dd>Абстракция, не добавляющая накладных расходов по сравнению с написанным вручную низкоуровневым кодом.</dd>
+</dl>
+</article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#obschie-voprosy">Общие вопросы</a></li><li><a href="#instrumenty">Инструменты</a></li><li><a href="#yazyk">Язык</a></li><li><a href="#rust-i-mikrokontrollery">Rust и микроконтроллеры</a></li><li><a href="#pro-etot-sayt">Про этот сайт</a></li><li><a href="#glossariy">Глоссарий</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="about/index.html">О сайте</a> · <a href="faq.html">FAQ</a> · <a href="changelog.html">История изменений</a> · <a href="archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

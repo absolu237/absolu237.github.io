@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Result и оператор ? — Справочник по языку Rust</title>
+<meta name="description" content="Тип Result&lt;T, E&gt;, обработка ошибок через match и ?, методы map_err и unwrap_or_else, main с Result, паника и когда её применять.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html" aria-current="page">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../errors/index.html">Обработка ошибок</a><span>/</span>Result и оператор ?</nav>
+<h1>Result и оператор ?</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead">Операции, которые могут завершиться ошибкой, возвращают <code>Result&lt;T, E&gt;</code>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge frag">фрагмент</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">enum Result&lt;T, E&gt; {
+    Ok(T),
+    Err(E),
+}</code></pre></figure>
+<p>Компилятор помечает <code>Result</code> атрибутом <code>#[must_use]</code>: проигнорированный результат вызывает предупреждение. Ошибка не «потеряется» молча, как непроверенный код возврата в C.</p>
+<h2 id="obrabotka">Обработка<a class="anchor" href="#obrabotka" aria-label="Ссылка на раздел">#</a></h2>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::num::ParseIntError;
+
+fn parse_sum(a: &amp;str, b: &amp;str) -&gt; Result&lt;i32, ParseIntError&gt; {
+    let x: i32 = a.trim().parse()?;
+    let y: i32 = b.trim().parse()?;
+    Ok(x + y)
+}
+
+fn main() {
+    println!(&quot;{:?}&quot;, parse_sum(&quot;2&quot;, &quot; 40 &quot;));
+
+    match parse_sum(&quot;2&quot;, &quot;abc&quot;) {
+        Ok(v) =&gt; println!(&quot;сумма {v}&quot;),
+        Err(e) =&gt; println!(&quot;ошибка: {e}&quot;),
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Ok(42)
+ошибка: invalid digit found in string</code></pre></figure>
+<p><strong>Оператор <code>?</code></strong> после выражения-<code>Result</code>: при <code>Ok(v)</code> даёт <code>v</code>, при <code>Err(e)</code> <strong>возвращает</strong> <code>Err(e)</code> из текущей функции (с преобразованием типа ошибки через трейт <code>From</code>, если нужно). Это замена цепочкам <code>if (rc != 0) return rc;</code>.</p>
+<p><code>?</code> работает только в функции, возвращающей <code>Result</code>, <code>Option</code> или другой тип, поддерживающий <code>?</code> (например, <code>ControlFlow</code>):</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let n: i32 = &quot;5&quot;.parse()?;
+    println!(&quot;{n}&quot;);
+}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+ --&gt; src/main.rs:2:29
+  |
+1 | fn main() {
+  | --------- this function should return `Result` or `Option` to accept `?`
+2 |     let n: i32 = &quot;5&quot;.parse()?;
+  |                             ^ cannot use the `?` operator in a function that returns `()`
+  |
+help: consider adding return type
+  |
+1 ~ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+2 |     let n: i32 = &quot;5&quot;.parse()?;
+3 |     println!(&quot;{n}&quot;);
+4 +     Ok(())
+  |
+
+For more information about this error, try `rustc --explain E0277`.</code></pre></figure>
+<p>Чтобы <code>main</code> могла использовать <code>?</code>, пусть она возвращает <code>Result</code>:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::error::Error;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+    let n: i32 = &quot;123&quot;.parse()?;
+    println!(&quot;{}&quot;, n + 1);
+    Ok(())
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">124</code></pre></figure>
+<p>Если <code>main</code> вернёт <code>Err</code>, программа напечатает <code>Error: …</code> (через <code>Debug</code>) в stderr и завершится с кодом 1.</p>
+<h2 id="metody-result">Методы Result<a class="anchor" href="#metody-result" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_ok()</code>, <code>is_err()</code></td>
+<td>проверка варианта</td>
+</tr>
+<tr>
+<td><code>unwrap()</code>, <code>expect(msg)</code></td>
+<td>достать <code>Ok</code> или паниковать</td>
+</tr>
+<tr>
+<td><code>unwrap_or(x)</code>, <code>unwrap_or_else(f)</code></td>
+<td>значение по умолчанию при ошибке</td>
+</tr>
+<tr>
+<td><code>map(f)</code></td>
+<td>преобразовать <code>Ok</code>-значение</td>
+</tr>
+<tr>
+<td><code>map_err(f)</code></td>
+<td>преобразовать ошибку</td>
+</tr>
+<tr>
+<td><code>and_then(f)</code></td>
+<td>цепочка операций, каждая из которых может упасть</td>
+</tr>
+<tr>
+<td><code>ok()</code></td>
+<td>отбросить ошибку: <code>Result&lt;T, E&gt;</code> → <code>Option&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td><code>ok_or(e)</code> (у <code>Option</code>)</td>
+<td>превратить <code>None</code> в ошибку</td>
+</tr>
+</tbody>
+</table>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let good: Result&lt;i32, String&gt; = Ok(3);
+    let bad: Result&lt;i32, String&gt; = Err(&quot;боль&quot;.to_string());
+
+    println!(&quot;{}&quot;, good.clone().map(|v| v * 2).unwrap_or(0));
+    println!(&quot;{}&quot;, bad.clone().unwrap_or_else(|e| e.len() as i32));
+    println!(&quot;{:?}&quot;, bad.clone().map_err(|e| e.to_uppercase()));
+    println!(&quot;{:?}&quot;, good.ok());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">6
+8
+Err(&quot;БОЛЬ&quot;)
+Some(3)</code></pre></figure>
+<h2 id="panic-kogda-oshibka-nepopravima">panic!: когда ошибка непоправима<a class="anchor" href="#panic-kogda-oshibka-nepopravima" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>panic!</code> останавливает текущий поток: по умолчанию с раскруткой стека и вызовом <code>Drop</code>; в профиле можно выбрать <code>panic = "abort"</code>. Паника подходит для <strong>нарушенных инвариантов и багов</strong> (индекс за границами, <code>expect</code> на «невозможном»), но не для ожидаемых сбоев вроде отсутствия файла или неверного ввода пользователя — для них <code>Result</code>.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">fn main() {
+    let r: Result&lt;i32, String&gt; = Err(&quot;файл не найден&quot;.into());
+    r.expect(&quot;не удалось прочитать конфигурацию&quot;);
+}</code></pre></figure><figure class="code out err"><figcaption><span class="file">Паника (stderr)</span></figcaption><pre><code class="language-none">thread &#x27;main&#x27; (…) panicked at src/main.rs:3:7:
+не удалось прочитать конфигурацию: &quot;файл не найден&quot;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</code></pre></figure>
+<aside class="callout embedded"><p class="callout-title">Паника на микроконтроллере</p><p>В <code>no_std</code>-прошивке нет стандартного обработчика паники: вы подключаете крейт (<code>panic-halt</code>, <code>panic-probe</code>, <code>panic-semihosting</code>) или пишете свой <code>#[panic_handler]</code>: мигнуть светодиодом, записать причину в лог и перезагрузиться. Подробнее — в разделе <a href="../embedded/no-std.html">no_std</a>.</p></aside>
+<aside class="callout c-compare"><p class="callout-title">Из C</p><p>Вместо кодов возврата, <code>errno</code> и <code>goto cleanup</code> — тип <code>Result</code>, <code>?</code> и автоматическое освобождение ресурсов через <code>Drop</code>. Ошибку невозможно «случайно проигнорировать»: компилятор предупредит.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../errors/option.html"><small>← Назад</small>Option — значения, которых может не быть</a><a class="next" href="../errors/custom-errors.html"><small>Дальше →</small>Собственные типы ошибок</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#obrabotka">Обработка</a></li><li><a href="#metody-result">Методы Result</a></li><li><a href="#panic-kogda-oshibka-nepopravima">panic!: когда ошибка непоправима</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

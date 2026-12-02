@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>no_std и прошивка без ОС — Справочник по языку Rust</title>
+<meta name="description" content="Что такое #![no_std] и #![no_main], чем отличаются core, alloc и std, обработчик паники, cortex-m-rt и кольцевой буфер без кучи.">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html" aria-current="page">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../embedded/index.html">Rust для embedded</a><span>/</span>no_std и прошивка без ОС</nav>
+<h1>no_std и прошивка без ОС</h1>
+<p class="post-meta">≈ 5 мин чтения</p><p class="lead">На микроконтроллере нет операционной системы: нет файлов, потоков, сокетов и, как правило, кучи. Поэтому программа для МК компилируется в режиме <strong><code>#![no_std]</code></strong>: компилятор не подключает стандартную библиотеку целиком, а только её нижний слой.</p>
+<h2 id="tri-sloya-standartnoy-biblioteki">Три слоя стандартной библиотеки<a class="anchor" href="#tri-sloya-standartnoy-biblioteki" aria-label="Ссылка на раздел">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Что даёт</th>
+<th>Нужно от платформы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>core</code></strong></td>
+<td><code>Option</code>, <code>Result</code>, итераторы, срезы и <code>str</code>, <code>fmt</code>, <code>mem</code>, <code>ptr</code>, <code>Cell</code>, атомики, <code>Duration</code></td>
+<td>ничего</td>
+</tr>
+<tr>
+<td><strong><code>alloc</code></strong></td>
+<td><code>Box</code>, <code>Vec</code>, <code>String</code>, <code>Rc</code>, <code>Arc</code>, <code>BTreeMap</code>, <code>format!</code></td>
+<td>глобальный аллокатор (<code>#[global_allocator]</code>)</td>
+</tr>
+<tr>
+<td><strong><code>std</code></strong></td>
+<td>потоки, файлы, сеть, <code>HashMap</code>, <code>env</code>, <code>process</code>, <code>SystemTime</code></td>
+<td>операционная система</td>
+</tr>
+</tbody>
+</table>
+<p><code>std</code> — это надстройка над <code>alloc</code>, а <code>alloc</code> — над <code>core</code>. Всё, что вы изучили в главах про <code>Option</code>, <code>match</code>, трейты, дженерики и итераторы, <strong>работает на МК без изменений</strong>: это <code>core</code>.</p>
+<h2 id="chem-no-std-programma-otlichaetsya">Чем no_std-программа отличается<a class="anchor" href="#chem-no-std-programma-otlichaetsya" aria-label="Ссылка на раздел">#</a></h2>
+<ol>
+<li><code>#![no_std]</code> — подключается только <code>core</code>.</li>
+<li><code>#![no_main]</code> — обычной <code>main</code> с аргументами нет: точку входа задаёт рантайм (<code>cortex-m-rt</code>, атрибут <code>#[entry]</code>).</li>
+<li>Нужен <strong><code>#[panic_handler]</code></strong> — функция, которая вызывается при панике. Обычно подключают готовый крейт: <code>panic-halt</code> (зациклиться), <code>panic-probe</code> (отправить сообщение отладчику), <code>panic-semihosting</code>.</li>
+<li>Нужен <strong>скрипт компоновщика</strong> <code>memory.x</code> с картой памяти Flash и RAM.</li>
+<li>Раскрутки стека (unwinding) нет: паника всегда означает аварийное завершение (<code>panic = "abort"</code>).</li>
+</ol>
+<p>Минимальный скелет прошивки для Cortex-M (фрагмент: собирается под целевую платформу, а не на ПК):</p>
+<figure class="code"><figcaption><span class="file">src/main.rs</span><span class="badge frag">фрагмент</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">#![no_std]
+#![no_main]
+
+use cortex_m_rt::entry;
+use panic_halt as _;        // подключает #[panic_handler]
+
+#[entry]
+fn main() -&gt; ! {
+    // здесь: инициализация тактирования и периферии
+    loop {
+        cortex_m::asm::wfi(); // спать до прерывания
+    }
+}</code></pre></figure>
+<p>Обратите внимание на тип возврата <code>!</code> («никогда»): прошивка не имеет права завершаться, ведь вернуться некуда.</p>
+<p>Карта памяти — файл <code>memory.x</code> в корне проекта (пример; значения зависят от чипа):</p>
+<figure class="code"><figcaption><span class="file">memory.x</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-none">MEMORY
+{
+  FLASH : ORIGIN = 0x08000000, LENGTH = 512K
+  RAM   : ORIGIN = 0x20000000, LENGTH = 128K
+}</code></pre></figure>
+<aside class="callout c-compare"><p class="callout-title">Сравнение с C</p><p>Роль <code>Reset_Handler</code>, таблицы векторов и <code>startup.s</code> берёт на себя <code>cortex-m-rt</code>: он инициализирует <code>.data</code> и <code>.bss</code> и вызывает вашу функцию с <code>#[entry]</code>. Файл <code>memory.x</code> — аналог секции <code>MEMORY</code> в вашем линкер-скрипте <code>.ld</code>.</p></aside>
+<h2 id="bibliotechnyy-kod-proveryaem-na-pk">Библиотечный код: проверяем на ПК<a class="anchor" href="#bibliotechnyy-kod-proveryaem-na-pk" aria-label="Ссылка на раздел">#</a></h2>
+<p>Хорошая практика — писать логику (протоколы, фильтры, контрольные суммы, буферы) в виде <code>no_std</code>-кода, который <strong>не зависит от железа</strong>, и тестировать его обычным <code>cargo test</code> на компьютере. Приём: <code>#![cfg_attr(not(test), no_std)]</code> — под тестами подключается <code>std</code>, в прошивке нет.</p>
+<p>Ниже кольцевой буфер фиксированной ёмкости без кучи (ёмкость — параметр типа <code>N</code>) и CRC-8 (полином <code>0x07</code>):</p>
+<figure class="code"><figcaption><span class="file">src/lib.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">#![cfg_attr(not(test), no_std)]
+
+/// Кольцевой буфер на N байт; память под него резервируется статически.
+pub struct Ring&lt;const N: usize&gt; {
+    buf: [u8; N],
+    head: usize,
+    len: usize,
+}
+
+impl&lt;const N: usize&gt; Ring&lt;N&gt; {
+    pub const fn new() -&gt; Self {
+        Ring { buf: [0; N], head: 0, len: 0 }
+    }
+
+    /// Кладёт байт; если места нет, возвращает его обратно.
+    pub fn push(&amp;mut self, b: u8) -&gt; Result&lt;(), u8&gt; {
+        if self.len == N {
+            return Err(b);
+        }
+        let tail = (self.head + self.len) % N;
+        self.buf[tail] = b;
+        self.len += 1;
+        Ok(())
+    }
+
+    pub fn pop(&amp;mut self) -&gt; Option&lt;u8&gt; {
+        if self.len == 0 {
+            return None;
+        }
+        let b = self.buf[self.head];
+        self.head = (self.head + 1) % N;
+        self.len -= 1;
+        Some(b)
+    }
+
+    pub fn len(&amp;self) -&gt; usize {
+        self.len
+    }
+
+    pub fn is_empty(&amp;self) -&gt; bool {
+        self.len == 0
+    }
+}
+
+impl&lt;const N: usize&gt; Default for Ring&lt;N&gt; {
+    fn default() -&gt; Self {
+        Self::new()
+    }
+}
+
+/// CRC-8, полином x^8 + x^2 + x + 1 (0x07), начальное значение 0.
+pub fn crc8(data: &amp;[u8]) -&gt; u8 {
+    let mut crc = 0u8;
+    for &amp;b in data {
+        crc ^= b;
+        for _ in 0..8 {
+            crc = if crc &amp; 0x80 != 0 { (crc &lt;&lt; 1) ^ 0x07 } else { crc &lt;&lt; 1 };
+        }
+    }
+    crc
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn crc8_check_value() {
+        // контрольное значение для CRC-8 (poly 0x07) и строки &quot;123456789&quot;
+        assert_eq!(crc8(b&quot;123456789&quot;), 0xF4);
+    }
+
+    #[test]
+    fn ring_is_fifo_and_wraps() {
+        let mut r: Ring&lt;3&gt; = Ring::new();
+        assert!(r.is_empty());
+        for b in [1, 2, 3] {
+            r.push(b).unwrap();
+        }
+        assert_eq!(r.push(4), Err(4)); // переполнение не теряет значение
+        assert_eq!(r.pop(), Some(1));
+        r.push(4).unwrap();            // индекс «заворачивается»
+        assert_eq!(r.len(), 3);
+        let all: Vec&lt;u8&gt; = std::iter::from_fn(|| r.pop()).collect();
+        assert_eq!(all, [2, 3, 4]);
+    }
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод тестов</span></figcaption><pre><code class="language-none">running 2 tests
+test tests::crc8_check_value ... ok
+test tests::ring_is_fifo_and_wraps ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</code></pre></figure>
+<p>Параметр <code>const N: usize</code> — <strong>константный дженерик</strong>: размер массива известен на этапе компиляции, поэтому буфер можно разместить в <code>static</code> или на стеке без аллокатора. В настоящем драйвере <code>Ring</code> обычно заменяют готовым <code>heapless::spsc::Queue</code> (без блокировок, для обмена между прерыванием и <code>main</code>).</p>
+<h2 id="kogda-vse-zhe-nuzhna-kucha">Когда всё же нужна куча<a class="anchor" href="#kogda-vse-zhe-nuzhna-kucha" aria-label="Ссылка на раздел">#</a></h2>
+<p>Крейт <code>alloc</code> на МК тоже доступен. Нужно объявить аллокатор, например из крейта <code>embedded-alloc</code>, и отдать ему область RAM. Но в большинстве прошивок обходятся без кучи: массивы фиксированной ёмкости из <code>heapless</code> (<code>Vec&lt;T, N&gt;</code>, <code>String&lt;N&gt;</code>) детерминированы по времени и памяти, а исчерпание ёмкости — это возвращаемая ошибка, а не сбой аллокации в произвольном месте.</p>
+<aside class="callout warn"><p class="callout-title">Что нельзя в no_std</p><p><code>println!</code>, <code>std::thread</code>, <code>HashMap</code>, <code>std::fs</code>, <code>std::time::Instant</code> недоступны. Для отладочного вывода используют <code>defmt</code> (компактное логирование через отладчик) или <code>core::fmt::Write</code> в UART.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../embedded/index.html"><small>← Назад</small>Глава 12. Rust для embedded</a><a class="next" href="../embedded/embedded-hal.html"><small>Дальше →</small>embedded-hal и драйверы</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#tri-sloya-standartnoy-biblioteki">Три слоя стандартной библиотеки</a></li><li><a href="#chem-no-std-programma-otlichaetsya">Чем no_std-программа отличается</a></li><li><a href="#bibliotechnyy-kod-proveryaem-na-pk">Библиотечный код: проверяем на ПК</a></li><li><a href="#kogda-vse-zhe-nuzhna-kucha">Когда всё же нужна куча</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131211">
+<title>Box, Deref и Drop — Справочник по языку Rust</title>
+<meta name="description" content="Box&lt;T&gt; для данных в куче и рекурсивных типов, трейты Deref и Drop, приведение при разыменовании (deref coercion).">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/prism.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="" data-root="../">
+<a class="skip" href="#content">К содержимому</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-label="Открыть оглавление" aria-expanded="false" aria-controls="sidebar">☰</button>
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30"><span>Справочник по языку Rust</span></a>
+<nav class="topnav" aria-label="Основное меню"><a href="../getting-started/index.html">Начало</a><a href="../ownership/index.html">Владение</a><a href="../embedded/index.html">Embedded</a><a href="../examples/index.html">Примеры</a><a href="../faq.html">FAQ</a></nav>
+<form class="search" role="search" action="#"><input id="q" type="search" placeholder="Поиск  ( / )" aria-label="Поиск по сайту" autocomplete="off"><div class="results" id="results" hidden></div></form>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Оглавление">
+<a class="home-link" href="../index.html">⌂ Главная</a>
+<details class="chapter"><summary><span class="n">01</span>Начало</summary><ul>
+<li><a href="../getting-started/index.html">Обзор главы</a></li>
+<li><a href="../getting-started/what-is-rust.html">Что такое Rust</a></li>
+<li><a href="../getting-started/install.html">Установка через rustup</a></li>
+<li><a href="../getting-started/hello-cargo.html">Первый проект и cargo</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">02</span>Основы языка</summary><ul>
+<li><a href="../basics/index.html">Обзор главы</a></li>
+<li><a href="../basics/variables.html">Переменные и неизменяемость</a></li>
+<li><a href="../basics/types.html">Типы данных</a></li>
+<li><a href="../basics/functions.html">Функции и выражения</a></li>
+<li><a href="../basics/control-flow.html">Управление потоком</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">03</span>Владение и заимствование</summary><ul>
+<li><a href="../ownership/index.html">Обзор главы</a></li>
+<li><a href="../ownership/ownership.html">Владение</a></li>
+<li><a href="../ownership/borrowing.html">Ссылки и заимствование</a></li>
+<li><a href="../ownership/slices.html">Срезы</a></li>
+<li><a href="../ownership/lifetimes.html">Времена жизни</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">04</span>Структуры и перечисления</summary><ul>
+<li><a href="../data/index.html">Обзор главы</a></li>
+<li><a href="../data/structs.html">Структуры</a></li>
+<li><a href="../data/enums.html">Перечисления</a></li>
+<li><a href="../data/match.html">match и сопоставление с образцом</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">05</span>Обработка ошибок</summary><ul>
+<li><a href="../errors/index.html">Обзор главы</a></li>
+<li><a href="../errors/option.html">Option — значения, которых может не быть</a></li>
+<li><a href="../errors/result.html">Result и оператор ?</a></li>
+<li><a href="../errors/custom-errors.html">Собственные типы ошибок</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">06</span>Обобщения и трейты</summary><ul>
+<li><a href="../generics/index.html">Обзор главы</a></li>
+<li><a href="../generics/generics.html">Обобщения</a></li>
+<li><a href="../generics/traits.html">Трейты</a></li>
+<li><a href="../generics/trait-objects.html">Трейт-объекты (dyn Trait)</a></li>
+<li><a href="../generics/std-traits.html">Стандартные трейты</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">07</span>Замыкания и итераторы</summary><ul>
+<li><a href="../functional/index.html">Обзор главы</a></li>
+<li><a href="../functional/closures.html">Замыкания</a></li>
+<li><a href="../functional/iterators.html">Итераторы</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">08</span>Коллекции и строки</summary><ul>
+<li><a href="../collections/index.html">Обзор главы</a></li>
+<li><a href="../collections/vec.html">Vec — динамический массив</a></li>
+<li><a href="../collections/strings.html">Строки: String и &amp;str</a></li>
+<li><a href="../collections/hashmap.html">HashMap и другие коллекции</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">09</span>Модули, крейты и тесты</summary><ul>
+<li><a href="../modules/index.html">Обзор главы</a></li>
+<li><a href="../modules/modules.html">Модули и видимость</a></li>
+<li><a href="../modules/crates.html">Крейты и Cargo.toml</a></li>
+<li><a href="../modules/testing.html">Тесты, clippy и rustfmt</a></li>
+</ul></details>
+<details class="chapter" open><summary><span class="n">10</span>Умные указатели и unsafe</summary><ul>
+<li><a href="../memory/index.html">Обзор главы</a></li>
+<li><a href="../memory/box.html" aria-current="page">Box, Deref и Drop</a></li>
+<li><a href="../memory/rc-refcell.html">Rc, Weak и RefCell</a></li>
+<li><a href="../memory/unsafe.html">unsafe и сырые указатели</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">11</span>Многопоточность</summary><ul>
+<li><a href="../concurrency/index.html">Обзор главы</a></li>
+<li><a href="../concurrency/threads.html">Потоки</a></li>
+<li><a href="../concurrency/channels.html">Каналы</a></li>
+<li><a href="../concurrency/mutex-arc.html">Mutex, Arc, Send и Sync</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">12</span>Rust для embedded</summary><ul>
+<li><a href="../embedded/index.html">Обзор главы</a></li>
+<li><a href="../embedded/no-std.html">no_std и прошивка без ОС</a></li>
+<li><a href="../embedded/embedded-hal.html">embedded-hal и драйверы</a></li>
+<li><a href="../embedded/tooling.html">Инструменты: прошивка и отладка</a></li>
+</ul></details>
+<details class="chapter"><summary><span class="n">13</span>Стандартная библиотека</summary><ul>
+<li><a href="../library/index.html">Обзор главы</a></li>
+<li><a href="../library/fmt.html">Форматированный вывод</a></li>
+<li><a href="../library/io-fs.html">Ввод-вывод, файлы и аргументы</a></li>
+</ul></details>
+<div class="misc">
+<a href="../examples/index.html">Примеры программ</a>
+<a href="../faq.html">FAQ и глоссарий</a>
+<a href="../about/index.html">О сайте</a>
+<a href="../blog/index.html">Блог</a>
+<a href="../changelog.html">История изменений</a>
+</div></nav>
+<main id="content"><article>
+<nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><span>/</span><a href="../memory/index.html">Умные указатели и unsafe</a><span>/</span>Box, Deref и Drop</nav>
+<h1>Box, Deref и Drop</h1>
+<p class="post-meta">≈ 4 мин чтения</p><p class="lead"><strong>Умный указатель</strong> — структура, которая ведёт себя как указатель, но владеет данными и добавляет поведение. Самый простой — <code>Box&lt;T&gt;</code>: значение лежит в <strong>куче</strong>, а в переменной хранится указатель. Размер <code>Box&lt;T&gt;</code> для типа известного размера — одно слово, как у обычного указателя (у <code>Box&lt;dyn Trait&gt;</code> и <code>Box&lt;[T]&gt;</code> — два).</p>
+<p>Когда это нужно:</p>
+<ol>
+<li>тип рекурсивный, и размер его не вычислить;</li>
+<li>большие данные нужно передать без копирования;</li>
+<li>нужен трейт-объект <code>Box&lt;dyn Trait&gt;</code> (см. <a href="../generics/trait-objects.html">трейт-объекты</a>).</li>
+</ol>
+<h2 id="rekursivnye-tipy">Рекурсивные типы<a class="anchor" href="#rekursivnye-tipy" aria-label="Ссылка на раздел">#</a></h2>
+<p>Список, в котором элемент содержит такой же список, имел бы бесконечный размер:</p>
+<figure class="code fail"><figcaption><span class="file">main.rs</span><span class="badge fail">✕ не компилируется</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">enum List {
+    Cons(i32, List),
+    Nil,
+}
+
+fn main() {}</code></pre></figure><figure class="code err"><figcaption><span class="file">Ответ компилятора (rustc)</span></figcaption><pre><code class="language-none">error[E0072]: recursive type `List` has infinite size
+ --&gt; src/main.rs:1:1
+  |
+1 | enum List {
+  | ^^^^^^^^^
+2 |     Cons(i32, List),
+  |               ---- recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&amp;`) to break the cycle
+  |
+2 |     Cons(i32, Box&lt;List&gt;),
+  |               ++++    +
+
+For more information about this error, try `rustc --explain E0072`.</code></pre></figure>
+<p><code>Box</code> добавляет косвенность: внутри элемента лежит указатель известного размера.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use List::{Cons, Nil};
+
+#[derive(Debug)]
+enum List {
+    Cons(i32, Box&lt;List&gt;),
+    Nil,
+}
+
+impl List {
+    fn sum(&amp;self) -&gt; i32 {
+        match self {
+            Cons(v, rest) =&gt; v + rest.sum(),
+            Nil =&gt; 0,
+        }
+    }
+}
+
+fn main() {
+    let list = Cons(1, Box::new(Cons(2, Box::new(Cons(3, Box::new(Nil))))));
+    println!(&quot;{list:?}&quot;);
+    println!(&quot;{}&quot;, list.sum());
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">Cons(1, Cons(2, Cons(3, Nil)))
+6</code></pre></figure>
+<p>Так же строят деревья: узел хранит <code>Option&lt;Box&lt;Node&gt;&gt;</code> для потомков.</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Node {
+    val: i32,
+    left: Option&lt;Box&lt;Node&gt;&gt;,
+    right: Option&lt;Box&lt;Node&gt;&gt;,
+}
+
+impl Node {
+    fn new(val: i32) -&gt; Self {
+        Node { val, left: None, right: None }
+    }
+
+    fn insert(&amp;mut self, v: i32) {
+        let slot = if v &lt; self.val { &amp;mut self.left } else { &amp;mut self.right };
+        match slot {
+            Some(n) =&gt; n.insert(v),
+            None =&gt; *slot = Some(Box::new(Node::new(v))),
+        }
+    }
+
+    fn walk(&amp;self, out: &amp;mut Vec&lt;i32&gt;) {
+        if let Some(l) = &amp;self.left {
+            l.walk(out);
+        }
+        out.push(self.val);
+        if let Some(r) = &amp;self.right {
+            r.walk(out);
+        }
+    }
+}
+
+fn main() {
+    let mut root = Node::new(5);
+    for v in [3, 8, 1, 4, 9, 7] {
+        root.insert(v);
+    }
+    let mut out = Vec::new();
+    root.walk(&amp;mut out);
+    println!(&quot;{out:?}&quot;);                  // обход слева направо — по возрастанию
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">[1, 3, 4, 5, 7, 8, 9]</code></pre></figure>
+<h2 id="treyt-deref">Трейт Deref<a class="anchor" href="#treyt-deref" aria-label="Ссылка на раздел">#</a></h2>
+<p>Оператор <code>*</code> и методы вызываются «сквозь» умный указатель благодаря трейту <code>Deref</code>. Реализуем его для своей обёртки:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">use std::ops::Deref;
+
+struct MyBox&lt;T&gt;(T);
+
+impl&lt;T&gt; MyBox&lt;T&gt; {
+    fn new(x: T) -&gt; MyBox&lt;T&gt; {
+        MyBox(x)
+    }
+}
+
+impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
+    type Target = T;
+    fn deref(&amp;self) -&gt; &amp;T {
+        &amp;self.0
+    }
+}
+
+fn hello(name: &amp;str) {
+    println!(&quot;привет, {name}!&quot;);
+}
+
+fn main() {
+    let y = MyBox::new(5);
+    assert_eq!(5, *y);                      // *y превращается в *(y.deref())
+
+    let m = MyBox::new(String::from(&quot;Rust&quot;));
+    hello(&amp;m);                              // &amp;MyBox&lt;String&gt; → &amp;String → &amp;str
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">привет, Rust!</code></pre></figure>
+<p>Последняя строка — <strong>deref coercion</strong>: компилятор сам цепочкой вызовов <code>deref()</code> приводит <code>&amp;MyBox&lt;String&gt;</code> к <code>&amp;str</code>. Поэтому в API можно принимать <code>&amp;str</code> и спокойно передавать <code>&amp;String</code>, <code>&amp;Box&lt;String&gt;</code> и так далее.</p>
+<h2 id="treyt-drop">Трейт Drop<a class="anchor" href="#treyt-drop" aria-label="Ссылка на раздел">#</a></h2>
+<p><code>Drop</code> задаёт код очистки, который выполняется при выходе значения из области видимости. Вручную вызвать <code>x.drop()</code> нельзя (двойное освобождение), но можно раньше времени уничтожить значение функцией <code>drop(x)</code>, которая просто забирает владение:</p>
+<figure class="code"><figcaption><span class="file">main.rs</span><span class="badge ok" title="Проверено компилятором rustc (edition 2021 и 2024)">✓ собирается</span><button class="copy" type="button" aria-label="Скопировать код">Копировать</button></figcaption><pre><code class="language-rust">struct Guard(&amp;&#x27;static str);
+
+impl Drop for Guard {
+    fn drop(&amp;mut self) {
+        println!(&quot;освобождаем {}&quot;, self.0);
+    }
+}
+
+fn main() {
+    let a = Guard(&quot;A&quot;);
+    let b = Guard(&quot;B&quot;);
+    drop(a);
+    println!(&quot;после drop(a)&quot;);
+    let _keep = b;
+    println!(&quot;конец&quot;);
+}</code></pre></figure><figure class="code out"><figcaption><span class="file">Вывод программы</span></figcaption><pre><code class="language-none">освобождаем A
+после drop(a)
+конец
+освобождаем B</code></pre></figure>
+<p>На этом построено управление ресурсами: <code>Box</code> освобождает память, <code>File</code> закрывает дескриптор, <code>MutexGuard</code> разблокирует мьютекс — всё само, без <code>finally</code> и <code>goto cleanup</code>.</p>
+<aside class="callout embedded"><p class="callout-title">Куча на МК</p><p><code>Box</code> требует аллокатора. Во многих прошивках его намеренно нет: память распределяется статически, а время выполнения предсказуемо. Если куча нужна, подключают <code>embedded-alloc</code> и крейт <code>alloc</code>. Идиому RAII (<code>Drop</code>) при этом используют и без кучи: например, «охранник» критической секции или CS-пина SPI, который выставляется при создании и снимается при уничтожении.</p></aside>
+<nav class="pager" aria-label="Соседние страницы"><a class="prev" href="../memory/index.html"><small>← Назад</small>Глава 10. Умные указатели и unsafe</a><a class="next" href="../memory/rc-refcell.html"><small>Дальше →</small>Rc, Weak и RefCell</a></nav></article></main>
+<aside class="toc" aria-label="На этой странице"><h2>На странице</h2><ul><li><a href="#rekursivnye-tipy">Рекурсивные типы</a></li><li><a href="#treyt-deref">Трейт Deref</a></li><li><a href="#treyt-drop">Трейт Drop</a></li></ul></aside>
+</div>
+<footer class="footer">
+<p>Справочник по языку Rust. Примеры проверены компилятором rustc 1.100.1 (редакции 2021 и 2024). Сверено с Rust 1.100 и документацией на 02.12.2026.</p>
+<p><a href="../about/index.html">О сайте</a> · <a href="../faq.html">FAQ</a> · <a href="../changelog.html">История изменений</a> · <a href="../archive/index.html">Архив версий CSS</a></p>
+</footer>
+</body>
+</html>
