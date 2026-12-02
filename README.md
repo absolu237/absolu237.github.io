@@ -24,8 +24,3 @@ examples/             страница примеров и examples/code/*.rs
 faq.html, changelog.html, 404.html, search-index.json
 ```
 
-## Публикация
-
-Settings → Pages → Deploy from a branch → `main` / `(root)`. Если используется свой домен, добавьте файл `CNAME` с его именем в корень репозитория и настройте DNS у регистратора и в Cloudflare.
-
-Просмотр локально: `python3 -m http.server 8000` в корне сайта, затем `http://localhost:8000/`.
